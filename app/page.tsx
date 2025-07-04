@@ -8,12 +8,12 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="bg-white flex flex-col items-center justify-center shadow-sm">
+      <header className="bg-white flex sticky top-0 h-16 z-10 flex-col items-center justify-center shadow-sm">
         <div className="container mx-auto w-10/12 py-4">
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <div className="">
-              <Image src={"/logo.png" } width={50} height={20} alt="sadikshya"></Image>
+            <div className="m-0 p-0 ">
+              <Image className="p-0 m-0" src={"/logo.png" } width={120} height={20} alt="sadikshya"></Image>
             </div>
 
             {/* Navigation */}
