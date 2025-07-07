@@ -16,7 +16,6 @@ const Navbar = () => {
     { href: '/testimonial', label: 'Testimonials' },
     // { href: '/clients', label: 'Our Clients' },
     { href: '/blog', label: 'Blogs' },
-    // { href: '/contact', label: 'Contact' }
   ]
 
   return (
