@@ -4,10 +4,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Button } from '@/components/ui/button'
-
+import { useRouter } from 'next/navigation'
 const Navbar = () => {
   const pathname = usePathname()
-
+  const router = useRouter()
   const navLinks = [
     { href: '/', label: 'Home' },
     { href: '/about', label: 'About' },
@@ -16,6 +16,7 @@ const Navbar = () => {
     { href: '/testimonial', label: 'Testimonials' },
     // { href: '/clients', label: 'Our Clients' },
     { href: '/blog', label: 'Blogs' },
+    { href: '/contact', label: 'Contact' },
   ]
 
   return (
@@ -24,7 +25,9 @@ const Navbar = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <div className="m-0 p-0 ">
+            <Link href="/" className="flex items-center">           
             <Image className="p-0 m-0" src="/logo.png" width={120} height={20} alt="sadikshya" />
+            </Link>
           </div>
 
           {/* Navigation */}
@@ -46,8 +49,8 @@ const Navbar = () => {
 
           {/* CTA Buttons */}
           <div className="flex items-center space-x-3">
-            <Button className="light-blue-bg hover:bg-cyan-500 text-black font-medium px-6">Hire Us ➤</Button>
-            <Button className="light-blue-bg hover:bg-cyan-500 text-black font-medium px-6">Apply Now ➤</Button>
+            <Button onClick={()=>router.push("/hire-us")} className="light-blue-bg hover:bg-cyan-500 text-black font-medium px-6">Hire Us ➤</Button>
+            <Button onClick={()=>router.push("/apply-now")} className="light-blue-bg hover:bg-cyan-500 text-black font-medium px-6">Apply Now ➤</Button>
           </div>
         </div>
       </div>

@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { FaLinkedin } from "react-icons/fa";
 import { IoIosMail } from "react-icons/io";
 
-import Navbar from "@/components/ui/Navbar"
+import Navbar from "@/components/Navbar"
 export default function TeamPage() {
   const teamMembers = [
     {
