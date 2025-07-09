@@ -1,0 +1,159 @@
+"use client"
+
+import type React from "react"
+
+import { useState, useEffect } from "react"
+import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+
+interface TeamMember {
+  id: string
+  name: string
+  address: string
+  role: string
+  title: string
+  linkedin: string
+  email: string
+  profileImg: string
+}
+
+interface TeamModalProps {
+  isOpen: boolean
+  onClose: () => void
+  onSave: (member: Omit<TeamMember, "id">) => void
+  member?: TeamMember | null
+}
+
+export function TeamModal({ isOpen, onClose, onSave, member }: TeamModalProps) {
+  const [formData, setFormData] = useState({
+    name: "",
+    address: "",
+    role: "",
+    title: "",
+    linkedin: "",
+    email: "",
+    profileImg: "",
+  })
+
+  useEffect(() => {
+    if (member) {
+      setFormData({
+        name: member.name,
+        address: member.address,
+        role: member.role,
+        title: member.title,
+        linkedin: member.linkedin,
+        email: member.email,
+        profileImg: member.profileImg,
+      })
+    } else {
+      setFormData({
+        name: "",
+        address: "",
+        role: "",
+        title: "",
+        linkedin: "",
+        email: "",
+        profileImg: "",
+      })
+    }
+  }, [member])
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    onSave(formData)
+  }
+
+  return (
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="sm:max-w-[500px] max-h-[80vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>{member ? "Edit Team Member" : "Add New Team Member"}</DialogTitle>
+        </DialogHeader>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="name">Name</Label>
+              <Input
+                id="name"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                placeholder="Enter name"
+                required
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="title">Title</Label>
+              <Input
+                id="title"
+                value={formData.title}
+                onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                placeholder="Enter title"
+                required
+              />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="role">Role</Label>
+            <Input
+              id="role"
+              value={formData.role}
+              onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+              placeholder="Enter role"
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="address">Address</Label>
+            <Input
+              id="address"
+              value={formData.address}
+              onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+              placeholder="Enter address"
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="email">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              value={formData.email}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              placeholder="Enter email"
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="linkedin">LinkedIn URL</Label>
+            <Input
+              id="linkedin"
+              value={formData.linkedin}
+              onChange={(e) => setFormData({ ...formData, linkedin: e.target.value })}
+              placeholder="Enter LinkedIn URL"
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="profileImg">Profile Image URL</Label>
+            <Input
+              id="profileImg"
+              value={formData.profileImg}
+              onChange={(e) => setFormData({ ...formData, profileImg: e.target.value })}
+              placeholder="Enter profile image URL"
+              required
+            />
+          </div>
+          <div className="flex justify-end space-x-2">
+            <Button type="button" variant="outline" onClick={onClose}>
+              Cancel
+            </Button>
+            <Button type="submit">{member ? "Update" : "Create"}</Button>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}
