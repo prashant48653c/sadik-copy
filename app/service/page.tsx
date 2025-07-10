@@ -51,7 +51,7 @@ export default function ChefRecruitmentPage() {
     <div className="min-h-screen w-full bg-white">
 
       <div className="relative h-64 md:h-96">
-        <img src="/service-banner.jpg" alt="Chefs Banner" className="object-cover"  />
+        <img src="https://imgs.search.brave.com/baLfQ0MrhMgVuMaJYHaWKGtjFluZ8l62b91i1jQyQ8w/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9vaWwt/cHVtcC1qYWNrLXdv/cmstb2lsZmllbGQt/cGV0cm9sZXVtLWV4/dHJhY3Rpb24tZHJp/bGwtMjQ3OTYxMzEz/LmpwZw" alt="Chefs Banner" className="object-cover"  />
 
       </div>
       
@@ -69,7 +69,7 @@ export default function ChefRecruitmentPage() {
   </div>
   <div className="flex justify-center">
     <Image
-      src="/about-2.jpg" // ⬅️ Make sure this matches the uploaded image path
+      src="/oilfield.jpg" // ⬅️ Make sure this matches the uploaded image path
       alt="Indian Chef"
       width={400}
       height={300}

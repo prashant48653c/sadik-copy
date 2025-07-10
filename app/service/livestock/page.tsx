@@ -5,12 +5,36 @@ import { Card, CardContent } from '@/components/ui/card'
 import ServiceFooter from "@/components/service-footer"
 
 const workers = [
-  { title: 'Farm Hands', desc: 'Experienced with animal care.', image: 'https://via.placeholder.com/300x200?text=Farm+Hands' },
-  { title: 'Veterinary Assistants', desc: 'Support with animal health.', image: 'https://via.placeholder.com/300x200?text=Vet+Assistants' },
-  { title: 'Feed Managers', desc: 'Ensure timely nutrition supply.', image: 'https://via.placeholder.com/300x200?text=Feed+Managers' },
-  { title: 'Cleaners', desc: 'Maintain hygienic barns and sheds.', image: 'https://via.placeholder.com/300x200?text=Cleaners' },
-  { title: 'Milking Staff', desc: 'Trained in machine/manual milking.', image: 'https://via.placeholder.com/300x200?text=Milking+Staff' },
-  { title: 'Breeding Experts', desc: 'Specialized in livestock genetics.', image: 'https://via.placeholder.com/300x200?text=Breeding+Experts' },
+  { 
+    title: 'Farm Hands', 
+    desc: 'Experienced in daily animal care and farm maintenance operations.', 
+    image: '/livestock.jpg' 
+  },
+  { 
+    title: 'Veterinary Assistants', 
+    desc: 'Certified professionals providing animal health support and care.', 
+    image: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80' 
+  },
+  { 
+    title: 'Feed Managers', 
+    desc: 'Specialists in livestock nutrition and feed supply management.', 
+    image: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80' 
+  },
+  { 
+    title: 'Cleaners', 
+    desc: 'Trained in maintaining hygienic barns and livestock shelters.', 
+    image: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80' 
+  },
+  { 
+    title: 'Milking Staff', 
+    desc: 'Certified in both machine and manual milking procedures.', 
+    image: 'https://imgs.search.brave.com/MYht-i0Qpc4OyebukHTenMq9_D-XcGfRMPoAZeTz0vY/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTE3/NzQ5ODA1NS9waG90/by9zZW5pb3ItbWVu/LW1pbGtpbmctY293/LmpwZz9zPTYxMng2/MTImdz0wJms9MjAm/Yz1GRGFiNTd5Zm5f/XzZGU0pxMkF0U2I1/N3BkUzQ1QVY4bFc5/SHpxNGJSLWV3PQ' 
+  },
+  { 
+    title: 'Breeding Experts', 
+    desc: 'Specialized in livestock genetics and reproduction management.', 
+    image: 'https://images.unsplash.com/photo-1500595046743-cd271d694d30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80' 
+  }
 ]
 
 const benefits = [
@@ -24,7 +48,7 @@ export default function LivestockRecruitmentPage() {
   return (
     <div className="min-h-screen w-full bg-white">
       <div className="relative h-64 md:h-96">
-        <img src="/service-banner.jpg" alt="Livestock Banner" className="object-cover w-full h-full" />
+        <img src="https://imgs.search.brave.com/NCf2lTRMGWXl95xbkaV0yLLo8soYEyYDD4YOU8-mNiw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTA4/MzEzMTU3L3Bob3Rv/L2luZGlhLWZhcm1p/bmcuanBnP2I9MSZz/PTYxMng2MTImdz0w/Jms9MjAmYz1RdnRP/YllaeFpwWVVLQ3ZP/X0JGNzdSZHFrTXBa/X1h3eWhMQWZMdlA1/d013PQ" alt="Livestock Banner" className="object-cover w-full h-full" />
       </div>
 
       <section className="py-4 px-6 w-11/12 mx-auto grid md:grid-cols-2 items-center">
@@ -37,7 +61,7 @@ export default function LivestockRecruitmentPage() {
           </p>
         </div>
         <div className="flex justify-center">
-          <Image src="/about-2.jpg" alt="Livestock Staff" width={400} height={300} className="rounded-md object-cover" />
+          <Image src="/livestock.jpg" alt="Livestock Staff" width={400} height={300} className="rounded-md object-cover" />
         </div>
       </section>
 
@@ -74,7 +98,7 @@ export default function LivestockRecruitmentPage() {
               <li>Preferred partner for agri and dairy employers</li>
             </ul>
           </div>
-          <img src="https://via.placeholder.com/500x300?text=Why+Choose+Us" alt="Livestock team" width={500} height={300} className="rounded-md" />
+          <img src="https://imgs.search.brave.com/W85bqXZI5HvGcdC913kqBXZ6HTaWZBKXXDw7Moza0F4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWcu/ZnJlZXBpay5jb20v/cHJlbWl1bS1waG90/by9pbmRpYW4tZmFy/bWVyLWNvdHRvbi1m/aWVsZF81NDM5MS0y/MjA2LmpwZz9zZW10/PWFpc19oeWJyaWQm/dz03NDA" alt="Livestock team" width={500} height={300} className="rounded-md" />
         </div>
       </section>
 

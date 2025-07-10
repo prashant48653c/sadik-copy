@@ -7,33 +7,33 @@ import ServiceFooter from "@/components/service-footer"
 const workers = [
   {
     title: 'Room Attendants',
-    desc: 'Detail-oriented and professional.',
-    image: 'https://via.placeholder.com/300x200?text=Room+Attendants',
+    desc: 'Detail-oriented professionals trained in luxury hotel standards.',
+    image: 'https://imgs.search.brave.com/cB6xL6P-uYyW5C2n_McU632YgOPNJXbYTXE1BxWLz9k/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9pbmRp/YW4tY2xlYW5pbmct/c2VydmljZS13b3Jr/ZXItd2FzaGVzLXdp/bmRvd3Mtb2ZmaWNl/LWJ1aWxkaW5nLWlu/ZGlhbi1jbGVhbmlu/Zy1zZXJ2aWNlLXdv/cmtlci13YXNoZXMt/d2luZG93cy0zMzU3/MTA1NzguanBn',
   },
   {
     title: 'Housekeepers',
-    desc: 'Experienced in hygiene and sanitation.',
-    image: 'https://via.placeholder.com/300x200?text=Housekeepers',
+    desc: 'Certified in hygiene protocols and sanitation best practices.',
+    image: 'https://images.unsplash.com/photo-1601933470096-0e34634ffcde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
   },
   {
     title: 'Laundry Staff',
-    desc: 'Skilled in fabric care and management.',
-    image: 'https://via.placeholder.com/300x200?text=Laundry+Staff',
+    desc: 'Specialists in fabric care and textile management systems.',
+    image: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
   },
   {
     title: 'Janitorial Staff',
-    desc: 'Trained in industrial cleaning.',
-    image: 'https://via.placeholder.com/300x200?text=Janitorial+Staff',
+    desc: 'Trained in commercial-grade cleaning equipment and chemicals.',
+    image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
   },
   {
     title: 'Supervisors',
-    desc: 'Efficient and organized team leaders.',
-    image: 'https://via.placeholder.com/300x200?text=Supervisors',
+    desc: 'Certified hospitality managers with quality control expertise.',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
   },
   {
     title: 'Public Area Cleaners',
-    desc: 'Trained for large area upkeep.',
-    image: 'https://via.placeholder.com/300x200?text=Public+Cleaners',
+    desc: 'Specialized in high-traffic area maintenance and sanitation.',
+    image: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
   },
 ]
 
@@ -49,7 +49,7 @@ export default function HousekeepingRecruitmentPage() {
     <div className="min-h-screen w-full bg-white">
       {/* Hero */}
       <div className="relative h-64 md:h-96">
-        <img src="/service-banner.jpg" alt="Housekeeping Banner" className="object-cover w-full h-full" />
+        <img src="https://imgs.search.brave.com/XAbg4ksRi4wS__IMLmKCdrGTeuGCev13JmAAEo-RhEw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvNTEy/Njg1NTQ0L3Bob3Rv/L2luZGlhbi1ob3Vz/ZXdpZmUtY2xlYW5p/bmctdGhlLWtpdGNo/ZW4uanBnP3M9NjEy/eDYxMiZ3PTAmaz0y/MCZjPVdmMHBMTTVj/ZXNqYjNCVkM2eW1i/eTRJeGlrdkN6NlNk/ellVUUt1V2gyTEE9" alt="Housekeeping Banner" className="object-cover w-full h-full" />
       </div>
 
       {/* Intro */}
@@ -63,7 +63,7 @@ export default function HousekeepingRecruitmentPage() {
           </p>
         </div>
         <div className="flex justify-center">
-          <Image src="/about-2.jpg" alt="Housekeeping Staff" width={400} height={300} className="rounded-md object-cover" />
+          <img src="https://imgs.search.brave.com/cB6xL6P-uYyW5C2n_McU632YgOPNJXbYTXE1BxWLz9k/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9pbmRp/YW4tY2xlYW5pbmct/c2VydmljZS13b3Jr/ZXItd2FzaGVzLXdp/bmRvd3Mtb2ZmaWNl/LWJ1aWxkaW5nLWlu/ZGlhbi1jbGVhbmlu/Zy1zZXJ2aWNlLXdv/cmtlci13YXNoZXMt/d2luZG93cy0zMzU3/MTA1NzguanBn" alt="Housekeeping Staff" width={400} height={300} className="rounded-md object-cover" />
         </div>
       </section>
 
@@ -102,7 +102,7 @@ export default function HousekeepingRecruitmentPage() {
               <li>Trusted by clients across Asia-Pacific</li>
             </ul>
           </div>
-          <img src="https://via.placeholder.com/500x300?text=Why+Choose+Us" alt="Housekeeping team" width={500} height={300} className="rounded-md" />
+          <img src="https://imgs.search.brave.com/DLk7YhnqjmoP5z4RKhUOFJFZf1-XbuSNOhD2O75HKEk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9leGhh/dXN0ZWQtaW5kaWFu/LXdvbWVuLXRpcmVk/LW1lbi1nbG92ZXMt/c2l0dGluZy1zb2Zh/LWZlZWxpbmctdmVy/eS10aXJlZG5lc3Mt/Y2xlYW5pbmctaG9t/ZS13b21hbi1tYW4t/MTYyMzM3NDQwLmpw/Zw" alt="Housekeeping team" width={500} height={300} className="rounded-md" />
         </div>
       </section>
 

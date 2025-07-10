@@ -5,12 +5,36 @@ import { Card, CardContent } from '@/components/ui/card'
 import ServiceFooter from "@/components/service-footer"
 
 const workers = [
-  { title: 'Rig Operators', desc: 'Expertise in drilling machinery.', image: 'https://via.placeholder.com/300x200?text=Rig+Operators' },
-  { title: 'Safety Officers', desc: 'Enforce operational safety standards.', image: 'https://via.placeholder.com/300x200?text=Safety+Officers' },
-  { title: 'Welders', desc: 'Qualified in oil rig welding.', image: 'https://via.placeholder.com/300x200?text=Welders' },
-  { title: 'Mechanical Technicians', desc: 'Maintenance of heavy equipment.', image: 'https://via.placeholder.com/300x200?text=Technicians' },
-  { title: 'Pipeline Workers', desc: 'Trained in pipeline installation.', image: 'https://via.placeholder.com/300x200?text=Pipeline+Workers' },
-  { title: 'Supervisors', desc: 'Ensure team coordination & compliance.', image: 'https://via.placeholder.com/300x200?text=Supervisors' },
+  { 
+    title: 'Rig Operators', 
+    desc: 'Certified professionals with expertise in drilling machinery operations and maintenance.', 
+    image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80' 
+  },
+  { 
+    title: 'Safety Officers', 
+    desc: 'OSHA-certified professionals enforcing strict operational safety standards.', 
+    image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80' 
+  },
+  { 
+    title: 'Welders', 
+    desc: 'ASME-certified welders specialized in oil rig and pipeline welding.', 
+    image: 'https://imgs.search.brave.com/uI0RSF6cTKy49uCg3-Omp71WY_r0jZkl1X1I3v-m_Gk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzExLzEzLzM5LzA2/LzM2MF9GXzExMTMz/OTA2NTZfb1lDTmVu/eUw0a0RPbjVQZWVO/bXB0YWZYQVZTQ1BJ/cDUuanBn' 
+  },
+  { 
+    title: 'Mechanical Technicians', 
+    desc: 'Skilled in maintenance and repair of heavy oilfield equipment.', 
+    image: 'https://images.unsplash.com/photo-1581094271901-8022df4466f9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80' 
+  },
+  { 
+    title: 'Pipeline Workers', 
+    desc: 'Trained in pipeline installation, inspection, and maintenance procedures.', 
+    image: 'https://imgs.search.brave.com/bQqyrANf0lZtM0WC4YCs8bjTVmv_wSuPn_gTB102-KM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvOTYz/OTAyMzAvcGhvdG8v/Y29hbC13b3JrZXJz/LXdpdGgtY29udmV5/b3ItYmVsdC5qcGc_/cz02MTJ4NjEyJnc9/MCZrPTIwJmM9OWlw/ZWRobmo1bFpjQm80/anNjQkxYa3RSNkY4/emNULWJFcVV4b2RM/VWNxST0' 
+  },
+  { 
+    title: 'Supervisors', 
+    desc: 'Experienced leaders ensuring team coordination and regulatory compliance.', 
+    image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80' 
+  }
 ]
 
 const benefits = [
@@ -24,7 +48,7 @@ export default function OilFieldRecruitmentPage() {
   return (
     <div className="min-h-screen w-full bg-white">
       <div className="relative h-64 md:h-96">
-        <img src="/service-banner.jpg" alt="Oil Field Banner" className="object-cover w-full h-full" />
+        <img src="https://imgs.search.brave.com/baLfQ0MrhMgVuMaJYHaWKGtjFluZ8l62b91i1jQyQ8w/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9vaWwt/cHVtcC1qYWNrLXdv/cmstb2lsZmllbGQt/cGV0cm9sZXVtLWV4/dHJhY3Rpb24tZHJp/bGwtMjQ3OTYxMzEz/LmpwZw" alt="Oil Field Banner" className="object-cover w-full h-full" />
       </div>
 
       <section className="py-4 px-6 w-11/12 mx-auto grid md:grid-cols-2 items-center">
@@ -37,7 +61,7 @@ export default function OilFieldRecruitmentPage() {
           </p>
         </div>
         <div className="flex justify-center">
-          <Image src="/about-2.jpg" alt="Oil Field Workers" width={400} height={300} className="rounded-md object-cover" />
+          <Image src="/oilfield.jpg" alt="Oil Field Workers" width={400} height={300} className="rounded-md object-cover" />
         </div>
       </section>
 
@@ -74,7 +98,7 @@ export default function OilFieldRecruitmentPage() {
               <li>Trusted by global EPC contractors</li>
             </ul>
           </div>
-          <img src="https://via.placeholder.com/500x300?text=Why+Choose+Us" alt="Oilfield team" width={500} height={300} className="rounded-md" />
+          <img src="https://imgs.search.brave.com/WqxbyMQGX_TogGyfnMn62kovrcnbkTqhQNGBwdbwHPQ/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/bHR0cy5jb20vc2l0/ZXMvZGVmYXVsdC9m/aWxlcy8yMDI0LTEw/L09pbCUyMCYlMjBH/YXMlMjAtJTIwUHJv/ZHVjdCUyMEVuZ2lu/ZWVyaW5nJTIwU2Vy/dmljZXMuanBn" alt="Oilfield team" width={500} height={300} className="rounded-md" />
         </div>
       </section>
 

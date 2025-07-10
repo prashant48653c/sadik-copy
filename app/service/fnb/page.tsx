@@ -5,12 +5,36 @@ import { Card, CardContent } from '@/components/ui/card'
 import ServiceFooter from "@/components/service-footer"
 
 const workers = [
-  { title: 'Chefs', desc: 'Skilled in international cuisines.', image: 'https://via.placeholder.com/300x200?text=Chefs' },
-  { title: 'Waiters', desc: 'Trained in fine and casual dining.', image: 'https://via.placeholder.com/300x200?text=Waiters' },
-  { title: 'Bartenders', desc: 'Experienced in mixology and service.', image: 'https://via.placeholder.com/300x200?text=Bartenders' },
-  { title: 'Kitchen Helpers', desc: 'Efficient and fast-paced support.', image: 'https://via.placeholder.com/300x200?text=Kitchen+Helpers' },
-  { title: 'Restaurant Supervisors', desc: 'Managing staff and service flow.', image: 'https://via.placeholder.com/300x200?text=Supervisors' },
-  { title: 'Dishwashers', desc: 'Maintaining hygiene and speed.', image: 'https://via.placeholder.com/300x200?text=Dishwashers' },
+  { 
+    title: 'Chefs', 
+    desc: 'Professional chefs specialized in international cuisines and fine dining.', 
+    image: 'https://images.unsplash.com/photo-1606787366850-de6330128bfc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80' 
+  },
+  { 
+    title: 'Waiters', 
+    desc: 'Experienced service staff trained in both fine dining and casual restaurant protocols.', 
+    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80' 
+  },
+  { 
+    title: 'Bartenders', 
+    desc: 'Certified mixologists with expertise in craft cocktails and beverage service.', 
+    image: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80' 
+  },
+  { 
+    title: 'Kitchen Helpers', 
+    desc: 'Efficient support staff trained in commercial kitchen operations.', 
+    image: 'https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80' 
+  },
+  { 
+    title: 'Restaurant Supervisors', 
+    desc: 'Hospitality professionals skilled in staff management and service coordination.', 
+    image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80' 
+  },
+  { 
+    title: 'Dishwashers', 
+    desc: 'Sanitation specialists maintaining commercial kitchen hygiene standards.', 
+    image: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80' 
+  }
 ]
 
 const benefits = [
@@ -74,7 +98,7 @@ export default function FnbRecruitmentPage() {
               <li>Trusted by hospitality clients worldwide</li>
             </ul>
           </div>
-          <img src="https://via.placeholder.com/500x300?text=Why+Choose+Us" alt="F&B team" width={500} height={300} className="rounded-md" />
+          <img src="/f&b.jpg" alt="F&B team" width={500} height={300} className="rounded-md" />
         </div>
       </section>
 

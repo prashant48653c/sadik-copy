@@ -1,9 +1,27 @@
 import Image from 'next/image'
 import { Facebook, Twitter, Instagram, Linkedin, Youtube } from "lucide-react"
 import Link from 'next/link'
+
 const Footer = () => {
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/about", label: "About Us" },
+    { href: "/team", label: "Our Team" },
+    { href: "/testimonial", label: "Testimonials" },
+    { href: "/blog", label: "Blogs" },
+    { href: "/contact", label: "Contact" },
+  ]
+
+  const serviceLinks = [
+    { href: "/service/construction", label: "Construction" },
+    { href: "/service/housekeeping", label: "Housekeeping" },
+    { href: "/service/fnb", label: "F&B" },
+    { href: "/service/livestock", label: "Live Stock" },
+    { href: "/service/oilfield", label: "Oil Field Services" },
+  ]
+
   return (
-   <footer className="bg-black text-white py-12 border-t border-gray-800">
+    <footer className="bg-black text-white py-12 border-t border-gray-800">
       <div className="container mx-auto w-10/12">
         <div className="grid md:grid-cols-4 gap-12">
           {/* Logo and Social */}
@@ -58,20 +76,11 @@ const Footer = () => {
             </div>
 
             <ul className="space-y-1 text-sm font-light">
-              {[
-                "Home",
-                "About Us",
-                "Our Team",
-                "Testimonials",
-                "Our Clients",
-                "Blogs",
-                "Contact",
-                "Privacy Policy",
-              ].map((link, idx) => (
+              {navLinks.map((link, idx) => (
                 <li key={idx}>
-                  <Link href="#" className="hover:text-lime-400 transition-colors duration-200">
+                  <Link href={link.href} className="hover:text-lime-400 transition-colors duration-200">
                     <span className="text-lime-400 font-bold mr-1">»</span>
-                    <span className="text-white">{link}</span>
+                    <span className="text-white">{link.label}</span>
                   </Link>
                 </li>
               ))}
@@ -81,10 +90,10 @@ const Footer = () => {
             <div className="hidden md:block absolute right-0 top-0 h-full w-px bg-gradient-to-b from-transparent via-gray-700 to-transparent"></div>
           </div>
 
-          {/* Accreditations */}
+          {/* Services */}
           <div className="relative">
             <div className="relative inline-block mb-4">
-              <h4 className="font-medium text-sm relative z-10">Certificate</h4>
+              <h4 className="font-medium text-sm relative z-10">Our Services</h4>
               <svg
                 className="absolute -bottom-2 left-0 z-0"
                 width="100"
@@ -97,15 +106,16 @@ const Footer = () => {
               </svg>
             </div>
 
-            <div className="p-3  rounded-lg bg-gray-900/30">
-              <Image
-                src="/footer.png?height=150&width=180"
-                alt="Accreditations"
-                width={180}
-                height={150}
-                className="rounded"
-              />
-            </div>
+            <ul className="space-y-1 text-sm font-light">
+              {serviceLinks.map((service, idx) => (
+                <li key={idx}>
+                  <Link href={service.href} className="hover:text-lime-400 transition-colors duration-200">
+                    <span className="text-lime-400 font-bold mr-1">»</span>
+                    <span className="text-white">{service.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
 
             {/* Vertical border for larger screens */}
             <div className="hidden md:block absolute right-0 top-0 h-full w-px bg-gradient-to-b from-transparent via-gray-700 to-transparent"></div>

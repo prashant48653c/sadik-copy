@@ -6,36 +6,35 @@ import ServiceFooter from "@/components/service-footer"
 const workers = [
   {
     title: 'Masons & Bricklayers',
-    desc: 'Experienced and certified.',
-    image: 'https://via.placeholder.com/300x200?text=Masons',
+    desc: 'Experienced and certified professionals skilled in brickwork and stone masonry.',
+    image: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
   },
   {
     title: 'Steel Fixers',
-    desc: 'Experienced and certified.',
-    image: 'https://via.placeholder.com/300x200?text=Steel+Fixers',
+    desc: 'Skilled workers specialized in positioning and securing steel reinforcement.',
+    image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
   },
   {
     title: 'Scaffolders',
-    desc: 'Experienced and certified.',
-    image: 'https://via.placeholder.com/300x200?text=Scaffolders',
+    desc: 'Certified professionals ensuring safe and secure scaffolding structures.',
+    image: 'https://imgs.search.brave.com/A6YzhakbXJfR4tDAtm6TeqD4ZH4TMs-ZKxX3hKrU9-k/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTIw/MTQyNjY2NS9waG90/by9jb25zdHJ1Y3Rp/b24td29ya2Vycy1p/bi1qYWlwdXIuanBn/P3M9NjEyeDYxMiZ3/PTAmaz0yMCZjPVdS/Vk1JUUw5elQxakRx/S0tXWmFiSVhGUzBk/YjI5d1hMQVgxOFFn/b29kcEU9',
   },
   {
     title: 'Electricians',
-    desc: 'Experienced and certified.',
-    image: 'https://via.placeholder.com/300x200?text=Electricians',
+    desc: 'Licensed electricians for all installation and maintenance needs.',
+    image: 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
   },
   {
     title: 'Welders & Fabricators',
-    desc: 'Experienced and certified.',
-    image: 'https://via.placeholder.com/300x200?text=Welders',
+    desc: 'Expert metal workers with precision welding skills.',
+    image: 'https://images.unsplash.com/photo-1607346256330-dee7af15f7c5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
   },
   {
     title: 'General Laborers',
-    desc: 'Experienced and certified.',
-    image: 'https://via.placeholder.com/300x200?text=Laborers',
+    desc: 'Hardworking and reliable workforce for all construction needs.',
+    image: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
   },
 ]
-
 
 
 const benefits = [
@@ -51,7 +50,7 @@ export default function ConstructionRecruitmentPage() {
     <div className="min-h-screen w-full bg-white">
       {/* Hero */}
       <div className="relative h-64 md:h-96">
-        <img src="/service-banner.jpg" alt="Construction Banner" className="object-cover w-full h-full" />
+        <img src="/hero_img.jpg" alt="Construction Banner" className="object-cover w-full h-full" />
       </div>
 
       {/* Intro */}
@@ -67,7 +66,7 @@ export default function ConstructionRecruitmentPage() {
           </p>
         </div>
         <div className="flex justify-center">
-          <Image src="/about-2.jpg" alt="Construction Workers" width={400} height={300} className="rounded-md object-cover" />
+          <img src="https://imgs.search.brave.com/RTyVyTXrm9on3744hlNGSKQ3bj5y3D4zDdeZQE37KkE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTQ0/MDQwNDQ5OC9waG90/by9jb25zdHJ1Y3Rp/b24td29ya2Vycy1p/bnN0YWxsaW5nLXBh/bmVscy13aGlsZS1i/dWlsZGluZy1hLW1h/bnVmYWN0dXJlZC1o/b3VzZS5qcGc_cz02/MTJ4NjEyJnc9MCZr/PTIwJmM9LVByOWdW/OF9Xam9QazdRbW40/UWFkUFVJeU95OWc3/bm5JUGpFVUJON2ZB/WT0" alt="Construction Workers" width={400} height={300} className="rounded-md object-cover" />
         </div>
       </section>
 
@@ -106,7 +105,7 @@ export default function ConstructionRecruitmentPage() {
               <li>Trusted by contractors across Asia-Pacific</li>
             </ul>
           </div>
-          <img src="https://via.placeholder.com/500x300?text=Why+Choose+Us" alt="Construction team" width={500} height={300} className="rounded-md" />
+          <img src="https://imgs.search.brave.com/A6YzhakbXJfR4tDAtm6TeqD4ZH4TMs-ZKxX3hKrU9-k/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTIw/MTQyNjY2NS9waG90/by9jb25zdHJ1Y3Rp/b24td29ya2Vycy1p/bi1qYWlwdXIuanBn/P3M9NjEyeDYxMiZ3/PTAmaz0yMCZjPVdS/Vk1JUUw5elQxakRx/S0tXWmFiSVhGUzBk/YjI5d1hMQVgxOFFn/b29kcEU9" alt="Construction team" width={500} height={300} className="rounded-md" />
         </div>
       </section>
 
