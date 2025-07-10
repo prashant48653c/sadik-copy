@@ -4,52 +4,52 @@ import { Badge } from "@/components/ui/badge"
 import { Star, Quote } from "lucide-react"
 
 export default function TestimonialsPage() {
-  const testimonials = [
-    {
-      id: 1,
-      company: "Kylie Macfarlane Supreme Global Services Solutions",
-      tagline: "We Supreme",
-      logo: "/T-logo.jpg",
-      testimonial:
-        "Working with this team has been absolutely incredible. Their attention to detail and commitment to excellence has transformed our business operations completely.",
-      author: "Kylie Macfarlane",
-      position: "CEO",
-      rating: 5,
-    },
-    {
-      id: 2,
-      company: "TechFlow Innovations",
-      tagline: "Innovation First",
-      logo: "/T-logo.jpg",
-      testimonial:
-        "The level of professionalism and expertise delivered exceeded all our expectations. Our project was completed on time and within budget.",
-      author: "Michael Chen",
-      position: "CTO",
-      rating: 5,
-    },
-    {
-      id: 3,
-      company: "Global Dynamics Corp",
-      tagline: "Driving Success",
-      logo: "/T-logo.jpg",
-      testimonial:
-        "Outstanding service and support throughout our entire partnership. They truly understand what it means to deliver quality solutions.",
-      author: "Sarah Johnson",
-      position: "Operations Director",
-      rating: 5,
-    },
-    {
-      id: 4,
-      company: "NextGen Solutions",
-      tagline: "Future Ready",
-      logo: "/T-logo.jpg",
-      testimonial:
-        "Their innovative approach and dedication to customer satisfaction has made them our go-to partner for all major projects.",
-      author: "David Rodriguez",
-      position: "Project Manager",
-      rating: 5,
-    },
-  ]
+ const testimonials = [
+  {
+    id: 1,
+    company: "Kylie Macfarlane Supreme Global Services Solutions",
+    tagline: "Rajesh Kumar",
+    logo: "/T-logo.jpg",
+    testimonial:
+      "Working with this team has been absolutely incredible. Their attention to detail and commitment to excellence has transformed our business operations completely.",
+    author: "Kylie Macfarlane",
+    position: "CEO",
+    rating: 5,
+  },
+  {
+    id: 2,
+    company: "TechFlow Innovations",
+    tagline: "Priya Verma",
+    logo: "/T-logo.jpg",
+    testimonial:
+      "The level of professionalism and expertise delivered exceeded all our expectations. Our project was completed on time and within budget.",
+    author: "Michael Chen",
+    position: "CTO",
+    rating: 5,
+  },
+  {
+    id: 3,
+    company: "Global Dynamics Corp",
+    tagline: "Ankit Sharma",
+    logo: "/T-logo.jpg",
+    testimonial:
+      "Outstanding service and support throughout our entire partnership. They truly understand what it means to deliver quality solutions.",
+    author: "Sarah Johnson",
+    position: "Operations Director",
+    rating: 5,
+  },
+  {
+    id: 4,
+    company: "NextGen Solutions",
+    tagline: "Sneha Nair",
+    logo: "/T-logo.jpg",
+    testimonial:
+      "Their innovative approach and dedication to customer satisfaction has made them our go-to partner for all major projects.",
+    author: "David Rodriguez",
+    position: "Project Manager",
+    rating: 5,
+  },
+]
 
   const renderStars = (rating: number) => {
     return Array.from({ length: 5 }, (_, i) => (
@@ -108,16 +108,7 @@ export default function TestimonialsPage() {
                     </div>
 
                     <div className="mb-4">
-                      <Quote className="w-5 h-5 text-gray-400 mb-2" />
-                      <p className="text-gray-700 leading-relaxed italic">"{testimonial.testimonial}"</p>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="font-medium text-gray-900">{testimonial.author}</p>
-                        <p className="text-sm text-gray-600">{testimonial.position}</p>
-                      </div>
-                      <div className="flex items-center gap-1">{renderStars(testimonial.rating)}</div>
+                      <p className="text-gray-700 leading-relaxed italic">{testimonial.testimonial}</p>
                     </div>
                   </div>
                 </div>

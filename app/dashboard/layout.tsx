@@ -5,7 +5,17 @@ import type React from "react"
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, ImageIcon, Briefcase, Users, MessageSquare, FileText, UserCheck, Menu } from "lucide-react"
+import {
+  LayoutDashboard,
+  ImageIcon,
+  Briefcase,
+  Users,
+  MessageSquare,
+  FileText,
+  UserCheck,
+  Menu,
+  TrendingUp,
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
@@ -13,6 +23,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 const navigation = [
   { name: "Overview", href: "/dashboard", icon: LayoutDashboard },
   { name: "Banner", href: "/dashboard/banner", icon: ImageIcon },
+  { name: "Stats", href: "/dashboard/stats", icon: TrendingUp },
   { name: "Services", href: "/dashboard/services", icon: Briefcase },
   { name: "Partners", href: "/dashboard/partners", icon: Users },
   { name: "Team", href: "/dashboard/team", icon: UserCheck },

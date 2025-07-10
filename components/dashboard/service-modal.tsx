@@ -2,69 +2,57 @@
 
 import type React from "react"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-
+import toast from "react-hot-toast"
 interface Service {
-  id: string
-  title: string
-  image: string
-  description?: string
+  serviceType: string
+  image: File
 }
 
 interface ServiceModalProps {
   isOpen: boolean
   onClose: () => void
-  onSave: (service: Omit<Service, "id">) => void
+  onSave: (service:FormData) => void
   service?: Service | null
 }
 
-export function ServiceModal({ isOpen, onClose, onSave, service }: ServiceModalProps) {
-  const [formData, setFormData] = useState({
-    title: "",
-    image: "",
-    description: "",
-  })
-
-  useEffect(() => {
-    if (service) {
-      setFormData({
-        title: service.title,
-        image: service.image,
-        description: service.description || "",
-      })
-    } else {
-      setFormData({
-        title: "",
-        image: "",
-        description: "",
-      })
+export function ServiceModal({ isOpen, onClose, onSave }: ServiceModalProps) {
+   const [serviceType,setServiceType]=useState("")
+   const [file,setfile]=useState<File|null>(null)
+   const handleFileChange=(e:React.ChangeEvent<HTMLInputElement>)=>{
+    if(e.target.files){
+      setfile(e.target.files[0]);
     }
-  }, [service])
+   }
+
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    onSave(formData)
+    e.preventDefault();
+    if(!file)return toast.error("please upload image")
+      const formdata=new FormData();
+     formdata.append("serviceType",serviceType),
+     formdata.append("image",file)
+    onSave(formdata)
   }
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>{service ? "Edit Service" : "Add New Service"}</DialogTitle>
+          <DialogTitle>Add New Service</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="title">Title</Label>
             <Input
               id="title"
-              value={formData.title}
-              onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+              onChange={(e) =>setServiceType(e.target.value)}
               placeholder="Enter service title"
+              accept="image/*"
               required
             />
           </div>
@@ -72,27 +60,17 @@ export function ServiceModal({ isOpen, onClose, onSave, service }: ServiceModalP
             <Label htmlFor="image">Image URL</Label>
             <Input
               id="image"
-              value={formData.image}
-              onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-              placeholder="Enter image URL"
+              type="file"
               required
+              onChange={handleFileChange}
             />
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
-            <Textarea
-              id="description"
-              value={formData.description}
-              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              placeholder="Enter service description"
-              rows={3}
-            />
-          </div>
+         
           <div className="flex justify-end space-x-2">
             <Button type="button" variant="outline" onClick={onClose}>
               Cancel
             </Button>
-            <Button type="submit">{service ? "Update" : "Create"}</Button>
+            <Button type="submit">Create"</Button>
           </div>
         </form>
       </DialogContent>

@@ -78,6 +78,7 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -119,7 +120,9 @@
   body {
     @apply bg-background text-foreground;
   }
+  
 }
+ 
 
 .dark-blue{
   color:#0063E0;
@@ -133,4 +136,11 @@
 }
 .light-blue-bg{
   background-color:#00FFEF;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE & Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
 }

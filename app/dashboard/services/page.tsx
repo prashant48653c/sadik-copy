@@ -1,59 +1,44 @@
 "use client"
 
-import { useState } from "react"
+import { useState,useEffect} from "react"
 import Image from "next/image"
 import { Plus, Edit, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ServiceModal } from "@/components/dashboard/service-modal"
-
-interface Service {
-  id: string
-  title: string
-  image: string
-  description?: string
-}
+import {Service,getService,createService,deleteService}from "@/service/service"
+import toast from "react-hot-toast"
 
 export default function ServicesPage() {
-  const [services, setServices] = useState<Service[]>([
-    {
-      id: "1",
-      title: "Web Development",
-      image: "/placeholder.svg?height=200&width=300",
-      description: "Custom web development solutions",
-    },
-    {
-      id: "2",
-      title: "Mobile Apps",
-      image: "/placeholder.svg?height=200&width=300",
-      description: "Native and cross-platform mobile applications",
-    },
-  ])
-
+  const [services, setServices] = useState<Service[]>([])
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [editingService, setEditingService] = useState<Service | null>(null)
 
-  const handleEdit = (service: Service) => {
-    setEditingService(service)
-    setIsModalOpen(true)
-  }
-
-  const handleDelete = (id: string) => {
-    setServices(services.filter((service) => service.id !== id))
-  }
-
-  const handleSave = (serviceData: Omit<Service, "id">) => {
-    if (editingService) {
-      setServices(
-        services.map((service) =>
-          service.id === editingService.id ? { ...serviceData, id: editingService.id } : service,
-        ),
-      )
-    } else {
-      setServices([...services, { ...serviceData, id: Date.now().toString() }])
+  useEffect(()=>{
+    async function fetchService(){
+      const responce = await getService();
+      if(responce){
+        setServices(responce)
+      }
     }
+    fetchService()
+  },[])
+
+
+
+  const handleDelete = async(id: Number) => {
+    const response = await deleteService(id);
+    toast.success("service deleted successfully")
+  }
+
+  const handleSave =async (serviceData:FormData) => {
+     const responce = await createService(serviceData);
+     if(responce){
+      console.log(responce)
+      toast.success("Service created succesfully");
+     }else{
+      toast.error("Service creation failed")
+     }
     setIsModalOpen(false)
-    setEditingService(null)
   }
 
   return (
@@ -76,24 +61,20 @@ export default function ServicesPage() {
               <div className="relative">
                 <Image
                   src={service.image || "/placeholder.svg"}
-                  alt={service.title}
+                  alt={service.serviceType}
                   width={300}
                   height={200}
                   className="w-full h-48 object-cover"
                 />
                 <div className="absolute top-2 right-2 flex space-x-1">
-                  <Button size="sm" variant="secondary" onClick={() => handleEdit(service)}>
-                    <Edit className="h-3 w-3" />
-                  </Button>
-                  <Button size="sm" variant="destructive" onClick={() => handleDelete(service.id)}>
+                  <Button size="sm" variant="destructive" onClick={() => handleDelete(Number(service.id))}>
                     <Trash2 className="h-3 w-3" />
                   </Button>
                 </div>
               </div>
             </CardContent>
             <CardHeader>
-              <CardTitle className="text-lg">{service.title}</CardTitle>
-              {service.description && <p className="text-sm text-muted-foreground">{service.description}</p>}
+              <CardTitle className="text-lg">{service.serviceType}</CardTitle>
             </CardHeader>
           </Card>
         ))}
@@ -103,10 +84,8 @@ export default function ServicesPage() {
         isOpen={isModalOpen}
         onClose={() => {
           setIsModalOpen(false)
-          setEditingService(null)
         }}
         onSave={handleSave}
-        service={editingService}
       />
     </div>
   )
