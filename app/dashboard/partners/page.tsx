@@ -1,59 +1,83 @@
 "use client"
-
-import { useState } from "react"
+import { useState,useEffect} from "react"
 import Image from "next/image"
 import { Plus, Edit, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 import { PartnerModal } from "@/components/dashboard/partner-modal"
+import {fetchPartners,Partner,deletePartners,createPartner} from "@/service/partner.service"
+import { Spinner } from "@/components/ui/spinner"
+import toast from "react-hot-toast"
 
-interface Partner {
-  id: string
-  name: string
-  image: string
-}
 
 export default function PartnersPage() {
-  const [partners, setPartners] = useState<Partner[]>([
-    {
-      id: "1",
-      name: "Partner Company 1",
-      image: "/placeholder.svg?height=100&width=200",
-    },
-    {
-      id: "2",
-      name: "Partner Company 2",
-      image: "/placeholder.svg?height=100&width=200",
-    },
-  ])
-
+  const [partners, setPartners] = useState<Partner[]>([])
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [editingPartner, setEditingPartner] = useState<Partner | null>(null)
-
-  const handleEdit = (partner: Partner) => {
-    setEditingPartner(partner)
-    setIsModalOpen(true)
-  }
-
-  const handleDelete = (id: string) => {
-    setPartners(partners.filter((partner) => partner.id !== id))
-  }
-
-  const handleSave = (partnerData: Omit<Partner, "id">) => {
-    if (editingPartner) {
-      setPartners(
-        partners.map((partner) =>
-          partner.id === editingPartner.id ? { ...partnerData, id: editingPartner.id } : partner,
-        ),
-      )
-    } else {
-      setPartners([...partners, { ...partnerData, id: Date.now().toString() }])
+  const [loading,setLoading]=useState(true)
+  async function getPartners(){
+      try {
+        const response = await fetchPartners();
+      if(response){
+        setPartners(response)
+        setLoading(false)
+           }else{
+      setLoading(false)
     }
-    setIsModalOpen(false)
-    setEditingPartner(null)
+      } catch (error) {
+        setLoading(false)
+        toast.error("failed to fetch partners")
+        console.error("failed to fetch partners:",error)
+      }}
+  useEffect(()=>{
+      getPartners()
+  },[])
+
+  const handleDelete = async(id: number) => {
+    try {
+      const response = await deletePartners(id);
+      if(response){
+        toast.success("partner deleted successfully");
+        getPartners()
+
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error("failed to delete partner")
+    }
   }
 
-  return (
+
+  const handleSave = async(partnerData:FormData) => {
+    try {
+      setIsModalOpen(false);
+      setLoading(true);
+      const response =await createPartner(partnerData);
+      if(response){
+        await  getPartners();
+        setLoading(false)
+        toast.success("partner created successfully");
+      }
+    } catch (error) {
+      console.error(error);
+        setLoading(false)
+
+      toast.error("failed to create partner ")
+    }
+
+  }
+
+  return  (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
@@ -65,44 +89,54 @@ export default function PartnersPage() {
           Add Partner
         </Button>
       </div>
-
-      <div className="grid gap-6 md:grid-cols-3 lg:grid-cols-4">
+       {
+        loading?<div><Spinner size="small" className="text-primary" /></div>:<div className="grid gap-6 md:grid-cols-3 lg:grid-cols-4">
         {partners.map((partner) => (
           <Card key={partner.id} className="overflow-hidden">
             <CardContent className="p-0">
               <div className="relative">
                 <Image
                   src={partner.image || "/placeholder.svg"}
-                  alt={partner.name}
+                  alt="partner"
                   width={200}
                   height={100}
                   className="w-full h-24 object-contain bg-gray-50 p-4"
                 />
                 <div className="absolute top-2 right-2 flex space-x-1">
-                  <Button size="sm" variant="secondary" onClick={() => handleEdit(partner)}>
-                    <Edit className="h-3 w-3" />
-                  </Button>
-                  <Button size="sm" variant="destructive" onClick={() => handleDelete(partner.id)}>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                  <Button size="sm" variant="destructive">
                     <Trash2 className="h-3 w-3" />
                   </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                   <AlertDialogHeader>
+                  <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                 <AlertDialogDescription>
+                    You want to delete this partner!
+                   </AlertDialogDescription>
+                     </AlertDialogHeader>
+                     <AlertDialogFooter>
+                     <AlertDialogCancel>Cancel</AlertDialogCancel>
+                   <AlertDialogAction onClick={() => handleDelete(Number(partner.id))}>Delete</AlertDialogAction>
+                   </AlertDialogFooter>
+                 </AlertDialogContent>
+                  </AlertDialog>
                 </div>
-              </div>
-              <div className="p-3">
-                <h3 className="font-medium text-sm text-center">{partner.name}</h3>
               </div>
             </CardContent>
           </Card>
         ))}
       </div>
+       }
+     
 
       <PartnerModal
         isOpen={isModalOpen}
         onClose={() => {
           setIsModalOpen(false)
-          setEditingPartner(null)
         }}
         onSave={handleSave}
-        partner={editingPartner}
       />
     </div>
   )

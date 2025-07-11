@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-
+import toast from "react-hot-toast"
 interface TeamMember {
   id: string
   name: string
@@ -22,7 +22,7 @@ interface TeamMember {
 interface TeamModalProps {
   isOpen: boolean
   onClose: () => void
-  onSave: (member: Omit<TeamMember, "id">) => void
+  onSave: (member:FormData) => void
   member?: TeamMember | null
 }
 
@@ -33,9 +33,10 @@ export function TeamModal({ isOpen, onClose, onSave, member }: TeamModalProps) {
     role: "",
     title: "",
     linkedin: "",
-    email: "",
-    profileImg: "",
+    email: ""
   })
+    const [file,setfile]=useState<File|null>()
+
 
   useEffect(() => {
     if (member) {
@@ -46,7 +47,6 @@ export function TeamModal({ isOpen, onClose, onSave, member }: TeamModalProps) {
         title: member.title,
         linkedin: member.linkedin,
         email: member.email,
-        profileImg: member.profileImg,
       })
     } else {
       setFormData({
@@ -56,15 +56,29 @@ export function TeamModal({ isOpen, onClose, onSave, member }: TeamModalProps) {
         title: "",
         linkedin: "",
         email: "",
-        profileImg: "",
       })
     }
   }, [member])
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    onSave(formData)
+    e.preventDefault();
+    const formdata=new FormData();
+    formdata.append("name",formData.name);
+    formdata.append("address",formData.address);
+    formdata.append("role",formData.role);
+    formdata.append("title",formData.title);
+    formdata.append("linkedin",formData.linkedin);
+    formdata.append("email",formData.email);
+    if(file){
+      formdata.append("image",file)
+    }
+    onSave(formdata)
   }
+    const handleFileChange=(e:React.ChangeEvent<HTMLInputElement>)=>{
+     if(e.target.files){
+       setfile(e.target.files[0]);
+     }
+    }
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -138,12 +152,24 @@ export function TeamModal({ isOpen, onClose, onSave, member }: TeamModalProps) {
           </div>
           <div className="space-y-2">
             <Label htmlFor="profileImg">Profile Image URL</Label>
+          {!file && member?.profileImg && (
+  <div className="mt-2">
+    <p className="text-sm text-muted-foreground mb-1">Current Image:</p>
+    <img
+      src={member.profileImg}
+      alt="Current Profile"
+      className="h-16 w-16 rounded-md object-cover"
+    />
+  </div>
+)}
+
+
             <Input
               id="profileImg"
-              value={formData.profileImg}
-              onChange={(e) => setFormData({ ...formData, profileImg: e.target.value })}
+              type="file"
+              onChange={handleFileChange}
               placeholder="Enter profile image URL"
-              required
+             
             />
           </div>
           <div className="flex justify-end space-x-2">

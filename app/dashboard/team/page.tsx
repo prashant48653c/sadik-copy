@@ -1,69 +1,93 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Plus, Edit, Trash2, Mail, Linkedin } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { TeamModal } from "@/components/dashboard/team-modal"
-
-interface TeamMember {
-  id: string
-  name: string
-  address: string
-  role: string
-  title: string
-  linkedin: string
-  email: string
-  profileImg: string
-}
-
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+import {TeamMember,getTeam,deleteTeam,createTeam, updateTeam}from "@/service/team.service"
+import { Spinner } from "@/components/ui/spinner"
+import toast from "react-hot-toast"
 export default function TeamPage() {
-  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([
-    {
-      id: "1",
-      name: "John Doe",
-      address: "New York, NY",
-      role: "Frontend Developer",
-      title: "Senior Developer",
-      linkedin: "https://linkedin.com/in/johndoe",
-      email: "john@example.com",
-      profileImg: "/placeholder.svg?height=150&width=150",
-    },
-    {
-      id: "2",
-      name: "Jane Smith",
-      address: "San Francisco, CA",
-      role: "Backend Developer",
-      title: "Lead Developer",
-      linkedin: "https://linkedin.com/in/janesmith",
-      email: "jane@example.com",
-      profileImg: "/placeholder.svg?height=150&width=150",
-    },
-  ])
-
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([])
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingMember, setEditingMember] = useState<TeamMember | null>(null)
+  const [loading,setLoading]=useState<boolean>(true)
+  async function fetchTeam(){
+    try {
+      setLoading(false);
+      const responce =await getTeam();
+      if(responce){
+        setLoading(false);
+        setTeamMembers(responce);
+      }
+    } catch (error) {
+      toast("no data found")
+    }
+  }
+  useEffect(()=>{
+   fetchTeam();
+  },[])
 
   const handleEdit = (member: TeamMember) => {
     setEditingMember(member)
     setIsModalOpen(true)
   }
 
-  const handleDelete = (id: string) => {
-    setTeamMembers(teamMembers.filter((member) => member.id !== id))
+  const handleDelete =async (id: number) => {
+      try {
+        const responce=await deleteTeam(id);
+         if(responce){
+          toast.success("team deleted successfully");
+          await fetchTeam();
+         }
+      } catch (error) {
+        toast.error("failed to delete team")
+      }
   }
 
-  const handleSave = (memberData: Omit<TeamMember, "id">) => {
+  const handleSave = async(memberData:FormData) => {
     if (editingMember) {
-      setTeamMembers(
-        teamMembers.map((member) =>
-          member.id === editingMember.id ? { ...memberData, id: editingMember.id } : member,
-        ),
-      )
+       try {
+        setLoading(true)
+        const responce = await updateTeam(Number(editingMember.id), memberData);
+        if(responce){
+          await fetchTeam();
+          setLoading(false)
+            toast.success("team updated successfully");
+        }
+      } catch (error) {
+                  setLoading(false)
+
+        toast.error("failed to update team")
+      }
     } else {
-      setTeamMembers([...teamMembers, { ...memberData, id: Date.now().toString() }])
+      try {
+        setLoading(true)
+        const responce = await createTeam(memberData);
+        if(responce){
+          await fetchTeam();
+          setLoading(false)
+            toast.success("team created successfully");
+        }
+      } catch (error) {
+                  setLoading(false)
+
+        toast.error("failed to create team")
+      }
     }
     setIsModalOpen(false)
     setEditingMember(null)
@@ -82,8 +106,11 @@ export default function TeamPage() {
         </Button>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {teamMembers.map((member) => (
+      <div className="grid gap-6 md:grid-cols-2  lg:grid-cols-3">
+
+        {loading?
+        <div><Spinner/></div> :
+        teamMembers.map((member) => (
           <Card key={member.id} className="overflow-hidden">
             <CardContent className="p-0">
               <div className="relative">
@@ -91,9 +118,25 @@ export default function TeamPage() {
                   <Button size="sm" variant="secondary" onClick={() => handleEdit(member)}>
                     <Edit className="h-3 w-3" />
                   </Button>
-                  <Button size="sm" variant="destructive" onClick={() => handleDelete(member.id)}>
+                      <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                  <Button size="sm" variant="destructive">
                     <Trash2 className="h-3 w-3" />
                   </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                   <AlertDialogHeader>
+                  <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                 <AlertDialogDescription>
+                    You want to delete this partner!
+                   </AlertDialogDescription>
+                     </AlertDialogHeader>
+                     <AlertDialogFooter>
+                     <AlertDialogCancel>Cancel</AlertDialogCancel>
+                   <AlertDialogAction onClick={() => handleDelete(Number(member.id))}>Delete</AlertDialogAction>
+                   </AlertDialogFooter>
+                 </AlertDialogContent>
+                  </AlertDialog>
                 </div>
               </div>
             </CardContent>

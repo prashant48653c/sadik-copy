@@ -33,8 +33,9 @@ export default function RootLayout({
         <ClientToaster/>
         {/* Main content */}
         {children}
+              <Footer></Footer>
+
       </body>
-      <Footer></Footer>
     </html>
   );
 }

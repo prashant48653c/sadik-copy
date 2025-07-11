@@ -8,16 +8,11 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import toast from "react-hot-toast"
-interface Service {
-  serviceType: string
-  image: File
-}
 
 interface ServiceModalProps {
   isOpen: boolean
   onClose: () => void
   onSave: (service:FormData) => void
-  service?: Service | null
 }
 
 export function ServiceModal({ isOpen, onClose, onSave }: ServiceModalProps) {

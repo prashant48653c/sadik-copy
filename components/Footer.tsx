@@ -21,7 +21,7 @@ const Footer = () => {
   ]
 
   return (
-    <footer className="bg-black text-white py-12 border-t border-gray-800">
+    <div className="bg-black text-white py-12 border-t border-gray-800">
       <div className="container mx-auto w-10/12">
         <div className="grid md:grid-cols-4 gap-12">
           {/* Logo and Social */}
@@ -176,7 +176,7 @@ const Footer = () => {
           <p className="text-sm text-gray-400">© 2025 Sadiksha Overseas. All rights reserved.</p>
         </div>
       </div>
-    </footer>
+    </div>
   )
 }
 
