@@ -56,7 +56,7 @@ export default function HousekeepingRecruitmentPage() {
       <section className="py-4 px-6 w-11/12 mx-auto grid md:grid-cols-2 items-center">
         <div>
           <h2 className="text-xl md:text-2xl font-bold text-cyan-900 border-l-4 border-lime-500 pl-4 mb-4">
-            Hire Skilled Indian Housekeeping Staff Across the Asia Pacific
+            Hire Skilled  Housekeeping Staff Across the Asia Pacific
           </h2>
           <p className="text-gray-700 text-lg text-justify">
             Sadiksha Overseas connects you with trustworthy and detail-focused housekeeping professionals. We supply top-tier staff who help maintain hygiene, comfort, and a positive guest experience across hospitality, healthcare, and residential sectors.
@@ -109,7 +109,7 @@ export default function HousekeepingRecruitmentPage() {
       {/* Benefits */}
       <section className="bg-cyan-700 py-12 text-white">
         <div className="text-center mb-8">
-          <h2 className="text-2xl font-semibold">Benefits of Hiring Indian Housekeeping Staff</h2>
+          <h2 className="text-2xl font-semibold">Benefits of Hiring  Housekeeping Staff</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-6xl mx-auto px-4">
           {benefits.map((b, i) => (

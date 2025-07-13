@@ -87,9 +87,8 @@ const ServiceFooter = () => {
     </div>
   </div>
 </section>
- <section className="dark-blue-bg py-12">
-      <div className="max-w-11/12 mx-auto px-6">
-        <h2 className="text-white text-xl md:text-2xl font-semibold mb-6">Countries We Serve</h2>
+ <section className="dark-blue-bg w-full flex flex-col items-center py-12">
+      <div className="max-w-11/12  mx-auto px-6">
         <div className="relative">
         <div
   ref={scrollRef}
@@ -112,21 +111,7 @@ const ServiceFooter = () => {
             ))}
           </div>
 
-          {/* Scroll Buttons */}
-          <div className="absolute right-0 top-1/2 -translate-y-1/2 flex gap-2 pr-2">
-            <button
-              onClick={() => scroll('left')}
-              className="bg-white text-black px-2 py-1 border hover:bg-gray-200"
-            >
-              &lt;
-            </button>
-            <button
-              onClick={() => scroll('right')}
-              className="bg-white text-black px-2 py-1 border hover:bg-gray-200"
-            >
-              &gt;
-            </button>
-          </div>
+       
         </div>
       </div>
     </section>
@@ -181,13 +166,7 @@ const ServiceFooter = () => {
         </div>
       </div>
 
-      {/* Countries */}
-      <div>
-        <h3 className="text-2xl font-semibold text-cyan-700 mb-4">Countries We Serve</h3>
-        <p className="text-gray-700">
-          UAE, Qatar, Oman, Bahrain, Kuwait, Singapore, Malaysia, Japan, and beyond.
-        </p>
-      </div>
+ 
 
       {/* How It Works */}
       <div>
@@ -207,8 +186,10 @@ const ServiceFooter = () => {
           When you choose Sadiksha Overseas, you're choosing reliability, quality, and professionalism.
           Let’s discuss your staffing needs today.
         </p>
-        <button className="bg-cyan-700 hover:bg-cyan-800 text-white font-semibold px-6 py-3 rounded">
+        <button  className="bg-cyan-700 hover:bg-cyan-800 text-white font-semibold px-6 py-3 rounded">
+          <a href="contact">
           Contact Us Now
+          </a>
         </button>
       </div>
     </section>

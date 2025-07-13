@@ -58,10 +58,10 @@ export default function ChefRecruitmentPage() {
        <section className="py-4 px-6 w-11/12 mx-auto grid md:grid-cols-2 items-center  ">
   <div>
     <h2 className="text-xl md:text-2xl font-bold text-cyan-900 border-l-4 border-lime-500 pl-4 mb-4">
-      Hire Expert Indian Chefs in the Asia Pacific Region
+      Hire Expert  Chefs in the Asia Pacific Region
     </h2>
     <p className="text-gray-700 text-lg text-justify">
-      At Vira International, we specialize in recruiting top-tier Indian chefs who bring a wealth of experience,
+      At Vira International, we specialize in recruiting top-tier  chefs who bring a wealth of experience,
       creativity and dedication to your kitchens. With over 30 years of expertise in hospitality staffing, we are
       committed to connecting you with chefs who can enhance the dining experience and meet the high standards of
       the Asia Pacific's dynamic hospitality industry.
@@ -70,7 +70,7 @@ export default function ChefRecruitmentPage() {
   <div className="flex justify-center">
     <Image
       src="/oilfield.jpg" // ⬅️ Make sure this matches the uploaded image path
-      alt="Indian Chef"
+      alt=" Chef"
       width={400}
       height={300}
       className="rounded-md object-cover"
@@ -111,7 +111,7 @@ export default function ChefRecruitmentPage() {
           <div>
             <h1  className="text-2xl font-bold text-blue-700 border-blue-300 mb-4">Why Choose Vira International for Chef Recruitment?</h1>
             <ul className="list-disc list-inside text-gray-700 space-y-2">
-              <li>Verified & experienced Indian chefs</li>
+              <li>Verified & experienced  chefs</li>
               <li>Tailored recruitment process</li>
               <li>International culinary standards</li>
               <li>Visa & relocation assistance</li>
@@ -125,7 +125,7 @@ export default function ChefRecruitmentPage() {
       {/* Benefits */}
       <section className="bg-cyan-700 py-12 text-white">
         <div className="text-center mb-8">
-          <h2 className="text-2xl font-semibold">Benefits Of Hiring Indian Chefs With Vira International</h2>
+          <h2 className="text-2xl font-semibold">Benefits Of Hiring  Chefs With Vira International</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-6xl mx-auto px-4">
           {benefits.map((b, i) => (

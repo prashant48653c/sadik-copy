@@ -54,7 +54,7 @@ export default function LivestockRecruitmentPage() {
       <section className="py-4 px-6 w-11/12 mx-auto grid md:grid-cols-2 items-center">
         <div>
           <h2 className="text-xl md:text-2xl font-bold text-cyan-900 border-l-4 border-lime-500 pl-4 mb-4">
-            Hire Reliable Indian Livestock Workers in Asia-Pacific
+            Hire Reliable  Livestock Workers in Asia-Pacific
           </h2>
           <p className="text-gray-700 text-lg text-justify">
             Sadiksha Overseas provides dedicated livestock and farm staff, trained in animal handling, breeding, and hygiene. Perfect for dairies, poultry farms, and agri-enterprises seeking skilled manpower.
@@ -104,7 +104,7 @@ export default function LivestockRecruitmentPage() {
 
       <section className="bg-cyan-700 py-12 text-white">
         <div className="text-center mb-8">
-          <h2 className="text-2xl font-semibold">Benefits of Hiring Indian Livestock Staff</h2>
+          <h2 className="text-2xl font-semibold">Benefits of Hiring  Livestock Staff</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-6xl mx-auto px-4">
           {benefits.map((b, i) => (

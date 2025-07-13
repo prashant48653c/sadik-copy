@@ -57,7 +57,7 @@ export default function ConstructionRecruitmentPage() {
       <section className="py-4 px-6 w-11/12 mx-auto grid md:grid-cols-2 items-center">
         <div>
           <h2 className="text-xl md:text-2xl font-bold text-cyan-900 border-l-4 border-lime-500 pl-4 mb-4">
-            Hire Expert Indian Construction Workers in the Asia Pacific Region
+            Hire Expert  Construction Workers in the Asia Pacific Region
           </h2>
           <p className="text-gray-700 text-lg text-justify">
             At Sadiksha Overseas, we specialize in recruiting top-tier construction professionals who bring a wealth
@@ -112,7 +112,7 @@ export default function ConstructionRecruitmentPage() {
       {/* Benefits */}
       <section className="bg-cyan-700 py-12 text-white">
         <div className="text-center mb-8">
-          <h2 className="text-2xl font-semibold">Benefits of Hiring Indian Construction Workers</h2>
+          <h2 className="text-2xl font-semibold">Benefits of Hiring  Construction Workers</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-6xl mx-auto px-4">
           {benefits.map((b, i) => (

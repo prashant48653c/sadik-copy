@@ -87,57 +87,58 @@ export default function ContactPage() {
           </div>
 
           {/* Contact Information */}
-          <div className="bg-white rounded-lg p-8 shadow-sm">
-            <h3 className="text-xl font-bold text-gray-900 mb-8">HEAD OFFICE</h3>
+        <div className="bg-white rounded-lg p-8 shadow-sm">
+  <h3 className="text-2xl font-bold text-gray-900 mb-8">HEAD OFFICE</h3>
 
-            <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <div className="w-6 h-6 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                  <MapPin className="w-3 h-3 text-white" />
-                </div>
-                <div>
-                  <p className="text-gray-900 font-medium">Samakushi-26, Kathmandu, Nepal</p>
-                </div>
-              </div>
+  <div className="space-y-6">
+    <div className="flex items-start gap-4">
+      <div className="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+        <MapPin className="w-4 h-4 text-white" />
+      </div>
+      <div>
+        <p className="text-gray-900 font-medium text-lg">Samakushi-26, Kathmandu, Nepal</p>
+      </div>
+    </div>
 
-              <div className="flex items-start gap-4">
-                <div className="w-6 h-6 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                  <Phone className="w-3 h-3 text-white" />
-                </div>
-                <div>
-                  <p className="text-gray-900 font-medium">+977 9851000327</p>
-                </div>
-              </div>
+    <div className="flex items-start gap-4">
+      <div className="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+        <Phone className="w-4 h-4 text-white" />
+      </div>
+      <div>
+        <p className="text-gray-900 font-medium text-lg">+977 9851000327</p>
+      </div>
+    </div>
 
-              <div className="flex items-start gap-4">
-                <div className="w-6 h-6 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                  <Mail className="w-3 h-3 text-white" />
-                </div>
-                <div>
-                  <p className="text-gray-900 font-medium">info@sadiksha.com.np</p>
-                  <p className="text-gray-900 font-medium">md@sadiksha.com.np</p>
-                </div>
-              </div>
+    <div className="flex items-start gap-4">
+      <div className="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+        <Mail className="w-4 h-4 text-white" />
+      </div>
+      <div>
+        <p className="text-gray-900 font-medium text-lg">info@sadiksha.com.np</p>
+        <p className="text-gray-900 font-medium text-lg">md@sadiksha.com.np</p>
+      </div>
+    </div>
 
-              <div className="flex items-start gap-4">
-                <div className="w-6 h-6 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                  <Globe className="w-3 h-3 text-white" />
-                </div>
-                <div>
-                  <p className="text-gray-900 font-medium">http://www.sadiksha.com.np</p>
-                </div>
-              </div>
-            </div>
+    <div className="flex items-start gap-4">
+      <div className="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+        <Globe className="w-4 h-4 text-white" />
+      </div>
+      <div>
+        <p className="text-gray-900 font-medium text-lg">http://www.sadiksha.com.np</p>
+      </div>
+    </div>
+  </div>
 
-            {/* Map Placeholder */}
-            <div className="mt-8 bg-gray-100 rounded-lg h-48 flex items-center justify-center">
-              <div className="text-center text-gray-500">
-                <MapPin className="w-8 h-8 mx-auto mb-2" />
-                <p className="text-sm">Interactive Map</p>
-                <p className="text-xs">Samakushi-26, Kathmandu</p>
-              </div>
-            </div>
-          </div>
+  {/* Map Placeholder */}
+  <div className="mt-8 bg-gray-100 rounded-lg h-48 flex items-center justify-center">
+    <div className="text-center text-gray-500">
+      <MapPin className="w-10 h-10 mx-auto mb-2" />
+      <p className="text-base">Interactive Map</p>
+      <p className="text-sm">Samakushi-26, Kathmandu</p>
+    </div>
+  </div>
+</div>
+
         </div>
 
       </div>

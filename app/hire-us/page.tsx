@@ -1,7 +1,9 @@
 "use client"
 import { Button } from "@/components/ui/button"
 import ServiceFooter from "@/components/service-footer";
+import { useRouter } from "next/navigation";
 export default function HirePage() {
+  const router = useRouter();
   return (
     <div className="bg-white">
       {/* Hero Banner */}
@@ -16,7 +18,7 @@ export default function HirePage() {
       <div className="max-w-11/12 mx-auto px-4 md:px-8 py-12 space-y-20">
         {/* Intro Section */}
         <div className="grid md:grid-cols-2 gap-10 items-center">
-          <div>
+          <div className="text-justify">
             <h1 className="text-4xl font-bold text-blue-800 mb-6">Hire Sadiksha Overseas</h1>
             <p className="text-gray-700 mb-4 text-lg">
               <strong>Trusted Manpower Partner Across Asia-Pacific</strong>
@@ -27,7 +29,7 @@ export default function HirePage() {
             <p className="text-gray-700">
               When you choose Sadiksha Overseas, you're choosing reliability, quality, and professionalism. Let's discuss your staffing needs today.
             </p>
-            <Button className="mt-6">Contact Us</Button>
+            <Button onClick={()=>router.push("/contact")} className="mt-6">Contact Us</Button>
           </div>
           <div className="flex justify-center">
             <img
