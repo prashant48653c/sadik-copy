@@ -68,7 +68,10 @@ export default function TeamPage() {
           await fetchTeam();
           setLoading(false)
             toast.success("team updated successfully");
-        }
+        }else{
+      toast.error("you must upload image ")
+      setLoading(false)
+     }
       } catch (error) {
                   setLoading(false)
 
@@ -82,7 +85,10 @@ export default function TeamPage() {
           await fetchTeam();
           setLoading(false)
             toast.success("team created successfully");
-        }
+        }else{
+      toast.error("you must upload image ")
+      setLoading(false)
+     }
       } catch (error) {
                   setLoading(false)
 

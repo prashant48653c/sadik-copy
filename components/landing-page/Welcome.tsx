@@ -10,21 +10,7 @@ const Welcome = () => {
               Welcome To{" "}
               <span className="relative inline-block text-blue-600 z-10">
                 Sadiksha Overseas
-                <svg
-                  className="absolute -bottom-4 left-1/2 -translate-x-1/2 z-[-1]"
-                  width="220"
-                  height="24"
-                  viewBox="0 0 220 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M2 18 C60 28, 160 5, 218 16"
-                    stroke="#2563EB"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                  />
-                </svg>
+         
               </span>
             </h2>
 

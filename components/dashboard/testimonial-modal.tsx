@@ -20,7 +20,7 @@ interface Testimonial {
 interface TestimonialModalProps {
   isOpen: boolean
   onClose: () => void
-  onSave: (testimonial: Omit<Testimonial, "id">) => void
+  onSave: (testimonial:FormData) => void
   testimonial?: Testimonial | null
 }
 
@@ -31,6 +31,7 @@ export function TestimonialModal({ isOpen, onClose, onSave, testimonial }: Testi
     subtitle: "",
     content: "",
   })
+    const [file,setfile]=useState<File|null>()
 
   useEffect(() => {
     if (testimonial) {
@@ -51,9 +52,21 @@ export function TestimonialModal({ isOpen, onClose, onSave, testimonial }: Testi
   }, [testimonial])
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    onSave(formData)
+    e.preventDefault();
+    const formdata=new FormData();
+    formdata.append("title",formData?.title)
+    formdata.append("subtitle",formData?.subtitle)
+    formdata.append("content",formData?.content)
+    if(file){
+     formdata.append("image",file)
+    }
+    onSave(formdata)
   }
+   const handleFileChange=(e:React.ChangeEvent<HTMLInputElement>)=>{
+       if(e.target.files){
+         setfile(e.target.files[0]);
+       }
+      }
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -84,13 +97,23 @@ export function TestimonialModal({ isOpen, onClose, onSave, testimonial }: Testi
           </div>
           <div className="space-y-2">
             <Label htmlFor="logo">Logo URL</Label>
-            <Input
-              id="logo"
-              value={formData.logo}
-              onChange={(e) => setFormData({ ...formData, logo: e.target.value })}
-              placeholder="Enter logo URL"
-              required
-            />
+             {!file && testimonial?.logo && (
+              <div className="mt-2">
+                <p className="text-sm text-muted-foreground mb-1">Current Image:</p>
+                <img
+                  src={testimonial.logo}
+                  alt="Current Profile"
+                  className="h-16 w-16 rounded-md object-cover"
+                />
+              </div>
+            )}
+                        <Input
+                          id="profileImg"
+                          type="file"
+                          onChange={handleFileChange}
+                          placeholder=" image URL"
+                         
+                        />
           </div>
           <div className="space-y-2">
             <Label htmlFor="content">Content</Label>
@@ -100,6 +123,7 @@ export function TestimonialModal({ isOpen, onClose, onSave, testimonial }: Testi
               onChange={(e) => setFormData({ ...formData, content: e.target.value })}
               placeholder="Enter testimonial content"
               rows={4}
+              required
             />
           </div>
           <div className="flex justify-end space-x-2">

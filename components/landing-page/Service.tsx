@@ -11,22 +11,7 @@ const Service = () => {
           Our Services
         </h2>
 
-        {/* SVG Underline */}
-        <svg
-          className="absolute -bottom-4 left-1/2 -translate-x-1/2 z-0"
-          width="180"
-          height="24"
-          viewBox="0 0 180 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M2 18 C50 28, 130 5, 178 16"
-            stroke="white"
-            strokeWidth="6"
-            strokeLinecap="round"
-          />
-        </svg>
+  
       </div>
     </div>
 

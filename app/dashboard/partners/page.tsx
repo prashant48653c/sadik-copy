@@ -67,7 +67,10 @@ export default function PartnersPage() {
         await  getPartners();
         setLoading(false)
         toast.success("partner created successfully");
-      }
+      }else{
+      toast.error("you must upload image ")
+      setLoading(false)
+     }
     } catch (error) {
       console.error(error);
         setLoading(false)

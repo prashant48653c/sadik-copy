@@ -1,59 +1,101 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Plus, Edit, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { TestimonialModal } from "@/components/dashboard/testimonial-modal"
-
-interface Testimonial {
-  id: string
-  logo: string
-  title: string
-  subtitle: string
-  content?: string
-}
-
+import {addTestimonial, getTestimonial,Testimonial,editTestimonial, deleteTestimonial}from "@/service/testimonial.service"
+import toast from "react-hot-toast"
+import { Spinner } from "@/components/ui/spinner"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 export default function TestimonialsPage() {
-  const [testimonials, setTestimonials] = useState<Testimonial[]>([
-    {
-      id: "1",
-      logo: "/placeholder.svg?height=60&width=60",
-      title: "Amazing Service",
-      subtitle: "John Doe, CEO at TechCorp",
-      content: "This company provided exceptional service and exceeded our expectations.",
-    },
-    {
-      id: "2",
-      logo: "/placeholder.svg?height=60&width=60",
-      title: "Highly Recommended",
-      subtitle: "Jane Smith, CTO at StartupXYZ",
-      content: "Professional team with great attention to detail.",
-    },
-  ])
-
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([])
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingTestimonial, setEditingTestimonial] = useState<Testimonial | null>(null)
+  const [loading,setLoading]=useState<Boolean>(true)
+    async function fetchTestimonial(){
+      try {
+        const responce = await getTestimonial();
+        if(responce){
+          setTestimonials(responce)
+          setLoading(false)
+        }
+      } catch (error) {
+        setLoading(false);
+        toast.error("no testimonial found")
+      }
+    }
+
+    useEffect(()=>{
+     fetchTestimonial();
+    },[])
 
   const handleEdit = (testimonial: Testimonial) => {
     setEditingTestimonial(testimonial)
     setIsModalOpen(true)
   }
 
-  const handleDelete = (id: string) => {
-    setTestimonials(testimonials.filter((testimonial) => testimonial.id !== id))
+  const handleDelete = async(id: string) => {
+    try {
+      setLoading(true)
+      const responce = await deleteTestimonial(Number(id));
+      if(responce){
+        toast.success("testimonial deleted successfully")
+        await fetchTestimonial()
+        setLoading(false)
+      }
+    } catch (error) {
+      toast.error("failed to delete testimonial")
+              setLoading(false)
+
+    }
   }
 
-  const handleSave = (testimonialData: Omit<Testimonial, "id">) => {
+  const handleSave = async(testimonialData:FormData) => {
+          setIsModalOpen(false)
+
     if (editingTestimonial) {
-      setTestimonials(
-        testimonials.map((testimonial) =>
-          testimonial.id === editingTestimonial.id ? { ...testimonialData, id: editingTestimonial.id } : testimonial,
-        ),
-      )
+     try {
+        setLoading(true);
+        const responce =await editTestimonial(testimonialData,Number(editingTestimonial?.id));
+        if(responce){
+          toast.success("testimonial updated successfully");
+          await fetchTestimonial();
+        }else{
+      toast.error("you must upload image ")
+      setLoading(false)
+     }
+      } catch (error) {
+        toast.error("failed to update testimonial");
+        setLoading(false)
+      }
     } else {
-      setTestimonials([...testimonials, { ...testimonialData, id: Date.now().toString() }])
+      try {
+        setLoading(true);
+        const responce =await addTestimonial(testimonialData);
+        if(responce){
+          toast.success("testimonial created successfully");
+          await fetchTestimonial();
+        }else{
+      toast.error("you must upload image ")
+      setLoading(false)
+     }
+      } catch (error) {
+        toast.error("failed to create testimonial, you must upload all fields");
+        setLoading(false)
+      }
     }
     setIsModalOpen(false)
     setEditingTestimonial(null)
@@ -73,7 +115,7 @@ export default function TestimonialsPage() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {testimonials.map((testimonial) => (
+        {loading?<div><Spinner></Spinner></div>: testimonials.map((testimonial) => (
           <Card key={testimonial.id} className="overflow-hidden">
             <CardHeader className="pb-3">
               <div className="flex items-start justify-between">
@@ -94,9 +136,25 @@ export default function TestimonialsPage() {
                   <Button size="sm" variant="ghost" onClick={() => handleEdit(testimonial)}>
                     <Edit className="h-3 w-3" />
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => handleDelete(testimonial.id)}>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                  <Button size="sm" variant="destructive">
                     <Trash2 className="h-3 w-3" />
                   </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                   <AlertDialogHeader>
+                  <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                 <AlertDialogDescription>
+                    You want to delete this partner!
+                   </AlertDialogDescription>
+                     </AlertDialogHeader>
+                     <AlertDialogFooter>
+                     <AlertDialogCancel>Cancel</AlertDialogCancel>
+                   <AlertDialogAction onClick={() => handleDelete((testimonial.id))}>Delete</AlertDialogAction>
+                   </AlertDialogFooter>
+                 </AlertDialogContent>
+                  </AlertDialog>
                 </div>
               </div>
             </CardHeader>

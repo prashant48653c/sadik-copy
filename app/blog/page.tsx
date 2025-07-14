@@ -1,52 +1,31 @@
-import Image from "next/image"
+"use client"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Calendar, Clock, ArrowRight } from "lucide-react"
-
+import { ArrowRight } from "lucide-react"
+import { getBlog,Blog } from "@/service/blog.service"
+import { useEffect,useState} from "react"
+import Link from "next/link"
+import toast from "react-hot-toast"
+import { Spinner } from "@/components/ui/spinner"
 export default function BlogPage() {
-const blogPosts = [
-  {
-    id: 1,
-    title: "If you are a young hospitality professional working in the Gulf this article is for you!",
-    excerpt: "Being the CEO of a hospitality recruitment company I receive a lot of resumes from hospitality...",
-    image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?crop=entropy&cs=tinysrgb&fit=crop&h=200&w=300",
-    date: "Aug 2024",
-    readTime: "5 min read",
-    category: "Career Advice",
-  },
-  {
-    id: 2,
-    title: "How To Make Your Chef CV Stand Out",
-    excerpt: "Having a good CV is vital if you are looking to move on in your career...",
-    image: "https://images.unsplash.com/photo-1543353071-873f17a7a088?crop=entropy&cs=tinysrgb&fit=crop&h=200&w=300",
-    date: "Aug 2024",
-    readTime: "4 min read",
-    category: "CV Tips",
-  },
-  
-  {
-    id: 4,
-    title: "Vira's Vision for the Future",
-    excerpt: "Most of us take life as it comes. We are so focused on the current events...",
-    image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?crop=entropy&cs=tinysrgb&fit=crop&h=200&w=300",
-    date: "Aug 2024",
-    readTime: "3 min read",
-    category: "Leadership",
-  },
-  {
-    id: 5,
-    title: "Essential Skills for International Hospitality Workers",
-    excerpt:
-      "Working in international hospitality requires a unique set of skills that go beyond technical expertise...",
-    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?crop=entropy&cs=tinysrgb&fit=crop&h=200&w=300",
-    date: "Jul 2024",
-    readTime: "7 min read",
-    category: "Skills Development",
-  },
-
-];
-
+const [blogs,setBlogs]=useState<Blog[]>([]);
+const [loading ,setLoading]=useState(true)
+  useEffect(()=>{
+  async function fetchBlogs(){
+    try {
+      const responce = await getBlog();
+      if(responce){
+        setBlogs(responce)
+        setLoading(false)
+      }
+    } catch (error) {
+       toast("no blogs availabe at the moment!")
+       setLoading(false)
+    }
+  }
+  fetchBlogs()
+  },[])
 
 
 
@@ -66,18 +45,21 @@ const blogPosts = [
 
         {/* Blog Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {blogPosts.map((post) => (
+          {loading?<div><Spinner></Spinner></div>:blogs.map((post) => (
+          
             <Card key={post.id} className="bg-white border border-[#0098B9] p-2 shadow-sm hover:shadow-md transition-shadow group cursor-pointer">
+              <Link href={`/blog/${post.id}`}>
               <div className="relative">
                 <img
-                  src={post.image || "/placeholder.svg"}
+                  src={post.thumbnailImg || "/placeholder.svg"}
                   alt={post.title}
                   width={300}
                   height={200}
                   className="w-full h-full object-cover rounded-t-lg"
                 />
                 <div className="absolute top-3 left-3">
-                  <Badge className="bg-green-500 text-white text-xs px-2 py-1">{post.date}</Badge>
+                  <Badge className="bg-green-500 text-white text-xs px-2 py-1">{new Date(post.createdAt).toLocaleDateString()}
+                  </Badge>
                 </div>
             
               </div>
@@ -87,7 +69,7 @@ const blogPosts = [
                   {post.title}
                 </h3>
 
-                <p className="text-gray-600 text-sm mb-4 line-clamp-3">{post.excerpt}</p>
+                <p className="text-gray-600 text-sm mb-4 line-clamp-3">{post.content}</p>
 
              
 
@@ -100,6 +82,7 @@ const blogPosts = [
                   <ArrowRight className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </CardContent>
+              </Link>
             </Card>
           ))}
         </div>

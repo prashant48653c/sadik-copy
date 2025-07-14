@@ -1,61 +1,30 @@
+"use client"
 import Image from "next/image"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Star, Quote } from "lucide-react"
-
+import {getTestimonial,Testimonial} from "@/service/testimonial.service"
+import { useEffect, useState } from "react"
+import toast from "react-hot-toast"
+import { Skeleton } from "@/components/ui/skeleton"
 export default function TestimonialsPage() {
- const testimonials = [
-  {
-    id: 1,
-    company: "Kylie Macfarlane Supreme Global Services Solutions",
-    tagline: "Rajesh Kumar",
-    logo: "/T-logo.jpg",
-    testimonial:
-      "Working with this team has been absolutely incredible. Their attention to detail and commitment to excellence has transformed our business operations completely.",
-    author: "Kylie Macfarlane",
-    position: "CEO",
-    rating: 5,
-  },
-  {
-    id: 2,
-    company: "TechFlow Innovations",
-    tagline: "Priya Verma",
-    logo: "/T-logo.jpg",
-    testimonial:
-      "The level of professionalism and expertise delivered exceeded all our expectations. Our project was completed on time and within budget.",
-    author: "Michael Chen",
-    position: "CTO",
-    rating: 5,
-  },
-  {
-    id: 3,
-    company: "Global Dynamics Corp",
-    tagline: "Ankit Sharma",
-    logo: "/T-logo.jpg",
-    testimonial:
-      "Outstanding service and support throughout our entire partnership. They truly understand what it means to deliver quality solutions.",
-    author: "Sarah Johnson",
-    position: "Operations Director",
-    rating: 5,
-  },
-  {
-    id: 4,
-    company: "NextGen Solutions",
-    tagline: "Sneha Nair",
-    logo: "/T-logo.jpg",
-    testimonial:
-      "Their innovative approach and dedication to customer satisfaction has made them our go-to partner for all major projects.",
-    author: "David Rodriguez",
-    position: "Project Manager",
-    rating: 5,
-  },
-]
-
-  const renderStars = (rating: number) => {
-    return Array.from({ length: 5 }, (_, i) => (
-      <Star key={i} className={`w-4 h-4 ${i < rating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"}`} />
-    ))
-  }
+ const [testimonial,setTestimonial]=useState<Testimonial[]>([]);
+ const [loading,setLoading]=useState(true)
+ useEffect(()=>{
+   async function fetchTestimonial(){
+     try {
+      const responce = await getTestimonial();
+      if(responce){
+        setLoading(false);
+        setTestimonial(responce);
+      }
+    } catch (error) {
+      toast("No testimonial found")
+      setLoading(false)
+    }
+   }
+   fetchTestimonial()
+ },[])
+   
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -85,7 +54,25 @@ export default function TestimonialsPage() {
         </div>
 
         <div className="grid gap-6 max-w-4xl">
-          {testimonials.map((testimonial) => (
+          {loading? 
+         <Card className="bg-white shadow-sm">
+    <CardContent className="p-6">
+      <div className="flex items-start gap-4">
+        <div className="w-16 h-16 rounded-full overflow-hidden flex items-center justify-center">
+          <Skeleton className="w-full h-full rounded-full" />
+        </div>
+        <div className="flex-1 space-y-3">
+          <Skeleton className="h-5 w-1/2" /> {/* title */}
+          <Skeleton className="h-4 w-1/3" /> {/* subtitle */}
+          <Skeleton className="h-4 w-full" /> {/* content line 1 */}
+          <Skeleton className="h-4 w-5/6" /> {/* content line 2 */}
+          <Skeleton className="h-4 w-2/3" /> {/* content line 3 */}
+        </div>
+      </div>
+    </CardContent>
+  </Card>
+
+          : testimonial.map((testimonial) => (
             <Card key={testimonial.id} className="bg-white shadow-sm hover:shadow-md transition-shadow">
               <CardContent className="p-6">
                 <div className="flex items-start gap-4">
@@ -93,7 +80,7 @@ export default function TestimonialsPage() {
                     <div className="w-16 h-16 rounded-full flex items-center justify-center">
                       <Image
                         src={testimonial.logo || "/placeholder.svg"}
-                        alt={`${testimonial.company} logo`}
+                        alt={`${testimonial.logo} logo`}
                         width={40}
                         height={40}
                         className="rounded-full w-full h-full border-4 border-[#00FFEF]"
@@ -103,12 +90,12 @@ export default function TestimonialsPage() {
 
                   <div className="flex-1 min-w-0">
                     <div className="mb-3">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-1">{testimonial.company}</h3>
-                      <p className="text-sm text-cyan-600 font-medium">{testimonial.tagline}</p>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-1">{testimonial.title}</h3>
+                      <p className="text-sm text-cyan-600 font-medium">{testimonial.subtitle}</p>
                     </div>
 
                     <div className="mb-4">
-                      <p className="text-gray-700 leading-relaxed italic">{testimonial.testimonial}</p>
+                      <p className="text-gray-700 leading-relaxed italic">{testimonial.content}</p>
                     </div>
                   </div>
                 </div>

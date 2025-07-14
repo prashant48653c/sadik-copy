@@ -16,23 +16,23 @@ interface Blog {
   title: string
   createdAt: string
   content: string
-  status: "published" | "draft"
 }
 
 interface BlogModalProps {
   isOpen: boolean
   onClose: () => void
-  onSave: (blog: Omit<Blog, "id">) => void
+  onSave: (blog:FormData) => void
   blog?: Blog | null
 }
 
 export function BlogModal({ isOpen, onClose, onSave, blog }: BlogModalProps) {
+ const [file,setfile]=useState<File|null>()
+  
   const [formData, setFormData] = useState({
     thumbnailImg: "",
     title: "",
     createdAt: "",
     content: "",
-    status: "draft" as "published" | "draft",
   })
 
   useEffect(() => {
@@ -42,7 +42,6 @@ export function BlogModal({ isOpen, onClose, onSave, blog }: BlogModalProps) {
         title: blog.title,
         createdAt: blog.createdAt,
         content: blog.content,
-        status: blog.status,
       })
     } else {
       setFormData({
@@ -50,15 +49,27 @@ export function BlogModal({ isOpen, onClose, onSave, blog }: BlogModalProps) {
         title: "",
         createdAt: new Date().toISOString().split("T")[0],
         content: "",
-        status: "draft",
       })
     }
   }, [blog])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    onSave(formData)
+    const formdata= new FormData()
+     formdata.append("title",formData.title)
+     formdata.append("content",formData.content)
+     if(file){
+       formdata.append("image",file)
+     }
+
+    onSave(formdata)
   }
+   const handleFileChange=(e:React.ChangeEvent<HTMLInputElement>)=>{
+         if(e.target.files){
+           setfile(e.target.files[0]);
+         }
+        }
+  
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -79,40 +90,27 @@ export function BlogModal({ isOpen, onClose, onSave, blog }: BlogModalProps) {
           </div>
           <div className="space-y-2">
             <Label htmlFor="thumbnailImg">Thumbnail Image URL</Label>
-            <Input
-              id="thumbnailImg"
-              value={formData.thumbnailImg}
-              onChange={(e) => setFormData({ ...formData, thumbnailImg: e.target.value })}
-              placeholder="Enter thumbnail image URL"
-              required
-            />
+                {!file && blog?.thumbnailImg && (
+                          <div className="mt-2">
+                            <p className="text-sm text-muted-foreground mb-1">Current Image:</p>
+                            <img
+                              src={blog.thumbnailImg}
+                              alt="Current Profile"
+                              className="h-16 w-16 rounded-md object-cover"
+                            />
+                          </div>
+                        )}
+                                  <Input
+                                      id="blogImage"
+                                      type="file"
+                                      onChange={handleFileChange}
+                                      placeholder=" image URL"
+                                     
+                                    />
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="createdAt">Created Date</Label>
-              <Input
-                id="createdAt"
-                type="date"
-                value={formData.createdAt}
-                onChange={(e) => setFormData({ ...formData, createdAt: e.target.value })}
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="status">Status</Label>
-              <Select
-                value={formData.status}
-                onValueChange={(value: "published" | "draft") => setFormData({ ...formData, status: value })}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Select status" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="draft">Draft</SelectItem>
-                  <SelectItem value="published">Published</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+        
+    
           </div>
           <div className="space-y-2">
             <Label htmlFor="content">Content</Label>

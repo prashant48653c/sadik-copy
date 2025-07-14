@@ -1,12 +1,74 @@
-import Image from "next/image"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Checkbox } from "@/components/ui/checkbox"
+"use client"
+
+import { useState } from "react"
+import { addContact } from "@/service/contact.service" 
+import toast from "react-hot-toast"
 
 export default function Component() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phoneNumber: "",
+    resume: null as File | null
+  })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }))
+  }
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] || null
+    setFormData(prev => ({
+      ...prev,
+      resume: file
+    }))
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    
+    if (!formData.name || !formData.email || !formData.phoneNumber || !formData.resume) {
+      toast.error("Please fill in all required fields")
+      return
+    }
+
+    setIsSubmitting(true)
+
+    try {
+      const submitData = new FormData()
+      submitData.append("name", formData.name)
+      submitData.append("email", formData.email)
+      submitData.append("phoneNumber", formData.phoneNumber)
+      submitData.append("resume", formData.resume)
+
+      const response = await addContact(submitData)
+      
+      if (response) {
+        toast.success("Application submitted successfully!")
+        // Reset form
+        setFormData({
+          name: "",
+          email: "",
+          phoneNumber: "",
+          resume: null
+        })
+        // Reset file input
+        const fileInput = document.getElementById("resume") as HTMLInputElement
+        if (fileInput) fileInput.value = ""
+      }
+    } catch (error) {
+      console.error("Error submitting application:", error)
+      toast.error("Failed to submit application. Please try again.")
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
   return (
     <div className="min-h-screen bg-white">
       <div className="relative">
@@ -98,7 +160,7 @@ export default function Component() {
                   <span className="text-green-600 mr-3 text-lg">►</span>
                   <div>
                     <h3 className="font-semibold text-gray-800">Trade Test & Interview:</h3>
-                    <p className="text-gray-700">You’ll be guided through job-specific trade testing and interviews with employers.</p>
+                    <p className="text-gray-700">You'll be guided through job-specific trade testing and interviews with employers.</p>
                   </div>
                 </div>
                 <div className="flex items-start">
@@ -123,44 +185,75 @@ export default function Component() {
         <div className="mb-8 p-6 rounded-lg shadow-md">
           <h2 className="text-2xl font-bold text-blue-600 mb-2">Start Your Career</h2>
           <p className="text-gray-700 mb-4">Submit your resume and let Sadiksha Overseas help you find the perfect opportunity.</p>
-          <form>
+          <form onSubmit={handleSubmit}>
             <div className="mb-4">
               <label htmlFor="name" className="block text-gray-700 text-sm font-bold mb-2">
-                Name:
+                Name: <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
                 id="name"
+                name="name"
+                value={formData.name}
+                onChange={handleInputChange}
                 className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
                 placeholder="Your Name"
+                required
               />
             </div>
             <div className="mb-4">
               <label htmlFor="email" className="block text-gray-700 text-sm font-bold mb-2">
-                Email:
+                Email: <span className="text-red-500">*</span>
               </label>
               <input
                 type="email"
                 id="email"
+                name="email"
+                value={formData.email}
+                onChange={handleInputChange}
                 className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
                 placeholder="Your Email"
+                required
+              />
+            </div>
+            <div className="mb-4">
+              <label htmlFor="phoneNumber" className="block text-gray-700 text-sm font-bold mb-2">
+                Phone Number: <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="tel"
+                id="phoneNumber"
+                name="phoneNumber"
+                value={formData.phoneNumber}
+                onChange={handleInputChange}
+                className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                placeholder="Your Phone Number"
+                required
               />
             </div>
             <div className="mb-6">
               <label htmlFor="resume" className="block text-gray-700 text-sm font-bold mb-2">
-                Resume:
+                Resume: <span className="text-red-500">*</span>
               </label>
               <input
                 type="file"
                 id="resume"
+                name="resume"
+                onChange={handleFileChange}
+                accept=".pdf,.doc,.docx"
                 className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                required
               />
+              <p className="text-xs text-gray-500 mt-1">
+                Accepted formats: PDF, DOC, DOCX (Max size: 5MB)
+              </p>
             </div>
             <button
-              className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+              className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline disabled:opacity-50 disabled:cursor-not-allowed"
               type="submit"
+              disabled={isSubmitting}
             >
-              Submit
+              {isSubmitting ? "Submitting..." : "Submit Application"}
             </button>
           </form>
         </div>

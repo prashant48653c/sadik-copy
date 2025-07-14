@@ -8,36 +8,79 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ServiceModal } from "@/components/dashboard/service-modal"
 import {Service,getService,createService,deleteService}from "@/service/service"
 import toast from "react-hot-toast"
-
+import { Spinner } from "@/components/ui/spinner"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 export default function ServicesPage() {
   const [services, setServices] = useState<Service[]>([])
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [loading,setLoading]=useState(true)
+   async function fetchService(){
+     try {
+       const responce = await getService();
+      if(responce){
+        setServices(responce);
+        setLoading(false)
+      }
+     } catch (error) {
+              setLoading(false)
+              toast("no services available")
+
+     }
+    }
+
 
   useEffect(()=>{
-    async function fetchService(){
-      const responce = await getService();
-      if(responce){
-        setServices(responce)
-      }
-    }
+   
     fetchService()
   },[])
 
 
 
   const handleDelete = async(id: Number) => {
-    const response = await deleteService(id);
-    toast.success("service deleted successfully")
+    try {
+      setLoading(true);
+      const response = await deleteService(id);
+      if(response){
+        await fetchService()
+
+        setLoading(false)
+        toast.success("service deleted successfully")
+      }
+    } catch (error) {
+      toast.error("failed to delete service")
+      setLoading(false)
+    }
   }
 
   const handleSave =async (serviceData:FormData) => {
+        setIsModalOpen(false)
+        setLoading(true)
+        try {
      const responce = await createService(serviceData);
      if(responce){
+      setLoading(false)
+     await fetchService()
       console.log(responce)
       toast.success("Service created succesfully");
      }else{
-      toast.error("Service creation failed")
+      toast.error("you must upload image ")
+      setLoading(false)
      }
+        } catch (error) {
+        setLoading(false)
+      toast.error("Service creation failed")
+        }
+    
     setIsModalOpen(false)
   }
 
@@ -55,7 +98,7 @@ export default function ServicesPage() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {services.map((service) => (
+        {loading?<div><Spinner></Spinner></div>: services.map((service) => (
           <Card key={service.id} className="overflow-hidden">
             <CardContent className="p-0">
               <div className="relative">
@@ -67,9 +110,25 @@ export default function ServicesPage() {
                   className="w-full h-48 object-cover"
                 />
                 <div className="absolute top-2 right-2 flex space-x-1">
-                  <Button size="sm" variant="destructive" onClick={() => handleDelete(Number(service.id))}>
+                   <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                  <Button size="sm" variant="destructive">
                     <Trash2 className="h-3 w-3" />
                   </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                   <AlertDialogHeader>
+                  <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                 <AlertDialogDescription>
+                    You want to delete this partner!
+                   </AlertDialogDescription>
+                     </AlertDialogHeader>
+                     <AlertDialogFooter>
+                     <AlertDialogCancel>Cancel</AlertDialogCancel>
+                   <AlertDialogAction onClick={() => handleDelete(Number(service.id))}>Delete</AlertDialogAction>
+                   </AlertDialogFooter>
+                 </AlertDialogContent>
+                  </AlertDialog>
                 </div>
               </div>
             </CardContent>

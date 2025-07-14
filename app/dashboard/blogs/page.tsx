@@ -1,59 +1,99 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Plus, Edit, Trash2, Calendar } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { BlogModal } from "@/components/dashboard/blog-modal"
-
-interface Blog {
-  id: string
-  thumbnailImg: string
-  title: string
-  createdAt: string
-  content: string
-  status: "published" | "draft"
-}
-
+import {addBlog, Blog, deleteBlog, editBlog, getBlog} from "@/service/blog.service"
+import toast from "react-hot-toast"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+import { Spinner } from "@/components/ui/spinner"
 export default function BlogsPage() {
-  const [blogs, setBlogs] = useState<Blog[]>([
-    {
-      id: "1",
-      thumbnailImg: "/placeholder.svg?height=200&width=300",
-      title: "Getting Started with React",
-      createdAt: "2024-01-15",
-      content: "Learn the basics of React development...",
-      status: "published",
-    },
-    {
-      id: "2",
-      thumbnailImg: "/placeholder.svg?height=200&width=300",
-      title: "Advanced TypeScript Tips",
-      createdAt: "2024-01-10",
-      content: "Explore advanced TypeScript features...",
-      status: "draft",
-    },
-  ])
-
+  const [blogs, setBlogs] = useState<Blog[]>([])
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingBlog, setEditingBlog] = useState<Blog | null>(null)
+  const [loading,setLoading]=useState(true)
 
+  async function fetchBlogs(){
+    try {
+      const responce = await getBlog();
+      if(responce){
+        setLoading(false);
+        setBlogs(responce)
+      }
+    } catch (error) {
+      setLoading(false)
+      toast.error("no blogs founds")
+    }
+  }
+  useEffect(()=>{
+   fetchBlogs()
+  },[])
   const handleEdit = (blog: Blog) => {
     setEditingBlog(blog)
     setIsModalOpen(true)
   }
 
-  const handleDelete = (id: string) => {
-    setBlogs(blogs.filter((blog) => blog.id !== id))
+  const handleDelete = async(id: number) => {
+    try {
+      setLoading(true);
+      const responce = await deleteBlog(id);
+      if(responce){
+        await fetchBlogs()
+        toast.success("blog deleted successfully")
+        setLoading(false)
+      }
+    } catch (error) {
+      setLoading(false);
+      toast.error("failed to delete blog")
+    }
   }
 
-  const handleSave = (blogData: Omit<Blog, "id">) => {
+  const handleSave = async(blogData:FormData) => {
+    setIsModalOpen(false)
+    setLoading(true);
     if (editingBlog) {
-      setBlogs(blogs.map((blog) => (blog.id === editingBlog.id ? { ...blogData, id: editingBlog.id } : blog)))
+      try {
+        const responce =await  editBlog(blogData,Number(editingBlog.id))
+        if(responce){
+          await fetchBlogs()
+         setLoading(false);
+         toast.success("blog updated successfully");
+        }else{
+      toast.error("you must upload image ")
+      setLoading(false)
+     }
+      } catch (error) {
+        toast.error("failed to update blogs");
+        setLoading(false)
+      }
     } else {
-      setBlogs([...blogs, { ...blogData, id: Date.now().toString() }])
+          try {
+        const responce =await  addBlog(blogData)
+        if(responce){
+          await fetchBlogs()
+         setLoading(false);
+         toast.success("blog created successfully");
+        }else{
+      toast.error("you must upload image ")
+      setLoading(false)
+     }
+      } catch (error) {
+        toast.error("failed to update blogs, you must upload all fields");
+        setLoading(false)
+      }
     }
     setIsModalOpen(false)
     setEditingBlog(null)
@@ -73,7 +113,7 @@ export default function BlogsPage() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {blogs.map((blog) => (
+        {loading?<div><Spinner></Spinner></div>:blogs.map((blog) => (
           <Card key={blog.id} className="overflow-hidden">
             <CardContent className="p-0">
               <div className="relative">
@@ -84,16 +124,29 @@ export default function BlogsPage() {
                   height={200}
                   className="w-full h-48 object-cover"
                 />
-                <div className="absolute top-2 left-2">
-                  <Badge variant={blog.status === "published" ? "default" : "secondary"}>{blog.status}</Badge>
-                </div>
                 <div className="absolute top-2 right-2 flex space-x-1">
                   <Button size="sm" variant="secondary" onClick={() => handleEdit(blog)}>
                     <Edit className="h-3 w-3" />
                   </Button>
-                  <Button size="sm" variant="destructive" onClick={() => handleDelete(blog.id)}>
+                    <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                  <Button size="sm" variant="destructive">
                     <Trash2 className="h-3 w-3" />
                   </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                   <AlertDialogHeader>
+                  <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                 <AlertDialogDescription>
+                    You want to delete this partner!
+                   </AlertDialogDescription>
+                     </AlertDialogHeader>
+                     <AlertDialogFooter>
+                     <AlertDialogCancel>Cancel</AlertDialogCancel>
+                   <AlertDialogAction onClick={() => handleDelete((Number(blog.id)))}>Delete</AlertDialogAction>
+                   </AlertDialogFooter>
+                 </AlertDialogContent>
+                  </AlertDialog>
                 </div>
               </div>
             </CardContent>

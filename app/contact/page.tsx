@@ -1,5 +1,6 @@
+"use client"
+
 import Image from "next/image"
-import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -7,6 +8,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { MapPin, Phone, Mail, Globe } from "lucide-react"
 
 export default function ContactPage() {
+
+  
   return (
     <div className="min-h-screen  bg-gray-50">
       {/* Hero Section */}

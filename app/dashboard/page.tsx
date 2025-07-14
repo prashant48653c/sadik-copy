@@ -1,45 +1,39 @@
+"use client"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ImageIcon, Briefcase, Users, MessageSquare, FileText, UserCheck } from "lucide-react"
+import api from "@/lib/axios"
+import { useEffect, useState } from "react"
+import toast from "react-hot-toast"
+import { Spinner } from "@/components/ui/spinner"
+interface Overview {
+  carousels: number
+  services: number
+  partners: number
+  team: number
+  testimonials: number
+  blogs: number
+}
 
 export default function DashboardPage() {
-  const stats = [
-    {
-      title: "Banner Images",
-      value: "5",
-      icon: ImageIcon,
-      color: "text-blue-600",
-    },
-    {
-      title: "Services",
-      value: "12",
-      icon: Briefcase,
-      color: "text-green-600",
-    },
-    {
-      title: "Partners",
-      value: "8",
-      icon: Users,
-      color: "text-purple-600",
-    },
-    {
-      title: "Team Members",
-      value: "15",
-      icon: UserCheck,
-      color: "text-orange-600",
-    },
-    {
-      title: "Testimonials",
-      value: "24",
-      icon: MessageSquare,
-      color: "text-pink-600",
-    },
-    {
-      title: "Blog Posts",
-      value: "18",
-      icon: FileText,
-      color: "text-indigo-600",
-    },
-  ]
+  const [overview, setOverview] = useState<Overview>()
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    async function getOverview() {
+      try {
+        const response = await api.get("/landing/overview")
+        if (response.data) {
+          setOverview(response.data)
+          setLoading(false)
+        }
+      } catch (error) {
+        toast.error("Failed to retrieve overview")
+      } finally {
+        setLoading(false)
+      }
+    }
+    getOverview()
+  }, [])
 
   return (
     <div className="space-y-6">
@@ -47,54 +41,70 @@ export default function DashboardPage() {
         <h1 className="text-3xl font-bold">Dashboard Overview</h1>
         <p className="text-muted-foreground">Manage your website content from this central dashboard.</p>
       </div>
+      {loading?<div><Spinner></Spinner></div>:
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {stats.map((stat) => (
-          <Card key={stat.title}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">{stat.title}</CardTitle>
-              <stat.icon className={`h-4 w-4 ${stat.color}`} />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{stat.value}</div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle className="text-sm font-medium">Carousels</CardTitle>
+            <ImageIcon className="h-5 w-5 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{overview?.carousels ?? "-"}</div>
+          </CardContent>
+        </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Quick Actions</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <Card className="p-4 hover:bg-accent cursor-pointer transition-colors">
-              <div className="flex items-center space-x-2">
-                <ImageIcon className="h-5 w-5 text-blue-600" />
-                <span className="font-medium">Add Banner</span>
-              </div>
-            </Card>
-            <Card className="p-4 hover:bg-accent cursor-pointer transition-colors">
-              <div className="flex items-center space-x-2">
-                <Briefcase className="h-5 w-5 text-green-600" />
-                <span className="font-medium">New Service</span>
-              </div>
-            </Card>
-            <Card className="p-4 hover:bg-accent cursor-pointer transition-colors">
-              <div className="flex items-center space-x-2">
-                <UserCheck className="h-5 w-5 text-orange-600" />
-                <span className="font-medium">Add Team Member</span>
-              </div>
-            </Card>
-            <Card className="p-4 hover:bg-accent cursor-pointer transition-colors">
-              <div className="flex items-center space-x-2">
-                <FileText className="h-5 w-5 text-indigo-600" />
-                <span className="font-medium">Write Blog</span>
-              </div>
-            </Card>
-          </div>
-        </CardContent>
-      </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle className="text-sm font-medium">Services</CardTitle>
+            <Briefcase className="h-5 w-5 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{overview?.services ?? "-"}</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle className="text-sm font-medium">Partners</CardTitle>
+            <Users className="h-5 w-5 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{overview?.partners ?? "-"}</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle className="text-sm font-medium">Team Members</CardTitle>
+            <UserCheck className="h-5 w-5 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{overview?.team ?? "-"}</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle className="text-sm font-medium">Testimonials</CardTitle>
+            <MessageSquare className="h-5 w-5 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{overview?.testimonials ?? "-"}</div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle className="text-sm font-medium">Blogs</CardTitle>
+            <FileText className="h-5 w-5 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{overview?.blogs ?? "-"}</div>
+          </CardContent>
+        </Card>
+      </div>
+}
     </div>
   )
 }
