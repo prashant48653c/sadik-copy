@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
+
 import ClientToaster from "@/lib/clientToaster";
 import "./globals.css";
 import Footer from "@/components/Footer";

@@ -1,16 +1,19 @@
 "use client"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { useRouter } from "next/navigation"
+import { getService, Service } from "@/service/service"
 
 const Navbar = () => {
   const pathname = usePathname()
   const router = useRouter()
   const [isServicesOpen, setIsServicesOpen] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [services, setServices] = useState<Service[]>([])
+  const [servicesLoading, setServicesLoading] = useState(true)
 
   const navLinks = [
     { href: "/", label: "Home" },
@@ -21,18 +24,29 @@ const Navbar = () => {
     { href: "/contact", label: "Contact" },
   ]
 
-  const serviceLinks = [
-    { href: "/service/construction", label: "Construction" },
-    { href: "/service/housekeeping", label: "Housekeeping" },
-    { href: "/service/fnb", label: "F&B" },
-    { href: "/service/livestock", label: "Live Stock" },
-    { href: "/service/oilfield", label: "Oil Field Services" },
-  ]
+  // Fetch services on component mount
+  useEffect(() => {
+    const fetchServices = async () => {
+      try {
+        const servicesData = await getService()
+        setServices(servicesData)
+      } catch (error) {
+        console.error('Error fetching services:', error)
+      } finally {
+        setServicesLoading(false)
+      }
+    }
+
+    fetchServices()
+  }, [])
 
   const handleMobileNavClick = () => {
     setIsMobileMenuOpen(false)
     setIsServicesOpen(false)
   }
+
+  // Check if current path is a service page
+  const isServicePage = pathname.startsWith("/service")
 
   return (
     <header className="bg-white flex z-50 sticky top-0 h-16 flex-col items-center justify-center shadow-sm">
@@ -69,7 +83,7 @@ const Navbar = () => {
             >
               <button
                 className={`relative flex items-center gap-1 text-gray-600 hover:text-blue-600 pb-1 transition-all duration-200 ${
-                  pathname.startsWith("/services")
+                  isServicePage
                     ? "text-[#0063E0] font-bold border-b-2 border-[#0063E0]"
                     : ""
                 }`}
@@ -94,15 +108,21 @@ const Navbar = () => {
                   isServicesOpen ? "opacity-100 translate-y-0 visible" : "opacity-0 -translate-y-2 invisible"
                 }`}
               >
-                {serviceLinks.map((service) => (
-                  <Link
-                    key={service.href}
-                    href={service.href}
-                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
-                  >
-                    {service.label}
-                  </Link>
-                ))}
+                {servicesLoading ? (
+                  <div className="px-4 py-2 text-sm text-gray-500">Loading services...</div>
+                ) : services.length > 0 ? (
+                  services.map((service) => (
+                    <Link
+                      key={service.id}
+                      href={`/service/${service.id}`}
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors capitalize"
+                    >
+                      {service.heading}
+                    </Link>
+                  ))
+                ) : (
+                  <div className="px-4 py-2 text-sm text-gray-500">No services available</div>
+                )}
               </div>
             </div>
 
@@ -189,7 +209,7 @@ const Navbar = () => {
               <div className="border-t pt-4">
                 <button
                   className={`w-full flex items-center justify-between text-left py-2 px-4 rounded-md hover:bg-blue-50 transition-all ${
-                    pathname.startsWith("/services")
+                    isServicePage
                       ? "text-[#0063E0] font-bold"
                       : "text-gray-600 hover:text-blue-600"
                   }`}
@@ -216,16 +236,22 @@ const Navbar = () => {
                   }`}
                 >
                   <div className="ml-4 mt-2 space-y-2">
-                    {serviceLinks.map((service) => (
-                      <Link
-                        key={service.href}
-                        href={service.href}
-                        onClick={handleMobileNavClick}
-                        className="block py-2 px-4 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors rounded-md"
-                      >
-                        {service.label}
-                      </Link>
-                    ))}
+                    {servicesLoading ? (
+                      <div className="py-2 px-4 text-sm text-gray-500">Loading services...</div>
+                    ) : services.length > 0 ? (
+                      services.map((service) => (
+                        <Link
+                          key={service.id}
+                          href={`/service/${service.id}`}
+                          onClick={handleMobileNavClick}
+                          className="block py-2 px-4 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors rounded-md capitalize"
+                        >
+                          {service.heading}
+                        </Link>
+                      ))
+                    ) : (
+                      <div className="py-2 px-4 text-sm text-gray-500">No services available</div>
+                    )}
                   </div>
                 </div>
               </div>

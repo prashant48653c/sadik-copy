@@ -1,29 +1,58 @@
 import api from "@/lib/axios";
 
-export  async function fetchCarousel(){
-        try {
-            const response = await api.get("/landing/carousel");
-            return response.data.image;
-        } catch (error) {
-            console.error(error);
-            return error;
-        }
-    }
-export  async function addCarousel(data:FormData){
-        try {
-            const response = await api.patch("/landing/carousel",data);
-            return response.data;
-        } catch (error) {
-            console.error(error);
-            return error;
-        }
-    }
-export  async function deleteCarousel(id:number){
-        try {
-            const response = await api.delete(`/landing/carousel/${id}`);
-            return response.data;
-        } catch (error) {
-            console.error(error);
-            return error;
-        }
-    }
+export interface CarouselItem {
+  id: number;
+  image: string;
+}
+
+export async function fetchCarousel(): Promise<CarouselItem[]> {
+  try {
+    const response = await api.get("/landing/carousel");
+    console.log("Fetched carousel:", response.data);
+    return response.data || [];
+  } catch (error) {
+    console.error("Error fetching carousel:", error);
+    return [];
+  }
+}
+
+export async function addCarousel(data: FormData): Promise<boolean> {
+  try {
+    const response = await api.patch("/landing/carousel", data, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    console.log("Added carousel item:", response.data);
+    return true;
+  } catch (error) {
+    console.error("Error adding carousel:", error);
+    return false;
+  }
+}
+
+export async function deleteCarousel(id: number): Promise<boolean> {
+  try {
+    const response = await api.delete(`/landing/carousel/${id}`);
+    console.log("Deleted carousel item:", response.data);
+    return true;
+  } catch (error) {
+    console.error("Error deleting carousel:", error);
+    return false;
+  }
+}
+
+export async function updateCarousel(id: number, data: FormData): Promise<boolean> {
+  try {
+    const response = await api.patch(`/landing/carousel/${id}`, data, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    console.log("Updated carousel item:", response.data);
+    return true;
+  } catch (error) {
+    console.error("Error updating carousel:", error);
+    return false;
+  }
+}
