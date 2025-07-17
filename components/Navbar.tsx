@@ -49,13 +49,13 @@ const Navbar = () => {
   const isServicePage = pathname.startsWith("/service")
 
   return (
-    <header className="bg-white flex z-50 sticky top-0 h-16 flex-col items-center justify-center shadow-sm">
+    <header className="bg-white flex z-50 sticky top-0 h-20 flex-col items-center justify-center shadow-sm">
       <div className="container mx-auto w-11/12 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <div className="m-0 p-0 h-16 overflow-hidden">
             <Link href="/" className="flex items-center">
-              <Image className="p-0 m-0" src="/logo.gif" width={80} height={20} alt="sadikshya" />
+              <Image className="p-0 m-0" src="/logo.gif" width={90} height={20} alt="sadikshya" />
             </Link>
           </div>
 
@@ -117,7 +117,7 @@ const Navbar = () => {
                       href={`/service/${service.id}`}
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors capitalize"
                     >
-                      {service.heading}
+                      {service.serviceType}
                     </Link>
                   ))
                 ) : (

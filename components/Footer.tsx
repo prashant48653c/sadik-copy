@@ -82,14 +82,14 @@ const Footer = () => {
               <div className="p-3  bg-gray-900/20">
                 <p>
                   <strong className="font-medium ">Email:</strong><br />
-                  info@sadiksha.com.np | md@sadiksha.com.np
+                  info@sadiksha.com.np | sadiksha.com.np
                 </p>
               </div>
 
               <div className="p-3  bg-gray-900/20">
                 <p>
                   <strong className="font-medium ">Phone:</strong><br />
-                  +977 9851000327
+                   014980181 , 01488200
                 </p>
               </div>
 

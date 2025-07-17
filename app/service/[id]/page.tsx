@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import { getServiceById, Service as ServiceType } from '@/service/service'
 
-const benefits = [
+const fallbackBenefits = [
   { title: 'Industry Expertise', desc: 'Professionally trained and experienced candidates.' },
   { title: 'Cost-Effective', desc: 'Efficient recruitment without compromising quality.' },
   { title: 'Cultural Compatibility', desc: 'Workers who easily adapt to diverse environments.' },
@@ -113,17 +113,17 @@ export default function ServiceDetailPage() {
           </h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-11/12 mx-auto px-6">
-          {service.specialization.map((spec, idx) => (
+          {service.specialization && service.specialization.map((spec, idx) => (
             <Card key={idx} className="bg-white p-2 text-gray-900 rounded-md overflow-hidden shadow-md">
               <CardContent className="p-0">
                 <img 
                   src={spec.miniImage || service.image} 
-                  alt={spec.title} 
+                  alt={spec.heading} 
                   className="w-full h-48 object-cover" 
                 />
                 <div className="p-4 text-center">
-                  <h3 className="font-bold text-lg mb-1">{spec.title}</h3>
-                  <p className="text-sm text-gray-600">{spec.description}</p>
+                  <h3 className="font-bold text-lg mb-1">{spec.heading}</h3>
+                  <p className="text-sm text-gray-600">{spec.subheading}</p>
                 </div>
               </CardContent>
             </Card>
@@ -167,10 +167,11 @@ export default function ServiceDetailPage() {
           {service.benefit && service.benefit.length > 0 
             ? service.benefit.map((benefit, i) => (
                 <div key={i} className="bg-white text-gray-900 text-center max-h-40 rounded-md p-4 shadow-sm">
-                  <h3 className="font-bold text-lg capitalize">{benefit}</h3>
+                  <h3 className="font-bold text-lg capitalize">{benefit.title}</h3>
+                  <p className="text-sm mt-2">{benefit.subtitle}</p>
                 </div>
               ))
-            : benefits.map((b, i) => (
+            : fallbackBenefits.map((b, i) => (
                 <div key={i} className="bg-white text-gray-900 max-h-40 rounded-md p-4 shadow-sm">
                   <h3 className="font-bold text-lg">{b.title}</h3>
                   <p className="text-sm mt-2">{b.desc}</p>

@@ -7,16 +7,22 @@ export interface Specialization {
 }
 
 export interface Service {
-  id: string;
-  serviceType: string;
-  heading: string;
-  subheading: string;
-  feature: string[];
-  benefit: string[];
-  specialization: Specialization[];
-  image: string;
-  image2: string;
-  miniImage?: string[];
+  id: number
+  serviceType: string
+  heading: string
+  subheading: string
+  image: string
+  image2: string
+  feature: string[]
+  benefit: Array<{
+    title: string
+    subtitle: string
+  }>
+  specialization: Array<{
+    heading: string
+    subheading: string
+    miniImage: string
+  }>
 }
 
 export async function getService(): Promise<Service[]> {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
-
+import { AuthProvider } from "@/components/dashboard/auth-context";
 import ClientToaster from "@/lib/clientToaster";
 import "./globals.css";
 import Footer from "@/components/Footer";
@@ -30,11 +30,14 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+       <AuthProvider>
+
         <Navbar />
         <ClientToaster/>
         {/* Main content */}
         {children}
               <Footer></Footer>
+              </AuthProvider>
 
       </body>
     </html>

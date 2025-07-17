@@ -127,7 +127,8 @@ export default function ServicesPage() {
               {service.benefit?.map((benefit, index) => (
                 <li key={index} className="flex items-center">
                   <span className="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
-                  {benefit}
+                  {benefit.subtitle}
+                  {benefit.title}
                 </li>
               ))}
             </ul>
@@ -139,8 +140,9 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {service.specialization?.map((spec, index) => (
               <div key={index} className="p-3 border rounded-lg">
-                <h5 className="font-medium text-sm">{spec.title}</h5>
-                <p className="text-xs text-muted-foreground mt-1">{spec.description}</p>
+                <h5 className="font-medium text-sm">{spec.heading}</h5>
+                <p className="text-xs text-muted-foreground mt-1">{spec.subheading}</p>
+                <img src={spec.miniImage} className="w-20 h-20" alt="" />
               </div>
             ))}
           </div>
@@ -172,24 +174,7 @@ export default function ServicesPage() {
               </div>
             </div>
           </div>
-          
-          {service.miniImage && service.miniImage.length > 0 && (
-            <div className="space-y-2">
-              <p className="text-sm text-muted-foreground">Mini Images</p>
-              <div className="grid grid-cols-5 gap-2">
-                {service.miniImage.map((image, index) => (
-                  <div key={index} className="relative w-full h-16">
-                    <Image
-                      src={image}
-                      alt={`Mini image ${index + 1}`}
-                      fill
-                      className="object-cover rounded-lg"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+       
         </div>
       </div>
     </DialogContent>

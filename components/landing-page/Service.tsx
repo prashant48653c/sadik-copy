@@ -67,12 +67,12 @@ const Service = () => {
         <div className="grid grid-cols-2 md:grid-cols-6 gap-6">
           {services.map((service) => (
             <Link key={service.id} href={`/service/${service.id}`}>
-              <Card className="rounded-lg border-none shadow-md overflow-hidden p-0 m-0 hover:shadow-lg transition-shadow cursor-pointer">
+              <Card className="rounded-lg h-48 border-none shadow-md overflow-hidden p-0 m-0 hover:shadow-lg transition-shadow cursor-pointer">
                 <CardContent className="p-0">
                   <div className="h-32">
                     <Image
                       src={service.image || "/placeholder.svg"}
-                      alt={service.heading}
+                      alt={service.serviceType}
                       width={200}
                       height={200}
                       className="w-full h-32 object-cover"
@@ -80,7 +80,7 @@ const Service = () => {
                   </div>
                   <div className="py-4 text-center">
                     <h3 className="font-semibold text-gray-800 capitalize">
-                      {service.heading}
+                      {service.serviceType}
                     </h3>
                   </div>
                 </CardContent>

@@ -23,12 +23,17 @@ interface Specialization {
   miniImagePreview: string;
 }
 
+interface Benefit {
+  title: string;
+  subtitle: string;
+}
+
 export function ServiceModal({ isOpen, onClose, onSave }: ServiceModalProps) {
   const [serviceType, setServiceType] = useState("");
   const [heading, setHeading] = useState("");
   const [subheading, setSubheading] = useState("");
   const [features, setFeatures] = useState<string[]>([""]);
-  const [benefits, setBenefits] = useState<string[]>([""]);
+  const [benefits, setBenefits] = useState<Benefit[]>([{ title: "", subtitle: "" }]);
   const [specializations, setSpecializations] = useState<Specialization[]>([
     { title: "", description: "", miniImage: null, miniImagePreview: "" }
   ]);
@@ -101,17 +106,17 @@ export function ServiceModal({ isOpen, onClose, onSave }: ServiceModalProps) {
     setFeatures(newFeatures);
   };
 
-  const addBenefit = () => {
-    setBenefits([...benefits, ""]);
+const addBenefit = () => {
+    setBenefits([...benefits, { title: "", subtitle: "" }]);
   };
 
   const removeBenefit = (index: number) => {
     setBenefits(benefits.filter((_, i) => i !== index));
   };
 
-  const updateBenefit = (index: number, value: string) => {
+  const updateBenefit = (index: number, field: 'title' | 'subtitle', value: string) => {
     const newBenefits = [...benefits];
-    newBenefits[index] = value;
+    newBenefits[index][field] = value;
     setBenefits(newBenefits);
   };
 
@@ -134,7 +139,7 @@ export function ServiceModal({ isOpen, onClose, onSave }: ServiceModalProps) {
     setHeading("");
     setSubheading("");
     setFeatures([""]);
-    setBenefits([""]);
+    setBenefits([{ title: "", subtitle: "" }]);
     setSpecializations([{ title: "", description: "", miniImage: null, miniImagePreview: "" }]);
     setMainImage(null);
     setSecondaryImage(null);
@@ -142,7 +147,7 @@ export function ServiceModal({ isOpen, onClose, onSave }: ServiceModalProps) {
     setSecondaryImagePreview("");
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+ const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!mainImage || !secondaryImage) {
@@ -156,7 +161,7 @@ export function ServiceModal({ isOpen, onClose, onSave }: ServiceModalProps) {
     
     // Filter out empty features and benefits
     const filteredFeatures = features.filter(f => f.trim() !== "");
-    const filteredBenefits = benefits.filter(b => b.trim() !== "");
+    const filteredBenefits = benefits.filter(b => b.title.trim() !== "" && b.subtitle.trim() !== "");
     const filteredSpecializations = specializations.filter(s => s.title.trim() !== "" && s.description.trim() !== "");
     
     formdata.append("feature", JSON.stringify(filteredFeatures));
@@ -179,7 +184,6 @@ export function ServiceModal({ isOpen, onClose, onSave }: ServiceModalProps) {
     onSave(formdata);
     resetForm();
   };
-
   const handleClose = () => {
     resetForm();
     onClose();
@@ -294,7 +298,9 @@ export function ServiceModal({ isOpen, onClose, onSave }: ServiceModalProps) {
               <div className="flex items-center gap-2">
                 <Zap className="h-5 w-5 text-green-500" />
                 <h3 className="text-lg font-semibold">Benefits</h3>
-                <span className="text-sm text-muted-foreground">({benefits.filter(b => b.trim()).length} items)</span>
+                <span className="text-sm text-muted-foreground">
+                  ({benefits.filter(b => b.title.trim() && b.subtitle.trim()).length} items)
+                </span>
               </div>
               <Button type="button" variant="outline" size="sm" onClick={addBenefit} className="h-9">
                 <Plus className="h-4 w-4 mr-1" />
@@ -302,29 +308,50 @@ export function ServiceModal({ isOpen, onClose, onSave }: ServiceModalProps) {
               </Button>
             </div>
             
-            <div className="grid gap-3">
+            <div className="grid gap-6">
               {benefits.map((benefit, index) => (
-                <div key={index} className="flex gap-3 items-center">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-sm font-medium text-green-600">
-                    {index + 1}
+                <div key={index} className="p-4 border rounded-lg bg-green-50/30">
+                  <div className="flex justify-between items-start mb-3">
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-sm font-medium text-green-600">
+                        {index + 1}
+                      </div>
+                      <h4 className="font-medium">Benefit {index + 1}</h4>
+                    </div>
+                    {benefits.length > 1 && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => removeBenefit(index)}
+                        className="h-8 w-8 p-0 hover:bg-red-50 hover:text-red-500 text-gray-400"
+                      >
+                        <X className="h-4 w-4" />
+                      </Button>
+                    )}
                   </div>
-                  <Input
-                    value={benefit}
-                    onChange={(e) => updateBenefit(index, e.target.value)}
-                    placeholder={`Benefit ${index + 1} - How does this help customers?`}
-                    className="flex-1"
-                  />
-                  {benefits.length > 1 && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => removeBenefit(index)}
-                      className="h-9 w-9 p-0 hover:bg-red-50 hover:text-red-500"
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
-                  )}
+                  
+                  <div className="space-y-3">
+                    <div className="space-y-2">
+                      <Label className="text-sm font-medium">Title</Label>
+                      <Input
+                        value={benefit.title}
+                        onChange={(e) => updateBenefit(index, 'title', e.target.value)}
+                        placeholder="e.g., Save Time, Satisfaction Guaranteed"
+                        className="h-10"
+                      />
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <Label className="text-sm font-medium">Subtitle</Label>
+                      <Input
+                        value={benefit.subtitle}
+                        onChange={(e) => updateBenefit(index, 'subtitle', e.target.value)}
+                        placeholder="e.g., We complete work in under 2 hours"
+                        className="h-10"
+                      />
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>

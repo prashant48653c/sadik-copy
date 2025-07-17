@@ -33,7 +33,7 @@ export default function TeamPage() {
     <div className="min-h-screen bg-gray-50">
       <div className="relative h-64 md:h-80 overflow-hidden">
         <Image
-          src="/team.png"
+          src="/TEAM.jpg"
           alt="Team network connections"
           fill
           className="object-cover"
