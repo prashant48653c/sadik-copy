@@ -37,7 +37,7 @@ export default function AboutPage() {
       {/* Hero Section */}
       <div className=" h-64 md:h-80 ">
         <Image
-                 src="/testimonial.jpg"
+                 src="/about-banner.jpg"
                  alt="Customer satisfaction ratings"
                  height={60}
                  width={10000}
