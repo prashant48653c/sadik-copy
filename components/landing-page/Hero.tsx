@@ -97,7 +97,7 @@ const Hero = () => {
   if (loading) {
     return (
       <section className="relative">
-        <div className="h-[640px] relative bg-gray-200 animate-pulse">
+        <div className="h-[h-[76vh]] relative bg-gray-200 animate-pulse">
           <div className="w-full h-full bg-gray-300"></div>
         </div>
         <div className="light-blue-bg w-full flex items-center justify-center py-8">
@@ -118,7 +118,7 @@ const Hero = () => {
 
   return (
     <section className="relative">
-      <div className="h-[640px] relative">
+      <div className="h-[76vh] relative">
         {carousel.length > 0 ? (
           <Carousel
             setApi={setApi}
@@ -133,7 +133,7 @@ const Hero = () => {
               loop: true,
             }}
           >
-            <CarouselContent className="h-[640px]">
+            <CarouselContent className="h-[76vh]">
               {carousel.map((item, index) => (
                 <CarouselComponent key={item.id} className="h-full">
                   <div className="h-full relative">
