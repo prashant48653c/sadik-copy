@@ -24,12 +24,10 @@ api.interceptors.request.use(
   }
 )
 
-// Add response interceptor to handle auth errors
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
-      // Clear auth data on 401 error
+    if (error.response?.status === 401||500||403) {
       if (typeof window !== 'undefined') {
         localStorage.removeItem('token')
         localStorage.removeItem('user')
