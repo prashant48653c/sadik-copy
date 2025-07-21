@@ -31,7 +31,7 @@ const Service = () => {
         <div className="container mx-auto w-11/12">
           <div className="py-8 mb-10">
             <div className="relative inline-block">
-              <h2 className="text-white text-4xl font-bold relative z-10">
+              <h2 className="text-white text-2xl sm:text-4xl font-bold relative z-10">
                 Our Services
               </h2>
             </div>

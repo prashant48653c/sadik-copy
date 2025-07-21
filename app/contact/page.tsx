@@ -40,7 +40,7 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="relative h-64 md:h-80 overflow-hidden">
+      <div className="relative h-64 sm:h-80 md:h-80 overflow-hidden">
         <Image
           src="/contact.jpg"
           alt="Contact us through phone, email, and mobile"
@@ -52,29 +52,29 @@ export default function ContactPage() {
       </div>
 
       <div className="w-full flex flex-col items-center">
-        <div className="container w-11/12 mx-auto px-4 py-12 -mt-8 relative z-10">
-          <div className="mb-8">
+        <div className="container w-11/12 mx-auto px-2 sm:px-6 py-8 sm:py-12 -mt-8 relative z-10">
+          <div className="mb-6 sm:mb-8">
             <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200 mb-4">
               Contact Us
             </Badge>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8">
+          <div className="grid lg:grid-cols-2 gap-6 sm:gap-8">
             {/* Contact Form */}
-            <div className="bg-[#0099BA] rounded-lg p-8 text-white">
-              <div className="bg-white rounded-lg p-4 mb-6 flex items-center gap-3">
+            <div className="bg-[#0099BA] rounded-lg p-6 sm:p-8 text-white">
+              <div className="bg-white rounded-lg p-4 mb-4 sm:mb-6 flex items-center gap-3">
                 <div className="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center">
                   <MapPin className="w-4 h-4 text-white" />
                 </div>
-                <span className="text-gray-900 font-medium">How To Find Us</span>
+                <span className="text-gray-900 font-medium text-sm sm:text-base">How To Find Us</span>
               </div>
 
-              <div className="mb-6">
-                <p className="text-sm mb-2 opacity-90">FEEDBACK</p>
-                <h2 className="text-2xl font-bold">SEND YOUR MESSAGE</h2>
+              <div className="mb-4 sm:mb-6">
+                <p className="text-xs sm:text-sm mb-2 opacity-90">FEEDBACK</p>
+                <h2 className="text-xl sm:text-2xl font-bold">SEND YOUR MESSAGE</h2>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
                 <div>
                   <Input
                     type="text"
@@ -82,7 +82,7 @@ export default function ContactPage() {
                     placeholder="Full Name"
                     value={form.fullName}
                     onChange={handleChange}
-                    className="bg-white border-0 text-gray-900 placeholder:text-gray-500"
+                    className="bg-white border-0 text-gray-900 placeholder:text-gray-500 text-sm sm:text-base"
                   />
                 </div>
 
@@ -93,7 +93,7 @@ export default function ContactPage() {
                     placeholder="Contact Number"
                     value={form.phone}
                     onChange={handleChange}
-                    className="bg-white border-0 text-gray-900 placeholder:text-gray-500"
+                    className="bg-white border-0 text-gray-900 placeholder:text-gray-500 text-sm sm:text-base"
                   />
                 </div>
 
@@ -104,7 +104,7 @@ export default function ContactPage() {
                     placeholder="Email"
                     value={form.email}
                     onChange={handleChange}
-                    className="bg-white border-0 text-gray-900 placeholder:text-gray-500"
+                    className="bg-white border-0 text-gray-900 placeholder:text-gray-500 text-sm sm:text-base"
                   />
                 </div>
 
@@ -115,13 +115,13 @@ export default function ContactPage() {
                     rows={4}
                     value={form.message}
                     onChange={handleChange}
-                    className="bg-white border-0 text-gray-900 placeholder:text-gray-500 resize-none"
+                    className="bg-white border-0 text-gray-900 placeholder:text-gray-500 resize-none text-sm sm:text-base"
                   />
                 </div>
 
                 <Button
                   type="submit"
-                  className="bg-white text-cyan-500 hover:bg-gray-100 font-semibold px-8 py-2 rounded"
+                  className="bg-white text-cyan-500 hover:bg-gray-100 font-semibold px-6 sm:px-8 py-2 rounded text-sm sm:text-base"
                 >
                   SUBMIT
                 </Button>
@@ -129,47 +129,47 @@ export default function ContactPage() {
             </div>
 
             {/* Contact Info */}
-            <div className="bg-white rounded-lg p-8 shadow-sm">
-              <h3 className="text-2xl font-bold text-gray-900 mb-8">HEAD OFFICE</h3>
+            <div className="bg-white rounded-lg p-4 sm:p-8 shadow-sm">
+              <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6 sm:mb-8">HEAD OFFICE</h3>
 
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
+              <div className="space-y-4 sm:space-y-6">
+                <div className="flex items-start gap-3 sm:gap-4">
                   <div className="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                     <MapPin className="w-4 h-4 text-white" />
                   </div>
-                  <p className="text-gray-900 font-medium text-lg">Samakushi-26, Kathmandu, Nepal</p>
+                  <p className="text-gray-900 font-medium text-base sm:text-lg">Samakushi-26, Kathmandu, Nepal</p>
                 </div>
 
-                <div className="flex items-start gap-4">
+                <div className="flex items-start gap-3 sm:gap-4">
                   <div className="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                     <Phone className="w-4 h-4 text-white" />
                   </div>
-                  <p className="text-gray-900 font-medium text-lg">+977 9851000327</p>
+                  <p className="text-gray-900 font-medium text-base sm:text-lg">+977 9851000327</p>
                 </div>
 
-                <div className="flex items-start gap-4">
+                <div className="flex items-start gap-3 sm:gap-4">
                   <div className="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                     <Mail className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <p className="text-gray-900 font-medium text-lg">info@sadiksha.com.np</p>
-                    <p className="text-gray-900 font-medium text-lg">md@sadiksha.com.np</p>
+                    <p className="text-gray-900 font-medium text-base sm:text-lg">info@sadiksha.com.np</p>
+                    <p className="text-gray-900 font-medium text-base sm:text-lg">md@sadiksha.com.np</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
+                <div className="flex items-start gap-3 sm:gap-4">
                   <div className="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                     <Globe className="w-4 h-4 text-white" />
                   </div>
-                  <p className="text-gray-900 font-medium text-lg">http://www.sadiksha.com.np</p>
+                  <p className="text-gray-900 font-medium text-base sm:text-lg">http://www.sadiksha.com.np</p>
                 </div>
               </div>
 
-              <div className="mt-8 bg-gray-100 rounded-lg h-48 flex items-center justify-center">
+              <div className="mt-6 sm:mt-8 bg-gray-100 rounded-lg h-40 sm:h-48 flex items-center justify-center">
                 <div className="text-center text-gray-500">
-                  <MapPin className="w-10 h-10 mx-auto mb-2" />
-                  <p className="text-base">Interactive Map</p>
-                  <p className="text-sm">Samakushi-26, Kathmandu</p>
+                  <MapPin className="w-8 sm:w-10 h-8 sm:h-10 mx-auto mb-2" />
+                  <p className="text-sm sm:text-base">Interactive Map</p>
+                  <p className="text-xs sm:text-sm">Samakushi-26, Kathmandu</p>
                 </div>
               </div>
             </div>

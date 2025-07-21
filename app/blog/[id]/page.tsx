@@ -27,7 +27,7 @@ export default function BlogPage() {
 
   }
   fetchBLog()
-  })
+  },[])
 
 
   return (

@@ -41,7 +41,7 @@ export default function AboutPage() {
                  alt="Customer satisfaction ratings"
                  height={60}
                  width={10000}
-                 className="object-cover"
+                 className="object-cover h-full"
                  
                />
       </div>

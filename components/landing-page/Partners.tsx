@@ -40,7 +40,7 @@ const Partners = () => {
   return (
     <section className="py-16 w-full flex flex-col items-center justify-center bg-gray-50">
       <div className="container w-11/12 mx-auto">
-        <h2 className="text-4xl font-bold text-center mb-12">
+        <h2 className="text-2xl  sm:text-4xl font-bold text-center mb-12">
           Our <span className="text-blue-800">Partners</span>
         </h2>
 
