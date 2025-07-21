@@ -60,6 +60,7 @@ export default function TeamPage() {
   }
 
   const handleSave = async(memberData:FormData) => {
+    setIsModalOpen(false)
     if (editingMember) {
        try {
         setLoading(true)
@@ -95,7 +96,6 @@ export default function TeamPage() {
         toast.error("failed to create team")
       }
     }
-    setIsModalOpen(false)
     setEditingMember(null)
   }
 

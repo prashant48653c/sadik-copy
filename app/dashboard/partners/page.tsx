@@ -60,9 +60,14 @@ export default function PartnersPage() {
 
   const handleSave = async(partnerData:FormData) => {
     try {
+      for (const pair of partnerData.entries()) {
+  console.log(pair[0], pair[1]);
+}
+
       setIsModalOpen(false);
       setLoading(true);
       const response =await createPartner(partnerData);
+      console.log(response);
       if(response){
         await  getPartners();
         setLoading(false)

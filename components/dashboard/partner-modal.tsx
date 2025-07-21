@@ -27,7 +27,8 @@ export function PartnerModal({ isOpen, onClose, onSave,  }: PartnerModalProps) {
   }
    function fileUpload(e:React.ChangeEvent<HTMLInputElement>){
     if(e.target.files){
-       setFile(e.target.files[0])
+      setFile(e.target.files[0])
+      console.log("ya samma aaxa hai "+e.target.files[0])
     }
    }
   

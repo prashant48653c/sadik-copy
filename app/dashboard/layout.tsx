@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
@@ -21,7 +21,7 @@ import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { useAuth } from "@/components/dashboard/auth-context"
 import ProtectedRoute from "@/components/dashboard/protected-route"
-
+import api from "@/lib/axios"
 const navigation = [
   { name: "Overview", href: "/dashboard", icon: LayoutDashboard },
   { name: "Banner", href: "/dashboard/banner", icon: ImageIcon },
@@ -87,6 +87,21 @@ export default function DashboardLayout({
   children: React.ReactNode
 }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
+   const {logout}=useAuth()
+  useEffect(()=>{
+    
+  async function isValid(){
+   try {
+    const responce = await api.get("/landing/isValid");
+    if(!responce.data.success){
+     logout();
+    }
+   } catch (error) {
+     logout();
+   }
+  }
+   isValid()
+  },[])
 
   return (
     <ProtectedRoute>

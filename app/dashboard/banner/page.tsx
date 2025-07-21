@@ -7,7 +7,17 @@ import { BannerModal } from "@/components/dashboard/banner-modal";
 import { useState, useEffect } from "react";
 import { fetchCarousel, addCarousel, deleteCarousel, CarouselItem } from "@/service/banner.service";
 import toast from "react-hot-toast";
-
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 export default function BannerPage() {
   const [banners, setBanners] = useState<CarouselItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -53,10 +63,6 @@ export default function BannerPage() {
   };
 
   const handleDelete = async (id: number) => {
-    if (!confirm("Are you sure you want to delete this banner?")) {
-      return;
-    }
-
     try {
       const success = await deleteCarousel(id);
       if (success) {
@@ -71,10 +77,7 @@ export default function BannerPage() {
     }
   };
 
-  const handleEdit = (banner: CarouselItem) => {
-    setEditingBanner(banner);
-    setIsModalOpen(true);
-  };
+
 
   const handleModalClose = () => {
     setIsModalOpen(false);
@@ -161,21 +164,26 @@ export default function BannerPage() {
                       Banner #{banner.id}
                     </span>
                     <div className="flex space-x-2">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleEdit(banner)}
-                      >
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleDelete(banner.id)}
-                        className="text-red-600 hover:text-red-700"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
+                 
+                     <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                  <Button size="sm" variant="destructive">
+                    <Trash2 className="h-3 w-3" />
+                  </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                   <AlertDialogHeader>
+                  <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                 <AlertDialogDescription>
+                    You want to delete this partner!
+                   </AlertDialogDescription>
+                     </AlertDialogHeader>
+                     <AlertDialogFooter>
+                     <AlertDialogCancel>Cancel</AlertDialogCancel>
+                   <AlertDialogAction onClick={() => handleDelete((Number(banner.id)))}>Delete</AlertDialogAction>
+                   </AlertDialogFooter>
+                 </AlertDialogContent>
+                  </AlertDialog>
                     </div>
                   </div>
                 </div>
