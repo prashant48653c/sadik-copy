@@ -19,8 +19,8 @@ export interface Service {
     subtitle: string
   }>
   specialization: Array<{
-    heading: string
-    subheading: string
+    title: string
+    subtitle: string
     miniImage: string
   }>
 }

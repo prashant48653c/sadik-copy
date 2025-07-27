@@ -15,6 +15,7 @@ interface TeamMember {
   role: string
   title: string
   linkedin: string
+  link:string
   email: string
   profileImg: string
 }
@@ -33,7 +34,8 @@ export function TeamModal({ isOpen, onClose, onSave, member }: TeamModalProps) {
     role: "",
     title: "",
     linkedin: "",
-    email: ""
+    email: "",
+    link:""
   })
     const [file,setfile]=useState<File|null>()
 
@@ -42,6 +44,7 @@ export function TeamModal({ isOpen, onClose, onSave, member }: TeamModalProps) {
     if (member) {
       setFormData({
         name: member.name,
+        link: member.link,
         address: member.address,
         role: member.role,
         title: member.title,
@@ -52,6 +55,7 @@ export function TeamModal({ isOpen, onClose, onSave, member }: TeamModalProps) {
       setFormData({
         name: "",
         address: "",
+        link: "",
         role: "",
         title: "",
         linkedin: "",
@@ -69,6 +73,7 @@ export function TeamModal({ isOpen, onClose, onSave, member }: TeamModalProps) {
     formdata.append("title",formData.title);
     formdata.append("linkedin",formData.linkedin);
     formdata.append("email",formData.email);
+    formdata.append("link",formData.link);
     if(file){
       formdata.append("image",file)
     }
@@ -137,6 +142,17 @@ export function TeamModal({ isOpen, onClose, onSave, member }: TeamModalProps) {
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               placeholder="Enter email"
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="email">Link</Label>
+            <Input
+              id="link"
+              type="link"
+              value={formData.link}
+              onChange={(e) => setFormData({ ...formData, link: e.target.value })}
+              placeholder="Enter portfolio Link"
               required
             />
           </div>

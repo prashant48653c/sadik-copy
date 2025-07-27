@@ -140,8 +140,8 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {service.specialization?.map((spec, index) => (
               <div key={index} className="p-3 border rounded-lg">
-                <h5 className="font-medium text-sm">{spec.heading}</h5>
-                <p className="text-xs text-muted-foreground mt-1">{spec.subheading}</p>
+                <h5 className="font-medium text-sm">{spec.title}</h5>
+                <p className="text-xs text-muted-foreground mt-1">{spec.subtitle}</p>
                 <img src={spec.miniImage} className="w-20 h-20" alt="" />
               </div>
             ))}

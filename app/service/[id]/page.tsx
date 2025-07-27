@@ -118,12 +118,12 @@ export default function ServiceDetailPage() {
               <CardContent className="p-0">
                 <img 
                   src={spec.miniImage || service.image} 
-                  alt={spec.heading} 
+                  alt={spec.title} 
                   className="w-full h-48 object-cover" 
                 />
-                <div className="p-4 text-center">
-                  <h3 className="font-bold text-lg mb-1">{spec.heading}</h3>
-                  <p className="text-sm text-gray-600">{spec.subheading}</p>
+                <div className="p-4  text-center">
+                  <h3 className="font-bold text-lg mb-1">{spec.title}</h3>
+                  {/* <p className="text-sm text-gray-600">{spec.subheading}</p> */}
                 </div>
               </CardContent>
             </Card>

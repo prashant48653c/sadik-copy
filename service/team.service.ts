@@ -7,6 +7,7 @@ export interface TeamMember {
   role: string
   title: string
   linkedin: string
+  link:string
   email: string
   profileImg: string
 }
@@ -45,7 +46,7 @@ export async function updateTeam(id:number,data:FormData){
 }
 export async function createTeam(data:FormData){
     try {
-        const responce = await api.post(`/landing/team/`,data);
+        const responce = await api.post(`/landing/team`,data);
        if(responce.data){
         return responce.data;
        }
