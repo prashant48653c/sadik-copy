@@ -39,7 +39,7 @@ const Welcome = () => {
 
           <div className="flex justify-center">
             <Image
-              src="/welcomeimage.jpg"
+              src="/mdhero.jpg"
               alt="Worker in safety gear"
               width={300}
               height={300}
