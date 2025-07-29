@@ -120,7 +120,7 @@ const ServiceFooter = () => {
             <section className="bg-white py-8 sm:py-16 px-4 sm:px-6 max-w-11/12 mx-auto space-y-8 sm:space-y-12">
                 {/* Intro */}
                 <div>
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-cyan-800 mb-2">Hire Sadiksha Overseas</h2>
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-cyan-800 mb-2">Hire through Sadiksha Overseas</h2>
                     <h3 className="text-lg sm:text-xl md:text-2xl font-medium text-cyan-600 mb-4">Trusted Manpower Partner Across Asia-Pacific</h3>
                     <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
                         At Sadiksha Overseas, we don't just connect employers with job seekers – we build workforce solutions that

@@ -153,7 +153,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-gray-900 font-medium text-base sm:text-lg">info@sadiksha.com.np</p>
-                    <p className="text-gray-900 font-medium text-base sm:text-lg">md@sadiksha.com.np</p>
+                    <p className="text-gray-900 font-medium text-base sm:text-lg">hr@sadiksha.com.np</p>
                   </div>
                 </div>
 

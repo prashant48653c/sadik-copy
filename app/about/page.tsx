@@ -93,8 +93,8 @@ export default function AboutPage() {
         <div className="grid md:grid-cols-2 gap-8 mb-16">
           <Card className="bg-white shadow-sm">
             <CardContent className="p-8 text-center">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Image src={"/spectular.png"} width={40} height={40} alt="spect"></Image>
+              <div className="w-16 h-16 bg-slate-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Image src={"/logo.png"} width={200} height={40} alt="spect"></Image>
               </div>
               <h3 className="text-xl font-semibold text-[#0076A4] mb-4">OUR MISSION</h3>
               <p className="text-gray-600 leading-relaxed text-justify">
@@ -107,10 +107,10 @@ export default function AboutPage() {
 
           <Card className="bg-white shadow-sm">
             <CardContent className="p-8 text-center">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Image src={"/spectular.png"} width={40} height={40} alt="spect"></Image>
+              <div className="w-16 h-16 bg-slate-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Image src={"/md.jpg"} width={40} height={40} alt="spect"></Image>
               </div>
-              <h3 className="text-xl font-semibold text[#0076A4] mb-4">OUR VISION</h3>
+              <h3 className="text-xl font-semibold  text-[#0076A4] mb-4">OUR VISION</h3>
               <p className="text-gray-600 leading-relaxed text-justify">
                 To become Nepal's most trusted gateway for global employment, empowering Nepal talent to thrive on the
                 world stage while upholding dignity, ethics, and excellence in international recruitment.

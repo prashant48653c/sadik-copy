@@ -180,40 +180,40 @@ const Hero = () => {
         <div className="w-10/12">
           <div className="grid grid-cols-2 md:grid-cols-6 gap-8 text-center">
             <div className="border-r border-[#24C0DD] pr-4">
-              <h3 className="text-xl sm:text-3xl font-bold text-black">
-                <Counter target={stats?.years || 0} />+
+              <h3 className="text-xl sm:text-3xl font-bold text-blue-900">
+                <Counter  target={stats?.years || 0} />+
               </h3>
-              <p className="text-black font-medium">Years</p>
+              <p className="text-blue-900 font-medium">Years</p>
             </div>
             <div className="border-r border-[#24C0DD] pr-4">
-              <h3 className="text-xl sm:text-3xl font-bold text-black">
+              <h3 className="text-xl sm:text-3xl font-bold text-blue-900">
                 <Counter target={stats?.placements || 0} />+
               </h3>
-              <p className="text-black font-medium">Placements</p>
+              <p className="text-blue-900 font-medium">Placements</p>
             </div>
             <div className="border-r border-[#24C0DD] pr-4">
-              <h3 className="text-xl sm:text-3xl font-bold text-black">
+              <h3 className="text-xl sm:text-3xl font-bold text-blue-900">
                 <Counter target={stats?.services || 0} />+
               </h3>
-              <p className="text-black font-medium">Services</p>
+              <p className="text-blue-900 font-medium">Services</p>
             </div>
             <div className="border-r border-[#24C0DD] pr-4">
-              <h3 className="text-xl sm:text-3xl font-bold text-black">
+              <h3 className="text-xl sm:text-3xl font-bold text-blue-900">
                 <Counter target={stats?.countriesServed || 0} />+
               </h3>
-              <p className="text-black font-medium">Countries Served</p>
+              <p className="text-blue-900 font-medium">Countries Served</p>
             </div>
             <div className="border-r border-[#24C0DD] pr-4">
-              <h3 className="text-xl sm:text-3xl font-bold text-black">
+              <h3 className="text-xl sm:text-3xl font-bold text-blue-900">
                 <Counter target={stats?.team || 0} />+
               </h3>
-              <p className="text-black font-medium">Team</p>
+              <p className="text-blue-900 font-medium">Team</p>
             </div>
             <div>
-              <h3 className="text-xl sm:text-3xl font-bold text-black">
+              <h3 className="text-xl sm:text-3xl font-bold text-blue-900">
                 <Counter target={stats?.database || 0} />+
               </h3>
-              <p className="text-black font-medium">Database</p>
+              <p className="text-blue-900 font-medium">Database</p>
             </div>
           </div>
         </div>

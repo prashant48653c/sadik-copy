@@ -6,15 +6,11 @@ const Welcome = () => {
       <div className="container mx-auto w-10/12">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <h2 className="text-2xl sm:text-4xl font-bold mb-8 text-center relative inline-block">
-              Welcome To{" "}
-              <span className="relative inline-block text-blue-600 z-10">
-                Sadiksha Overseas
-         
-              </span>
+            <h2 className="text-2xl sm:text-4xl font-bold text-blue-600 ">
+              Welcome To Sadiksha Overseas
             </h2>
 
-            <div className="space-y-6  text-gray-600 leading-relaxed text-justify">
+            <div className="mt-8 space-y-5 text-gray-700 leading-relaxed text-justify">
               <p>
                 Sadiksha Overseas Pvt. Ltd. is Nepal’s trusted partner in ethical and efficient international recruitment.
                 With a strong vision to empower Nepali talent globally, we specialize in connecting skilled and aspiring

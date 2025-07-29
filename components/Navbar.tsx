@@ -45,21 +45,19 @@ const Navbar = () => {
     setIsServicesOpen(false)
   }
 
-  // Check if current path is a service page
   const isServicePage = pathname.startsWith("/service")
 
   return (
     <header className="bg-white flex z-50 sticky top-0 h-20 flex-col items-center justify-center shadow-sm">
-      <div className="container mx-auto w-11/12 py-4">
+      <div className=" mx-auto w-11/12 ">
         <div className="flex items-center justify-between">
-          {/* Logo */}
-          <div className="m-0 p-0 h-16 overflow-hidden">
-            <Link href="/" className="flex items-center">
-              <Image className="p-0 m-0" src="/logo.gif" width={90} height={20} alt="sadikshya" />
+            {/* Logo */}
+          <div className="m-0 p-0 h-20 overflow-hidden">
+            <Link href="/" className="p-0 m-0">
+              <Image className="p-0 m-0" src="/logo.gif" width={100} height={90} alt="sadikshya" />
             </Link>
           </div>
 
-          {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center font-semibold space-x-8">
             {navLinks.slice(0, 3).map((link) => (
               <Link
@@ -145,13 +143,13 @@ const Navbar = () => {
           <div className="hidden sm:flex items-center space-x-3">
             <Button
               onClick={() => router.push("/hire-us")}
-              className="light-blue-bg hover:bg-cyan-500 text-black font-medium px-4 lg:px-6 text-sm lg:text-base"
+              className="light-blue-bg hover:bg-cyan-500 dark-blue font-medium px-4 lg:px-6 text-sm lg:text-base"
             >
               Hire Us ➤
             </Button>
             <Button
               onClick={() => router.push("/apply-now")}
-              className="light-blue-bg hover:bg-cyan-500 text-black font-medium px-4 lg:px-6 text-sm lg:text-base"
+              className="light-blue-bg hover:bg-cyan-500 dark-blue font-medium px-4 lg:px-6 text-sm lg:text-base"
             >
               Apply Now ➤
             </Button>
@@ -263,7 +261,7 @@ const Navbar = () => {
                     router.push("/hire-us")
                     handleMobileNavClick()
                   }}
-                  className="light-blue-bg hover:bg-cyan-500 text-black font-medium px-6 w-full"
+                  className="light-blue-bg hover:bg-cyan-500 dark-blue font-medium px-6 w-full"
                 >
                   Hire Us ➤
                 </Button>
@@ -272,7 +270,7 @@ const Navbar = () => {
                     router.push("/apply-now")
                     handleMobileNavClick()
                   }}
-                  className="light-blue-bg hover:bg-cyan-500 text-black font-medium px-6 w-full"
+                  className="light-blue-bg hover:bg-cyan-500 dark-blue font-medium px-6 w-full"
                 >
                   Apply Now ➤
                 </Button>
