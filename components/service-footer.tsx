@@ -25,70 +25,70 @@ const ServiceFooter = () => {
 
     return (
         <div className='w-full'>
-            <section className="bg-white py-8 sm:py-16">
-                <div className="max-w-11/12 mx-auto px-4 sm:px-6">
-                    <h2 className="text-cyan-700 text-xl sm:text-2xl md:text-3xl font-semibold text-center mb-8 sm:mb-12">
-                        How Our Recruitment Process Works
-                    </h2>
+         <section className="bg-white py-8 sm:py-16">
+  <div className="max-w-11/12 mx-auto px-4 sm:px-6">
+    <h2 className="text-cyan-700 text-xl sm:text-2xl md:text-3xl font-semibold text-left mb-8 sm:mb-12">
+      How Our Recruitment Process Works
+    </h2>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-4 sm:mb-6">
-                        {[
-                            {
-                                title: "Initial Consultation",
-                                desc: "Understanding your culinary needs.",
-                                icon: "https://virainternational.com/images/talk.png",
-                            },
-                            {
-                                title: "Candidate Selection",
-                                desc: "Presenting a curated list of chefs.",
-                                icon: "https://virainternational.com/images/counting.png",
-                            },
-                            {
-                                title: "Interviews & Trade Tests",
-                                desc: "Ensuring the best fit.",
-                                icon: "https://virainternational.com/images/interview.png",
-                            },
-                        ].map((item, idx) => (
-                            <div
-                                key={idx}
-                                className="flex items-start gap-3 sm:gap-4 border border-gray-200 shadow-sm bg-white rounded-md p-3 sm:p-4"
-                            >
-                                <img src={item.icon} alt={item.title} width={32} height={32} className="w-8 h-8 sm:w-10 sm:h-10" />
-                                <div>
-                                    <h3 className="font-semibold text-gray-900 text-sm sm:text-base">{item.title}</h3>
-                                    <p className="text-xs sm:text-sm text-gray-600">{item.desc}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-4 sm:mb-6">
+      {[
+        {
+          title: "Initial Consultation",
+          desc: "Understanding your culinary needs.",
+          icon: "https://virainternational.com/images/talk.png",
+        },
+        {
+          title: "Candidate Selection",
+          desc: "Presenting a curated list of chefs.",
+          icon: "https://virainternational.com/images/counting.png",
+        },
+        {
+          title: "Interviews & Trade Tests",
+          desc: "Ensuring the best fit.",
+          icon: "https://virainternational.com/images/interview.png",
+        },
+      ].map((item, idx) => (
+        <div
+          key={idx}
+          className="flex items-start gap-3 sm:gap-4 border border-gray-200 shadow-sm bg-white rounded-md p-3 sm:p-4"
+        >
+          <img src={item.icon} alt={item.title} width={32} height={32} className="w-8 h-8 sm:w-10 sm:h-10" />
+          <div>
+            <h3 className="font-semibold text-gray-900 text-sm sm:text-base">{item.title}</h3>
+            <p className="text-xs sm:text-sm text-gray-600">{item.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
 
-                    <div className="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
-                        {[
-                            {
-                                title: "Finalizing the Hire",
-                                desc: "Handling all documentation and visa processes.",
-                                icon: "https://virainternational.com/images/candidate.png",
-                            },
-                            {
-                                title: "Onboarding",
-                                desc: "Ensuring a smooth transition to your kitchen.",
-                                icon: "https://virainternational.com/images/onboarding.png",
-                            },
-                        ].map((item, idx) => (
-                            <div
-                                key={idx}
-                                className="flex items-center gap-3 sm:gap-4 border w-full sm:w-96 border-gray-200 shadow-sm bg-white rounded-md p-3 sm:p-4"
-                            >
-                                <img src={item.icon} alt={item.title} width={32} height={32} className="w-8 h-8 sm:w-10 sm:h-10" />
-                                <div>
-                                    <h3 className="font-semibold text-gray-900 text-sm sm:text-base">{item.title}</h3>
-                                    <p className="text-xs sm:text-sm text-gray-600">{item.desc}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
+    <div className="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
+      {[
+        {
+          title: "Finalizing the Hire",
+          desc: "Handling all documentation and visa processes.",
+          icon: "https://virainternational.com/images/candidate.png",
+        },
+        {
+          title: "Onboarding",
+          desc: "Ensuring a smooth transition to your kitchen.",
+          icon: "https://virainternational.com/images/onboarding.png",
+        },
+      ].map((item, idx) => (
+        <div
+          key={idx}
+          className="flex items-center gap-3 sm:gap-4 border w-full sm:w-96 border-gray-200 shadow-sm bg-white rounded-md p-3 sm:p-4"
+        >
+          <img src={item.icon} alt={item.title} width={32} height={32} className="w-8 h-8 sm:w-10 sm:h-10" />
+          <div>
+            <h3 className="font-semibold text-gray-900 text-sm sm:text-base">{item.title}</h3>
+            <p className="text-xs sm:text-sm text-gray-600">{item.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
 
             <section className="dark-blue-bg w-full flex flex-col items-center py-8 sm:py-12">
                 <div className="max-w-11/12 mx-auto px-4 sm:px-6">

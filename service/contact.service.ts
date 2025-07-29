@@ -28,3 +28,49 @@ export async function addContact(data:FormData){
         throw error
     }
 }
+
+export interface Employer {
+    id: number
+    companyName: string
+    contactPerson: string
+    email: string
+    phoneNumber: string
+    industry?: string
+    jobTitle: string
+    location: string
+    requirements?: string
+    urgency: string
+    createdAt: Date
+}
+
+export async function getEmployers() {
+    try {
+        const response = await api.get("/landing/employers");
+        if (response.data) {
+            return response.data;
+        }
+    } catch (error) {
+        throw error
+    }
+}
+
+export async function addEmployer(data: {
+    companyName: string;
+    contactPerson: string;
+    email: string;
+    phoneNumber: string;
+    industry?: string;
+    jobTitle: string;
+    location: string;
+    requirements?: string;
+    urgency: string;
+}) {
+    try {
+        const response = await api.post("/landing/employer", data);
+        if (response.data) {
+            return response.data;
+        }
+    } catch (error) {
+        throw error
+    }
+}

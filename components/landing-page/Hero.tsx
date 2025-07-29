@@ -123,11 +123,8 @@ const Hero = () => {
           <Carousel
             setApi={setApi}
             className="w-full h-full"
-            plugins={[
-              Autoplay({
-                delay: 5000,
-              }),
-            ]}
+          plugins={[Autoplay({ delay: 5000 }) as any]}
+
             opts={{
               align: "start",
               loop: true,

@@ -144,7 +144,7 @@ export default function ContactPage() {
                   <div className="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                     <Phone className="w-4 h-4 text-white" />
                   </div>
-                  <p className="text-gray-900 font-medium text-base sm:text-lg">+977 9851000327</p>
+                  <p className="text-gray-900 font-medium text-base sm:text-lg">+977 9841992641</p>
                 </div>
 
                 <div className="flex items-start gap-3 sm:gap-4">

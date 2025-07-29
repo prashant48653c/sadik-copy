@@ -89,7 +89,7 @@ const Footer = () => {
               <div className="p-2 sm:p-3 bg-gray-900/20">
                 <p>
                   <strong className="font-medium">Phone:</strong><br />
-                  014980181, 01488200
+                  +977 9841992641
                 </p>
               </div>
 

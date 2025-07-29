@@ -21,7 +21,7 @@ export default function HirePage() {
           <div className="text-justify">
             <h1 className="text-4xl font-bold text-blue-800 mb-6">Hire Sadiksha Overseas</h1>
             <p className="text-gray-700 mb-4 text-lg">
-              <strong>Trusted Manpower Partner Across Asia-Pacific</strong>
+              <strong>Trusted Manpower Partner Across Asia-Pacific & Middle East</strong>
             </p>
             <p className="text-gray-700 mb-4">
               At Sadiksha Overseas, we don't just connect employers with job seekers – we build workforce solutions that empower your business. Whether you're in construction, hospitality, oil & gas, housekeeping, livestock, or healthcare, we provide skilled, semi-skilled, and general manpower from Nepal, India, Bangladesh, and Sri Lanka – trained, experienced, and ready for global deployment.
