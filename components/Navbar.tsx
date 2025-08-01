@@ -52,11 +52,19 @@ const Navbar = () => {
       <div className=" mx-auto w-11/12 ">
         <div className="flex items-center justify-between">
             {/* Logo */}
-          <div className="m-0 p-0 h-20 overflow-hidden">
-            <Link href="/" className="p-0 m-0">
-              <Image className="p-0 m-0" src="/logo.gif" width={100} height={90} alt="sadikshya" />
-            </Link>
-          </div>
+   <div className="m-0 p-0 h-20 overflow-hidden flex items-center">
+  <Link href="/" className="p-0 m-0">
+    <Image
+      src="/logoo.png"
+      width={150}
+      height={90}
+      alt="Sadikshya Logo"
+      className="object-contain"
+    />
+  </Link>
+</div>
+
+
 
           <nav className="hidden lg:flex items-center font-semibold space-x-8">
             {navLinks.slice(0, 3).map((link) => (
