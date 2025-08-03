@@ -108,7 +108,7 @@ export default function AboutPage() {
           <Card className="bg-white shadow-sm">
             <CardContent className="p-8 text-center">
               <div className="w-16 h-16 bg-slate-200 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Image src={"/md.jpg"} width={40} height={40} alt="spect"></Image>
+                <Image src={"/md.jpg"} className="rounded-full" width={50} height={50} alt="spect"></Image>
               </div>
               <h3 className="text-xl font-semibold  text-[#0076A4] mb-4">OUR VISION</h3>
               <p className="text-gray-600 leading-relaxed text-justify">
@@ -122,9 +122,9 @@ export default function AboutPage() {
       <section className="bg-white p-6 sm:p-10 md:p-12 rounded-lg shadow-md flex flex-col items-center   max-w-5xl mx-auto">
   <div className="text-center mb-6">
     <Image src="/arrow.png" width={40}height={40} alt="Logo Icon" className="mx-auto h-10 mb-2" />
-    <h2 className="text-lg font-bold text-[#0076A4]">Core Values</h2>
+    <h2 className="text-2xl font-bold text-[#0076A4]">Core Values</h2>
     <h3 className="text-xl font-bold text-[#0076A4] mt-1">
-      International Recruitment Agency
+      {/* International Recruitment Agency */}
     </h3>
   </div>
 

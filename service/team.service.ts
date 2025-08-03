@@ -6,6 +6,7 @@ export interface TeamMember {
   address: string
   role: string
   title: string
+  order:number
   linkedin: string
   link:string
   email: string
@@ -54,4 +55,25 @@ export async function createTeam(data:FormData){
         console.error(error);
         throw error
     }
+}
+
+export interface ReorderData {
+  id: number;
+  order: number;
+}
+
+// Add this new function to your existing team service
+export async function reorderTeam(orderData: ReorderData[]): Promise<boolean> {
+  try {
+    const response = await api.post('/landing/team/reorder',  
+       orderData
+    );
+
+    
+ 
+    return response.data;
+  } catch (error) {
+    console.error('Error reordering team:', error);
+    return false;
+  }
 }

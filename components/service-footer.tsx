@@ -27,7 +27,7 @@ const ServiceFooter = () => {
         <div className='w-full'>
          <section className="bg-white py-8 sm:py-16">
   <div className="max-w-11/12 mx-auto px-4 sm:px-6">
-    <h2 className="text-cyan-700 text-xl sm:text-2xl md:text-3xl font-semibold text-left mb-8 sm:mb-12">
+    <h2 className="text-cyan-700 text-xl sm:text-2xl md:text-3xl font-semibold text-center mb-8 sm:mb-12">
       How Our Recruitment Process Works
     </h2>
 
@@ -120,8 +120,8 @@ const ServiceFooter = () => {
             <section className="bg-white py-8 sm:py-16 px-4 sm:px-6 max-w-11/12 mx-auto space-y-8 sm:space-y-12">
                 {/* Intro */}
                 <div>
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-cyan-800 mb-2">Hire through Sadiksha Overseas</h2>
-                    <h3 className="text-lg sm:text-xl md:text-2xl font-medium text-cyan-600 mb-4">Trusted Manpower Partner Across Asia-Pacific</h3>
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-cyan-800 mb-2">Hire From Sadiksha Overseas</h2>
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-medium text-cyan-600 mb-4">Trusted Manpower Partner Across Asia-Specific & Middle-East </h3>
                     <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
                         At Sadiksha Overseas, we don't just connect employers with job seekers – we build workforce solutions that
                         empower your business. Whether you are in construction, hospitality, oil & gas, housekeeping, livestock, or

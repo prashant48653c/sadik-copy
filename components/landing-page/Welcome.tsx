@@ -4,7 +4,7 @@ const Welcome = () => {
   return (
     <section className="py-16 w-full flex flex-col items-center justify-center">
       <div className="container mx-auto w-10/12">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+        <div className="grid md:grid-cols-2  items-center">
           <div>
             <h2 className="text-2xl sm:text-4xl font-bold text-blue-600 ">
               Welcome To Sadiksha Overseas
@@ -41,8 +41,8 @@ const Welcome = () => {
             <Image
               src="/mdhero.jpg"
               alt="Worker in safety gear"
-              width={300}
-              height={300}
+              width={320}
+              height={320}
               className="rounded-lg"
             />
           </div>

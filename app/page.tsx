@@ -4,6 +4,7 @@ import Partners from "@/components/landing-page/Partners"
 import Footer from "@/components/Footer"
 import Service from "@/components/landing-page/Service"
 import Hero from "@/components/landing-page/Hero"
+import Team from "@/components/landing-page/Team"
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-white">
@@ -15,6 +16,7 @@ export default function HomePage() {
 
      
       <Welcome></Welcome>
+      <Team/>
     </div>
   )
 }
