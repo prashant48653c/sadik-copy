@@ -55,8 +55,8 @@ const Navbar = () => {
    <div className="m-0 p-0 h-20 overflow-hidden flex items-center">
   <Link href="/" className="p-0 m-0">
     <Image
-      src="/logoo.png"
-      width={200}
+      src="/logo.gif"
+      width={110}
       height={90}
       alt="Sadikshya Logo"
       className="object-contain"
