@@ -16,7 +16,8 @@ export async function getTeam(){
     try {
         const responce = await api.get("/landing/team");
        if(responce.data){
-        return responce.data;
+        const res= responce.data.sort((a:TeamMember, b:TeamMember) => a.order - b.order);
+        return res;
        }
     } catch (error) {
         console.error(error);
@@ -61,15 +62,14 @@ export interface ReorderData {
   id: number;
   order: number;
 }
-
-// Add this new function to your existing team service
+ 
 export async function reorderTeam(orderData: ReorderData[]): Promise<boolean> {
   try {
     const response = await api.post('/landing/team/reorder',  
        orderData
     );
 
-    
+     console.log(response.data)
  
     return response.data;
   } catch (error) {

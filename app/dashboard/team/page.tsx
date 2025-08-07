@@ -34,10 +34,13 @@ export default function TeamPage() {
     try {
       setLoading(true);
       const response = await getTeam();
-      if(response){
-        setLoading(false);
-        setTeamMembers(response);
-      }
+      console.log(response)
+    if (response) {
+  const sortedResponse = response.sort((a:TeamMember, b:TeamMember) => a.order - b.order);
+  setLoading(false);
+  setTeamMembers(sortedResponse);
+}
+
     } catch (error) {
       setLoading(false);
       toast("no data found")
@@ -150,6 +153,8 @@ export default function TeamPage() {
         id: member.id,
         order: index
       }))
+      console.log(orderData)
+     
       
       const response = await reorderTeam(orderData as any)
       if (response) {
