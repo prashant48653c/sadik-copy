@@ -48,11 +48,11 @@ const Navbar = () => {
   const isServicePage = pathname.startsWith("/service");
 
   return (
-    <header className="bg-white flex z-50 sticky top-0 h-20 flex-col items-center justify-center shadow-sm">
+    <header className="bg-white flex z-50 sticky top-0 h-fit flex-col items-center justify-center shadow-sm">
       <div className=" mx-auto w-11/12 ">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <div className="m-0 p-0 h-20 overflow-hidden flex items-center">
+          <div className="m-0 p-1 h-fit overflow-hidden flex items-center">
             <Link href="/" className="p-0 m-0">
               <Image
                 src="/log.gif"
