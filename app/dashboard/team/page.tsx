@@ -36,9 +36,9 @@ export default function TeamPage() {
       const response = await getTeam();
       console.log(response)
     if (response) {
-  const sortedResponse = response.sort((a:TeamMember, b:TeamMember) => a.order - b.order);
+   
   setLoading(false);
-  setTeamMembers(sortedResponse);
+  setTeamMembers(response);
 }
 
     } catch (error) {

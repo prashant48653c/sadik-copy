@@ -1,19 +1,19 @@
-"use client"
-import { useState, useEffect } from "react"
-import Image from "next/image"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { Button } from "@/components/ui/button"
-import { useRouter } from "next/navigation"
-import { getService, Service } from "@/service/service"
+"use client";
+import { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
+import { getService, Service } from "@/service/service";
 
 const Navbar = () => {
-  const pathname = usePathname()
-  const router = useRouter()
-  const [isServicesOpen, setIsServicesOpen] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [services, setServices] = useState<Service[]>([])
-  const [servicesLoading, setServicesLoading] = useState(true)
+  const pathname = usePathname();
+  const router = useRouter();
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [services, setServices] = useState<Service[]>([]);
+  const [servicesLoading, setServicesLoading] = useState(true);
 
   const navLinks = [
     { href: "/", label: "Home" },
@@ -22,49 +22,47 @@ const Navbar = () => {
     { href: "/testimonial", label: "Testimonials" },
     { href: "/blog", label: "Blogs" },
     { href: "/contact", label: "Contact" },
-  ]
+  ];
 
   // Fetch services on component mount
   useEffect(() => {
     const fetchServices = async () => {
       try {
-        const servicesData = await getService()
-        setServices(servicesData)
+        const servicesData = await getService();
+        setServices(servicesData);
       } catch (error) {
-        console.error('Error fetching services:', error)
+        console.error("Error fetching services:", error);
       } finally {
-        setServicesLoading(false)
+        setServicesLoading(false);
       }
-    }
+    };
 
-    fetchServices()
-  }, [])
+    fetchServices();
+  }, []);
 
   const handleMobileNavClick = () => {
-    setIsMobileMenuOpen(false)
-    setIsServicesOpen(false)
-  }
+    setIsMobileMenuOpen(false);
+    setIsServicesOpen(false);
+  };
 
-  const isServicePage = pathname.startsWith("/service")
+  const isServicePage = pathname.startsWith("/service");
 
   return (
     <header className="bg-white flex z-50 sticky top-0 h-20 flex-col items-center justify-center shadow-sm">
       <div className=" mx-auto w-11/12 ">
         <div className="flex items-center justify-between">
-            {/* Logo */}
-   <div className="m-0 p-0 h-20 overflow-hidden flex items-center">
-  <Link href="/" className="p-0 m-0">
-    <Image
-      src="/log.gif"
-      width={110}
-      height={90}
-      alt="Sadikshya Logo"
-      className="object-contain"
-    />
-  </Link>
-</div>
-
-
+          {/* Logo */}
+          <div className="m-0 p-0 h-20 overflow-hidden flex items-center">
+            <Link href="/" className="p-0 m-0">
+              <Image
+                src="/log.gif"
+                width={110}
+                height={100}
+                alt="Sadikshya Logo"
+                className="object-contain"
+              />
+            </Link>
+          </div>
 
           <nav className="hidden lg:flex items-center font-semibold space-x-8">
             {navLinks.slice(0, 3).map((link) => (
@@ -104,18 +102,27 @@ const Navbar = () => {
                   viewBox="0 0 24 24"
                   xmlns="http://www.w3.org/2000/svg"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
                 </svg>
               </button>
 
               {/* Dropdown Items */}
               <div
                 className={`absolute top-full left-0 mt-2 w-48 bg-white shadow-lg rounded-md border transition-all duration-200 transform ${
-                  isServicesOpen ? "opacity-100 translate-y-0 visible" : "opacity-0 -translate-y-2 invisible"
+                  isServicesOpen
+                    ? "opacity-100 translate-y-0 visible"
+                    : "opacity-0 -translate-y-2 invisible"
                 }`}
               >
                 {servicesLoading ? (
-                  <div className="px-4 py-2 text-sm text-gray-500">Loading services...</div>
+                  <div className="px-4 py-2 text-sm text-gray-500">
+                    Loading services...
+                  </div>
                 ) : services.length > 0 ? (
                   services.map((service) => (
                     <Link
@@ -127,7 +134,9 @@ const Navbar = () => {
                     </Link>
                   ))
                 ) : (
-                  <div className="px-4 py-2 text-sm text-gray-500">No services available</div>
+                  <div className="px-4 py-2 text-sm text-gray-500">
+                    No services available
+                  </div>
                 )}
               </div>
             </div>
@@ -179,9 +188,19 @@ const Navbar = () => {
               xmlns="http://www.w3.org/2000/svg"
             >
               {isMobileMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
               ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
               )}
             </svg>
           </button>
@@ -190,7 +209,9 @@ const Navbar = () => {
         {/* Mobile Menu */}
         <div
           className={`lg:hidden absolute top-16 left-0 right-0 bg-white shadow-lg border-t transition-all duration-300 transform ${
-            isMobileMenuOpen ? "opacity-100 translate-y-0 visible" : "opacity-0 -translate-y-4 invisible"
+            isMobileMenuOpen
+              ? "opacity-100 translate-y-0 visible"
+              : "opacity-0 -translate-y-4 invisible"
           }`}
         >
           <div className="container mx-auto w-11/12 py-4">
@@ -231,19 +252,28 @@ const Navbar = () => {
                     viewBox="0 0 24 24"
                     xmlns="http://www.w3.org/2000/svg"
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 9l-7 7-7-7"
+                    />
                   </svg>
                 </button>
 
                 {/* Mobile Services Dropdown */}
                 <div
                   className={`overflow-hidden transition-all duration-300 ${
-                    isServicesOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                    isServicesOpen
+                      ? "max-h-96 opacity-100"
+                      : "max-h-0 opacity-0"
                   }`}
                 >
                   <div className="ml-4 mt-2 space-y-2">
                     {servicesLoading ? (
-                      <div className="py-2 px-4 text-sm text-gray-500">Loading services...</div>
+                      <div className="py-2 px-4 text-sm text-gray-500">
+                        Loading services...
+                      </div>
                     ) : services.length > 0 ? (
                       services.map((service) => (
                         <Link
@@ -256,7 +286,9 @@ const Navbar = () => {
                         </Link>
                       ))
                     ) : (
-                      <div className="py-2 px-4 text-sm text-gray-500">No services available</div>
+                      <div className="py-2 px-4 text-sm text-gray-500">
+                        No services available
+                      </div>
                     )}
                   </div>
                 </div>
@@ -266,8 +298,8 @@ const Navbar = () => {
               <div className="flex flex-col sm:hidden space-y-3 border-t pt-4">
                 <Button
                   onClick={() => {
-                    router.push("/hire-us")
-                    handleMobileNavClick()
+                    router.push("/hire-us");
+                    handleMobileNavClick();
                   }}
                   className="light-blue-bg hover:bg-cyan-500 dark-blue font-medium px-6 w-full"
                 >
@@ -275,8 +307,8 @@ const Navbar = () => {
                 </Button>
                 <Button
                   onClick={() => {
-                    router.push("/apply-now")
-                    handleMobileNavClick()
+                    router.push("/apply-now");
+                    handleMobileNavClick();
                   }}
                   className="light-blue-bg hover:bg-cyan-500 dark-blue font-medium px-6 w-full"
                 >
@@ -288,7 +320,7 @@ const Navbar = () => {
         </div>
       </div>
     </header>
-  )
-}
+  );
+};
 
-export default Navbar
+export default Navbar;
