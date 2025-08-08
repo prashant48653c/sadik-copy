@@ -56,8 +56,8 @@ const Navbar = () => {
             <Link href="/" className="p-0 m-0">
               <Image
                 src="/log.gif"
-                width={110}
-                height={100}
+                width={160}
+                height={120}
                 alt="Sadikshya Logo"
                 className="object-contain"
               />
