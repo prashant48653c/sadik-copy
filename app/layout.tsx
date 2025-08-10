@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sadiksha Oversea",
+  title: "Sadiksha Overseas",
   description: "",
   icons: {
     icon: "/favicon.ico", 
