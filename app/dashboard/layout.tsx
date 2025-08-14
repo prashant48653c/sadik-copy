@@ -60,7 +60,7 @@ function Sidebar({ className }: { className?: string }) {
                   pathname === item.href ? "bg-accent text-accent-foreground" : "text-muted-foreground",
                 )}
               >
-                <item.icon className="mr-2 h-4 w-4" />
+                <item.icon className="mx-2 h-4 w-4" />
                 {item.name}
               </Link>
             ))}

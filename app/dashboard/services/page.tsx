@@ -2,12 +2,18 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { Plus, Edit, Trash2, Eye } from "lucide-react";
+import { Plus, Edit, Trash2, Eye, Edit2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ServiceModal } from "@/components/dashboard/service-modal";
-import { Service, getService, createService, deleteService } from "@/service/service";
+import {
+  Service,
+  getService,
+  createService,
+  deleteService,
+  updateService,
+} from "@/service/service";
 import toast from "react-hot-toast";
 import { Spinner } from "@/components/ui/spinner";
 import {
@@ -28,12 +34,14 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { ServiceEditModel } from "@/components/dashboard/service-edit-model";
 
 export default function ServicesPage() {
   const [services, setServices] = useState<Service[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   async function fetchService() {
     try {
@@ -75,7 +83,7 @@ export default function ServicesPage() {
   const handleSave = async (serviceData: FormData) => {
     setIsModalOpen(false);
     setLoading(true);
-    
+
     try {
       const success = await createService(serviceData);
       if (success) {
@@ -87,6 +95,25 @@ export default function ServicesPage() {
     } catch (error) {
       toast.error("Service creation failed");
       console.error("Error creating service:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+  const handleUpdate = async (serviceData: FormData, id: number) => {
+    setIsEditModalOpen(false);
+    setLoading(true);
+
+    try {
+      const success = await updateService(serviceData,id);
+      if (success) {
+        await fetchService();
+        toast.success("Service updated successfully");
+      } else {
+        toast.error("Failed to update service");
+      }
+    } catch (error) {
+      toast.error("Service update failed");
+      console.error("Error updating service:", error);
     } finally {
       setLoading(false);
     }
@@ -105,7 +132,9 @@ export default function ServicesPage() {
           </div>
           <div className="space-y-2">
             <h4 className="font-medium">Subheading</h4>
-            <p className="text-sm text-muted-foreground">{service.subheading}</p>
+            <p className="text-sm text-muted-foreground">
+              {service.subheading}
+            </p>
           </div>
         </div>
 
@@ -141,7 +170,9 @@ export default function ServicesPage() {
             {service.specialization?.map((spec, index) => (
               <div key={index} className="p-3 border rounded-lg">
                 <h5 className="font-medium text-sm">{spec.title}</h5>
-                <p className="text-xs text-muted-foreground mt-1">{spec.subtitle}</p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {spec.subtitle}
+                </p>
                 <img src={spec.miniImage} className="w-20 h-20" alt="" />
               </div>
             ))}
@@ -173,8 +204,19 @@ export default function ServicesPage() {
                 />
               </div>
             </div>
+
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground">Tertiary Image</p>
+              <div className="relative w-full h-32">
+                <Image
+                  src={service.image3 || "/placeholder.svg"}
+                  alt="Tertiary image"
+                  fill
+                  className="object-cover rounded-lg"
+                />
+              </div>
+            </div>
           </div>
-       
         </div>
       </div>
     </DialogContent>
@@ -186,7 +228,9 @@ export default function ServicesPage() {
         <div className="flex justify-between items-center">
           <div>
             <h1 className="text-3xl font-bold">Services Management</h1>
-            <p className="text-muted-foreground">Manage your service offerings</p>
+            <p className="text-muted-foreground">
+              Manage your service offerings
+            </p>
           </div>
           <Button disabled>
             <Plus className="mr-2 h-4 w-4" />
@@ -243,7 +287,22 @@ export default function ServicesPage() {
                       </DialogTrigger>
                       <ServiceDetailModal service={service} />
                     </Dialog>
-                    
+
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <Button
+                          onClick={() =>{
+                            setSelectedService(service)
+                            setIsEditModalOpen(!isEditModalOpen)
+                          }}
+                          size="sm"
+                          variant="default"
+                        >
+                          <Edit2 className="h-3 w-3" />
+                        </Button>
+                      </DialogTrigger>
+                    </Dialog>
+
                     <AlertDialog>
                       <AlertDialogTrigger asChild>
                         <Button size="sm" variant="destructive">
@@ -252,15 +311,20 @@ export default function ServicesPage() {
                       </AlertDialogTrigger>
                       <AlertDialogContent>
                         <AlertDialogHeader>
-                          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                          <AlertDialogTitle>
+                            Are you absolutely sure?
+                          </AlertDialogTitle>
                           <AlertDialogDescription>
-                            This action cannot be undone. This will permanently delete the service
-                            "{service.serviceType}" and all its associated data.
+                            This action cannot be undone. This will permanently
+                            delete the service "{service.serviceType}" and all
+                            its associated data.
                           </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
                           <AlertDialogCancel>Cancel</AlertDialogCancel>
-                          <AlertDialogAction onClick={() => handleDelete(Number(service.id))}>
+                          <AlertDialogAction
+                            onClick={() => handleDelete(Number(service.id))}
+                          >
                             Delete
                           </AlertDialogAction>
                         </AlertDialogFooter>
@@ -296,6 +360,12 @@ export default function ServicesPage() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onSave={handleSave}
+      />
+      <ServiceEditModel
+        service={selectedService}
+        isOpen={isEditModalOpen}
+        onClose={() => setIsEditModalOpen(false)}
+        onSave={handleUpdate}
       />
     </div>
   );

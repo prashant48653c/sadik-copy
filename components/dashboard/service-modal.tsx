@@ -11,6 +11,7 @@ import toast from "react-hot-toast";
 import Image from "next/image";
 
 interface ServiceModalProps {
+   
   isOpen: boolean;
   onClose: () => void;
   onSave: (service: FormData) => void;
@@ -28,7 +29,7 @@ interface Benefit {
   subtitle: string;
 }
 
-export function ServiceModal({ isOpen, onClose, onSave }: ServiceModalProps) {
+export function ServiceModal({  isOpen, onClose, onSave }: ServiceModalProps) {
   const [serviceType, setServiceType] = useState("");
   const [heading, setHeading] = useState("");
   const [subheading, setSubheading] = useState("");
@@ -40,13 +41,16 @@ export function ServiceModal({ isOpen, onClose, onSave }: ServiceModalProps) {
   
   const [mainImage, setMainImage] = useState<File | null>(null);
   const [secondaryImage, setSecondaryImage] = useState<File | null>(null);
+  const [thirdImage, setThirdImage] = useState<File | null>(null);
+
   
   const [mainImagePreview, setMainImagePreview] = useState<string>("");
   const [secondaryImagePreview, setSecondaryImagePreview] = useState<string>("");
+  const [thirdImagePreview, setThirdImagePreview] = useState<string>("");
 
   const handleFileChange = (
     e: React.ChangeEvent<HTMLInputElement>,
-    type: 'main' | 'secondary'
+    type: 'main' | 'secondary'| 'third'
   ) => {
     const files = e.target.files;
     if (!files) return;
@@ -62,6 +66,13 @@ export function ServiceModal({ isOpen, onClose, onSave }: ServiceModalProps) {
       setSecondaryImage(file);
       const reader = new FileReader();
       reader.onload = (e) => setSecondaryImagePreview(e.target?.result as string);
+      reader.readAsDataURL(file);
+    }
+    else if (type === 'third') {
+      const file = files[0];
+      setThirdImage(file);
+      const reader = new FileReader();
+      reader.onload = (e) => setThirdImagePreview(e.target?.result as string);
       reader.readAsDataURL(file);
     }
   };
@@ -144,14 +155,16 @@ const addBenefit = () => {
     setMainImage(null);
     setSecondaryImage(null);
     setMainImagePreview("");
+    setThirdImage(null);
+    setThirdImagePreview("");
     setSecondaryImagePreview("");
   };
 
  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!mainImage || !secondaryImage) {
-      return toast.error("Please upload both main and secondary images");
+    if (!mainImage || !secondaryImage || !thirdImage) {
+      return toast.error("Please upload all main, secondary and third images");
     }
 
     const formdata = new FormData();
@@ -173,6 +186,8 @@ const addBenefit = () => {
     
     formdata.append("image", mainImage);
     formdata.append("image2", secondaryImage);
+    formdata.append("image3", thirdImage);
+
     
     // Add mini images for specializations
     filteredSpecializations.forEach((spec, index) => {
@@ -580,6 +595,45 @@ const addBenefit = () => {
                       <div className="text-center">
                         <Upload className="h-8 w-8 text-gray-400 mx-auto mb-2" />
                         <p className="text-sm text-gray-500">Click to upload secondary image</p>
+                      </div>
+                    )}
+                  </Label>
+                </div>
+              </div>
+
+               <div className="space-y-3">
+                <Label htmlFor="thirdImage" className="text-sm font-medium flex items-center gap-2">
+                  Tertiary Image <span className="text-red-500">*</span>
+                </Label>
+                <div className="relative">
+                  <Input
+                    id="thirdImage"
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleFileChange(e, 'third')}
+                    className="hidden"
+                    required
+                  />
+                  <Label
+                    htmlFor="thirdImage"
+                    className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition-colors"
+                  >
+                    {secondaryImagePreview ? (
+                      <div className="relative w-full h-full">
+                        <Image
+                          src={thirdImagePreview}
+                          alt="third image preview"
+                          fill
+                          className="object-cover rounded-lg"
+                        />
+                        <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center rounded-lg opacity-0 hover:opacity-100 transition-opacity">
+                          <Upload className="h-8 w-8 text-white" />
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="text-center">
+                        <Upload className="h-8 w-8 text-gray-400 mx-auto mb-2" />
+                        <p className="text-sm text-gray-500">Click to upload tertiary image</p>
                       </div>
                     )}
                   </Label>

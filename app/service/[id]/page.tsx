@@ -146,7 +146,7 @@ export default function ServiceDetailPage() {
               </ul>
             </div>
             <img 
-              src={service.image2 || service.image} 
+              src={service.image3 || service.image} 
               alt={`${service.heading} team`} 
               width={500} 
               height={300} 

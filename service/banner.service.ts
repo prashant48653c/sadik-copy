@@ -56,3 +56,23 @@ export async function updateCarousel(id: number, data: FormData): Promise<boolea
     return false;
   }
 }
+
+export interface ReorderData {
+  id: number;
+  order: number;
+}
+ 
+export async function reorderBanner(orderData: ReorderData[]): Promise<boolean> {
+  try {
+    const response = await api.post('/landing/carousel/reorder',  
+       orderData
+    );
+
+     console.log(response.data)
+ 
+    return response.data;
+  } catch (error) {
+    console.error('Error reordering team:', error);
+    return false;
+  }
+}

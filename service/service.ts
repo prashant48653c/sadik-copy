@@ -13,6 +13,7 @@ export interface Service {
   subheading: string
   image: string
   image2: string
+  image3:string
   feature: string[]
   benefit: Array<{
     title: string
@@ -38,6 +39,20 @@ export async function getService(): Promise<Service[]> {
 export async function createService(formdata: FormData): Promise<boolean> {
   try {
     const response = await api.patch("/landing/service", formdata, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return true;
+  } catch (error) {
+    console.error("Error creating service:", error);
+    return false;
+  }
+}
+
+export async function updateService(formdata: FormData,id:number): Promise<boolean> {
+  try {
+    const response = await api.patch(`/landing/service/${id}`, formdata, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
