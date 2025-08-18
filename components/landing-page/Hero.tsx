@@ -130,21 +130,26 @@ const Hero = () => {
               loop: true,
             }}
           >
-            <CarouselContent className="h-[76vh]">
-              {carousel.map((item, index) => (
-                <CarouselComponent key={item.id} className="h-full">
-                  <div className="h-full relative">
-                    <Image
-                      src={item.image || "/placeholder.svg"}
-                      alt={`Sadiksha Overseas Banner ${index + 1}`}
-                      fill
-                      className="object-cover"
-                      priority={index === 0}
-                    />
-                  </div>
-                </CarouselComponent>
-              ))}
-            </CarouselContent>
+ <CarouselContent className="h-[90vh] w-screen">
+  {carousel.map((item, index) => (
+    <CarouselComponent key={item.id} className="h-full w-screen">
+      <div className="relative h-full w-screen">
+        <Image
+          src={item.image || "/placeholder.svg"}
+          alt={`Sadiksha Overseas Banner ${index + 1}`}
+          fill
+          priority={index === 0}
+          className="object-cover"
+          sizes="100vw"
+          quality={100}
+        />
+      </div>
+    </CarouselComponent>
+  ))}
+</CarouselContent>
+
+
+
 
             {carousel.length > 1 && (
               <>
@@ -152,7 +157,7 @@ const Hero = () => {
                 <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 border-white/30 hover:bg-white/30" />
 
                 {/* Custom indicators */}
-                <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                <div className="absolute bottom-[-40] left-1/2 transform -translate-x-1/2 flex space-x-2">
                   {carousel.map((_, index) => (
                     <button
                       key={index}
@@ -173,7 +178,7 @@ const Hero = () => {
         )}
       </div>
 
-      <div className="light-blue-bg w-full flex items-center justify-center py-8">
+      <div className="light-blue-bg w-full flex items-center justify-center pb-8 pt-32">
         <div className="w-10/12">
           <div className="grid grid-cols-2 md:grid-cols-6 gap-8 text-center">
             <div className="border-r border-[#24C0DD] pr-4">

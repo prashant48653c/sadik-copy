@@ -21,22 +21,34 @@ import {
   Zap,
   Camera,
   CheckCircle,
+  Edit,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import Image from "next/image";
-import { Service } from "@/service/service";
+import {
+  deleteSpecialization,
+  getService,
+  Service,
+  updateSpecialization,
+  uploadSpecializationOnService,
+} from "@/service/service";
+import axios from "axios";
 
 interface ServiceModalProps {
   service: Service | any;
   isOpen: boolean;
   onClose: () => void;
   onSave: (service: FormData, id: number) => void;
-}
+  onUpdateSpecialization: (
+   
+  ) => void; // New prop
+} 
 
 interface Specialization {
+  id?: string; // Add ID for existing specializations
   title: string;
   description: string;
-  miniImage: File | string | null; // Can be File (new) or string (existing URL)
+  miniImage: File | string | null;
   miniImagePreview: string;
 }
 
@@ -50,6 +62,7 @@ export function ServiceEditModel({
   isOpen,
   onClose,
   onSave,
+  onUpdateSpecialization,
 }: ServiceModalProps) {
   const [serviceType, setServiceType] = useState("");
   const [heading, setHeading] = useState("");
@@ -62,7 +75,7 @@ export function ServiceEditModel({
     { title: "", description: "", miniImage: null, miniImagePreview: "" },
   ]);
 
-  const [mainImage, setMainImage] = useState<File | string | null>(null); // Can be File or URL
+  const [mainImage, setMainImage] = useState<File | string | null>(null);
   const [secondaryImage, setSecondaryImage] = useState<File | string | null>(
     null
   );
@@ -73,6 +86,27 @@ export function ServiceEditModel({
     useState<string>("");
   const [thirdImagePreview, setThirdImagePreview] = useState<string>("");
 
+  // Loading states for individual specialization updates
+  const [specializationUpdating, setSpecializationUpdating] = useState<{
+    [key: string]: boolean;
+  }>({});
+
+  const uploadSpecialization = async (spec: Specialization) => {
+    const serviceId = service.id;
+    const formdata = new FormData();
+    formdata.append("title", spec.title);
+    formdata.append("description", spec.description);
+    if (spec.miniImage) formdata.append("image", spec.miniImage);
+    try {
+      await uploadSpecializationOnService(formdata, serviceId);
+      toast.success("Specialization has been updated");
+    } catch (error) {
+      toast.error("Cannot add the specialization!");
+      console.error(error);
+    }finally{
+      onUpdateSpecialization()
+    }
+  };
   // Populate form with existing service data
   useEffect(() => {
     if (service && isOpen) {
@@ -109,11 +143,12 @@ export function ServiceEditModel({
 
         if (parsedSpecializations && parsedSpecializations.length > 0) {
           setSpecializations(
-            parsedSpecializations.map((spec: any) => ({
+            parsedSpecializations.map((spec: any, index: number) => ({
+              id: spec.id || `temp-${index}`, // Use existing ID or create temp ID
               title: spec.title || "",
               description: spec.description || "",
-              miniImage: spec.miniImage || null, // Keep existing URL
-              miniImagePreview: spec.miniImage || "",
+              image: spec.image || null,
+              miniImagePreview: spec.image || "",
             }))
           );
         } else {
@@ -184,7 +219,7 @@ export function ServiceEditModel({
     reader.onload = (e) => {
       const preview = e.target?.result as string;
       const newSpecializations = [...specializations];
-      newSpecializations[index].miniImage = file; // New file
+      newSpecializations[index].miniImage = file;
       newSpecializations[index].miniImagePreview = preview;
       setSpecializations(newSpecializations);
     };
@@ -237,18 +272,56 @@ export function ServiceEditModel({
     ]);
   };
 
-  const removeSpecialization = (index: number) => {
+  const removeSpecialization = async (index: number, id: any) => {
+    try {
+       await deleteSpecialization(id);
+       
     setSpecializations(specializations.filter((_, i) => i !== index));
+    toast.success("Specialization has been deleted!")
+    } catch (error) {
+    toast.success("Specialization was not deleted!")
+      
+    }
+   
   };
 
-  const updateSpecialization = (
+  const updateSpecializations = (
     index: number,
     field: "title" | "description",
     value: string
   ) => {
     const newSpecializations = [...specializations];
+
     newSpecializations[index][field] = value;
     setSpecializations(newSpecializations);
+  };
+
+  const handleSpecializationUpdate = async (index: number) => {
+    const spec = specializations[index];
+
+    const formdata = new FormData();
+    formdata.append("title", spec.title);
+    formdata.append("description", spec.description);
+    if (spec.miniImage instanceof File)
+      formdata.append("image", spec?.miniImage);
+
+    const result = await updateSpecialization(formdata, spec.id as any);
+    if (!result) {
+      toast.error("Specialization update failed");
+    } else {
+      toast.success("Specialization was updated");
+    }
+    if (!spec.title.trim() || !spec.description.trim()) {
+      toast.error("Please fill in both title and description");
+      return;
+    }
+
+    if (!spec.id) {
+      toast.error("Cannot update specialization without ID");
+      return;
+    }
+    await getService();
+    setSpecializationUpdating((prev) => ({ ...prev, [spec.id!]: false }));
   };
 
   const resetForm = () => {
@@ -271,7 +344,6 @@ export function ServiceEditModel({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Validation - allow existing images (strings) or new files
     if (!mainImage || !secondaryImage || !thirdImage) {
       return toast.error(
         "Please ensure all main, secondary and third images are provided"
@@ -288,51 +360,31 @@ export function ServiceEditModel({
     const filteredBenefits = benefits.filter(
       (b) => b.title.trim() !== "" && b.subtitle.trim() !== ""
     );
-    const filteredSpecializations = specializations.filter(
-      (s) => s.title.trim() !== "" && s.description.trim() !== ""
-    );
 
     formdata.append("feature", JSON.stringify(filteredFeatures));
     formdata.append("benefit", JSON.stringify(filteredBenefits));
-    formdata.append(
-      "specialization",
-      JSON.stringify(
-        filteredSpecializations.map((s) => ({
-          title: s.title,
-          description: s.description,
-        }))
-      )
-    );
 
-    // Handle main images - append File objects or existing URLs
+    // Note: We're excluding specializations from the main service update
+    // as they will be handled separately
+
+    // Handle main images
     if (mainImage instanceof File) {
       formdata.append("image", mainImage);
     } else if (typeof mainImage === "string") {
-      formdata.append("image", mainImage); // Existing URL
+      formdata.append("image", mainImage);
     }
 
     if (secondaryImage instanceof File) {
       formdata.append("image2", secondaryImage);
     } else if (typeof secondaryImage === "string") {
-      formdata.append("image2", secondaryImage); // Existing URL
+      formdata.append("image2", secondaryImage);
     }
 
     if (thirdImage instanceof File) {
       formdata.append("image3", thirdImage);
     } else if (typeof thirdImage === "string") {
-      formdata.append("image3", thirdImage); // Existing URL
+      formdata.append("image3", thirdImage);
     }
-
-    // Add mini images for specializations
-    filteredSpecializations.forEach((spec, index) => {
-      if (spec.miniImage instanceof File) {
-        formdata.append("miniImage", spec.miniImage); // New file
-      } else if (typeof spec.miniImage === "string" && spec.miniImage) {
-        // For existing URLs, we need to handle them differently in backend
-        // The backend will need to preserve existing miniImages when no new files are uploaded
-        formdata.append("existingMiniImage", spec.miniImage);
-      }
-    });
 
     onSave(formdata, service?.id);
     resetForm();
@@ -605,7 +657,7 @@ export function ServiceEditModel({
                         type="button"
                         variant="ghost"
                         size="sm"
-                        onClick={() => removeSpecialization(index)}
+                        onClick={() => removeSpecialization(index, spec.id)}
                         className="h-8 w-8 p-0 hover:bg-red-50 hover:text-red-500 text-gray-400"
                       >
                         <X className="h-4 w-4" />
@@ -623,7 +675,11 @@ export function ServiceEditModel({
                         <Input
                           value={spec.title}
                           onChange={(e) =>
-                            updateSpecialization(index, "title", e.target.value)
+                            updateSpecializations(
+                              index,
+                              "title",
+                              e.target.value
+                            )
                           }
                           placeholder="e.g., SEO Optimization, Social Media Marketing"
                           className="font-medium h-11"
@@ -637,7 +693,7 @@ export function ServiceEditModel({
                         <Textarea
                           value={spec.description}
                           onChange={(e) =>
-                            updateSpecialization(
+                            updateSpecializations(
                               index,
                               "description",
                               e.target.value
@@ -723,6 +779,42 @@ export function ServiceEditModel({
                       </div>
                     </div>
                   </div>
+
+                  {/* Individual Specialization Update Button */}
+                  {spec.id ? (
+                    <div className="mt-4 pt-4 border-t border-gray-200">
+                      <Button
+                        type="button"
+                        onClick={() => handleSpecializationUpdate(index)}
+                        disabled={
+                          specializationUpdating[spec.id] ||
+                          !spec.title.trim() ||
+                          !spec.description.trim()
+                        }
+                        className="w-full bg-purple-600 hover:bg-purple-700 text-white"
+                      >
+                        {specializationUpdating[spec.id] ? (
+                          <>
+                            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                            Loading...
+                          </>
+                        ) : (
+                          <>
+                            {spec.id && (
+                              <>
+                                <Edit className="h-4 w-4 mr-2" />
+                                Update This Specialization
+                              </>
+                            )}
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  ) : (
+                    <Button onClick={() => uploadSpecialization(spec)}>
+                      Add this specialization
+                    </Button>
+                  )}
                 </div>
               ))}
             </div>
@@ -792,8 +884,10 @@ export function ServiceEditModel({
                     type="file"
                     accept="image/*"
                     onChange={(e) => handleFileChange(e, "secondary")}
-                    className="hidden"
+                    className="absolute opacity-0 w-full h-full cursor-pointer"
+                    name="secondaryImage"
                   />
+
                   <Label
                     htmlFor="secondaryImage"
                     className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition-colors"
@@ -835,17 +929,18 @@ export function ServiceEditModel({
                     type="file"
                     accept="image/*"
                     onChange={(e) => handleFileChange(e, "third")}
-                    className="hidden"
+                    className="absolute opacity-0 w-full h-full cursor-pointer" // Use opacity or positioning instead of display: none
+                    name="thirdImage"
                   />
                   <Label
                     htmlFor="thirdImage"
                     className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition-colors"
                   >
-                    {thirdImagePreview ? (
+                    {secondaryImagePreview ? (
                       <div className="relative w-full h-full">
                         <Image
                           src={thirdImagePreview}
-                          alt="Third image preview"
+                          alt="third image preview"
                           fill
                           className="object-cover rounded-lg"
                         />
@@ -867,14 +962,23 @@ export function ServiceEditModel({
             </div>
           </div>
 
-            <div className="flex justify-end space-x-3 pt-6 border-t">
-                      <Button type="button" variant="outline" onClick={handleClose} className="px-6">
-                        Cancel
-                      </Button>
-                      <Button type="submit" className="px-6 bg-blue-600 hover:bg-blue-700">
-                        Update Service
-                      </Button>
-                    </div>
+          {/* Action Buttons */}
+          <div className="flex justify-end space-x-3 pt-6 border-t">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleClose}
+              className="px-6"
+            >
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              className="px-6 bg-blue-600 hover:bg-blue-700"
+            >
+              Update Service
+            </Button>
+          </div>
         </form>
       </DialogContent>
     </Dialog>

@@ -3,7 +3,7 @@ import api from "@/lib/axios";
 export interface Specialization {
   title: string;
   description: string;
-  miniImage?: string; // Added this since it's used in the JSON
+  image?: string; // Added this since it's used in the JSON
 }
 
 export interface Service {
@@ -22,7 +22,7 @@ export interface Service {
   specialization: Array<{
     title: string
     subtitle: string
-    miniImage: string
+    image: string
   }>
 }
 
@@ -64,6 +64,41 @@ export async function updateService(formdata: FormData,id:number): Promise<boole
   }
 }
 
+export async function updateSpecialization(formdata: FormData,id:number): Promise<boolean> {
+  try {
+    const response = await api.patch(`/landing/specialization/${id}`, formdata, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return true;
+  } catch (error) {
+    console.error("Error updating specialization:", error);
+    return false;
+  }
+}
+export async function uploadSpecializationOnService(formdata: FormData,id:number): Promise<boolean> {
+  try {
+    const response = await api.post(`/landing/specialization/${id}`, formdata, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return true;
+  } catch (error) {
+    console.error("Error updating specialization:", error);
+    return false;
+  } 
+}
+export async function deleteSpecialization(id: number): Promise<boolean> {
+  try {
+    const response = await api.delete(`/landing/specialization/${id}`);
+    return true;
+  } catch (error) {
+    console.error("Error deleting specialization:", error);
+    return false;
+  }
+}
 export async function deleteService(id: number): Promise<boolean> {
   try {
     const response = await api.delete(`/landing/service/${id}`);

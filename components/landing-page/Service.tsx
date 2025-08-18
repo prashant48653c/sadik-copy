@@ -15,6 +15,7 @@ const Service = () => {
       try {
         const data = await getService()
         setServices(data)
+        
       } catch (error) {
         console.error('Error fetching services:', error)
       } finally {

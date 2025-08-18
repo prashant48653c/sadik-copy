@@ -20,8 +20,8 @@ interface ServiceModalProps {
 interface Specialization {
   title: string;
   description: string;
-  miniImage: File | null;
-  miniImagePreview: string;
+  image: File | null;
+  imagePreview: string;
 }
 
 interface Benefit {
@@ -36,7 +36,7 @@ export function ServiceModal({  isOpen, onClose, onSave }: ServiceModalProps) {
   const [features, setFeatures] = useState<string[]>([""]);
   const [benefits, setBenefits] = useState<Benefit[]>([{ title: "", subtitle: "" }]);
   const [specializations, setSpecializations] = useState<Specialization[]>([
-    { title: "", description: "", miniImage: null, miniImagePreview: "" }
+    { title: "", description: "", image: null, imagePreview: "" }
   ]);
   
   const [mainImage, setMainImage] = useState<File | null>(null);
@@ -89,8 +89,8 @@ export function ServiceModal({  isOpen, onClose, onSave }: ServiceModalProps) {
     reader.onload = (e) => {
       const preview = e.target?.result as string;
       const newSpecializations = [...specializations];
-      newSpecializations[index].miniImage = file;
-      newSpecializations[index].miniImagePreview = preview;
+      newSpecializations[index].image = file;
+      newSpecializations[index].imagePreview = preview;
       setSpecializations(newSpecializations);
     };
     reader.readAsDataURL(file);
@@ -98,8 +98,8 @@ export function ServiceModal({  isOpen, onClose, onSave }: ServiceModalProps) {
 
   const removeMiniImage = (index: number) => {
     const newSpecializations = [...specializations];
-    newSpecializations[index].miniImage = null;
-    newSpecializations[index].miniImagePreview = "";
+    newSpecializations[index].image = null;
+    newSpecializations[index].imagePreview = "";
     setSpecializations(newSpecializations);
   };
 
@@ -132,7 +132,7 @@ const addBenefit = () => {
   };
 
   const addSpecialization = () => {
-    setSpecializations([...specializations, { title: "", description: "", miniImage: null, miniImagePreview: "" }]);
+    setSpecializations([...specializations, { title: "", description: "", image: null, imagePreview: "" }]);
   };
 
   const removeSpecialization = (index: number) => {
@@ -151,7 +151,7 @@ const addBenefit = () => {
     setSubheading("");
     setFeatures([""]);
     setBenefits([{ title: "", subtitle: "" }]);
-    setSpecializations([{ title: "", description: "", miniImage: null, miniImagePreview: "" }]);
+    setSpecializations([{ title: "", description: "", image: null, imagePreview: "" }]);
     setMainImage(null);
     setSecondaryImage(null);
     setMainImagePreview("");
@@ -191,8 +191,8 @@ const addBenefit = () => {
     
     // Add mini images for specializations
     filteredSpecializations.forEach((spec, index) => {
-      if (spec.miniImage) {
-        formdata.append("miniImage", spec.miniImage);
+      if (spec.image) {
+        formdata.append("miniImage", spec.image);
       }
     });
 
@@ -451,18 +451,18 @@ const addBenefit = () => {
                       
                       <div className="relative">
                         <Input
-                          id={`miniImage-${index}`}
+                          id={`image-${index}`}
                           type="file"
                           accept="image/*"
                           onChange={(e) => handleSpecializationImageChange(e, index)}
                           className="hidden"
                         />
                         
-                        {spec.miniImagePreview ? (
+                        {spec.imagePreview ? (
                           <div className="relative group">
                             <div className="relative w-full h-48 rounded-lg overflow-hidden border-2 border-gray-200">
                               <Image
-                                src={spec.miniImagePreview}
+                                src={spec.imagePreview}
                                 alt={`Specialization ${index + 1} image`}
                                 fill
                                 className="object-cover"
@@ -470,7 +470,7 @@ const addBenefit = () => {
                               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
                                 <div className="flex gap-2">
                                   <Label
-                                    htmlFor={`miniImage-${index}`}
+                                    htmlFor={`image-${index}`}
                                     className="cursor-pointer bg-white/90 hover:bg-white text-gray-700 p-2 rounded-lg transition-colors"
                                   >
                                     <Upload className="h-4 w-4" />
@@ -493,7 +493,7 @@ const addBenefit = () => {
                           </div>
                         ) : (
                           <Label
-                            htmlFor={`miniImage-${index}`}
+                            htmlFor={`image-${index}`}
                             className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-purple-400 hover:bg-purple-50 transition-colors group"
                           >
                             <div className="text-center">

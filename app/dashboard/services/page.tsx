@@ -79,6 +79,9 @@ export default function ServicesPage() {
       setLoading(false);
     }
   };
+  const updateSpecialization=async()=>{
+ await fetchService();
+  }
 
   const handleSave = async (serviceData: FormData) => {
     setIsModalOpen(false);
@@ -104,7 +107,7 @@ export default function ServicesPage() {
     setLoading(true);
 
     try {
-      const success = await updateService(serviceData,id);
+      const success = await updateService(serviceData, id);
       if (success) {
         await fetchService();
         toast.success("Service updated successfully");
@@ -119,108 +122,111 @@ export default function ServicesPage() {
     }
   };
 
-  const ServiceDetailModal = ({ service }: { service: Service }) => (
-    <DialogContent className="sm:max-w-4xl max-h-[80vh] overflow-y-auto">
-      <DialogHeader>
-        <DialogTitle>{service.heading}</DialogTitle>
-      </DialogHeader>
-      <div className="space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="space-y-2">
-            <h4 className="font-medium">Service Type</h4>
-            <Badge variant="secondary">{service.serviceType}</Badge>
-          </div>
-          <div className="space-y-2">
-            <h4 className="font-medium">Subheading</h4>
-            <p className="text-sm text-muted-foreground">
-              {service.subheading}
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="space-y-2">
-            <h4 className="font-medium">Features</h4>
-            <ul className="text-sm space-y-1">
-              {service.feature?.map((feature, index) => (
-                <li key={index} className="flex items-center">
-                  <span className="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
-                  {feature}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="space-y-2">
-            <h4 className="font-medium">Benefits</h4>
-            <ul className="text-sm space-y-1">
-              {service.benefit?.map((benefit, index) => (
-                <li key={index} className="flex items-center">
-                  <span className="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
-                  {benefit.subtitle}
-                  {benefit.title}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <h4 className="font-medium">Specializations</h4>
+  const ServiceDetailModal = ({ service }: { service: Service }) => {
+    console.log(service);
+    return (
+      <DialogContent className="sm:max-w-4xl max-h-[80vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>{service.heading}</DialogTitle>
+        </DialogHeader>
+        <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {service.specialization?.map((spec, index) => (
-              <div key={index} className="p-3 border rounded-lg">
-                <h5 className="font-medium text-sm">{spec.title}</h5>
-                <p className="text-xs text-muted-foreground mt-1">
-                  {spec.subtitle}
-                </p>
-                <img src={spec.miniImage} className="w-20 h-20" alt="" />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <h4 className="font-medium">Images</h4>
-          <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <p className="text-sm text-muted-foreground">Main Image</p>
-              <div className="relative w-full h-32">
-                <Image
-                  src={service.image || "/placeholder.svg"}
-                  alt="Main image"
-                  fill
-                  className="object-cover rounded-lg"
-                />
-              </div>
+              <h4 className="font-medium">Service Type</h4>
+              <Badge variant="secondary">{service.serviceType}</Badge>
             </div>
             <div className="space-y-2">
-              <p className="text-sm text-muted-foreground">Secondary Image</p>
-              <div className="relative w-full h-32">
-                <Image
-                  src={service.image2 || "/placeholder.svg"}
-                  alt="Secondary image"
-                  fill
-                  className="object-cover rounded-lg"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <p className="text-sm text-muted-foreground">Tertiary Image</p>
-              <div className="relative w-full h-32">
-                <Image
-                  src={service.image3 || "/placeholder.svg"}
-                  alt="Tertiary image"
-                  fill
-                  className="object-cover rounded-lg"
-                />
-              </div>
+              <h4 className="font-medium">Subheading</h4>
+              <p className="text-sm text-muted-foreground">
+                {service.subheading}
+              </p>
             </div>
           </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <h4 className="font-medium">Features</h4>
+              <ul className="text-sm space-y-1">
+                {service.feature?.map((feature, index) => (
+                  <li key={index} className="flex items-center">
+                    <span className="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="space-y-2">
+              <h4 className="font-medium">Benefits</h4>
+              <ul className="text-sm space-y-1">
+                {service.benefit?.map((benefit, index) => (
+                  <li key={index} className="flex items-center">
+                    <span className="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                    {benefit.subtitle}
+                    {benefit.title}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <h4 className="font-medium">Specializations</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {service.specialization?.map((spec, index) => (
+                <div key={index} className="p-3 border rounded-lg">
+                  <h5 className="font-medium text-sm">{spec.title}</h5>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {spec.subtitle}
+                  </p>
+                  <img src={spec.image} className="w-20 h-20" alt="" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <h4 className="font-medium">Images</h4>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <p className="text-sm text-muted-foreground">Main Image</p>
+                <div className="relative w-full h-32">
+                  <Image
+                    src={service.image || "/placeholder.svg"}
+                    alt="Main image"
+                    fill
+                    className="object-cover rounded-lg"
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <p className="text-sm text-muted-foreground">Secondary Image</p>
+                <div className="relative w-full h-32">
+                  <Image
+                    src={service.image2 || "/placeholder.svg"}
+                    alt="Secondary image"
+                    fill
+                    className="object-cover rounded-lg"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <p className="text-sm text-muted-foreground">Tertiary Image</p>
+                <div className="relative w-full h-32">
+                  <Image
+                    src={service.image3 || "/placeholder.svg"}
+                    alt="Tertiary image"
+                    fill
+                    className="object-cover rounded-lg"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </DialogContent>
-  );
+      </DialogContent>
+    );
+  };
 
   if (loading) {
     return (
@@ -291,9 +297,9 @@ export default function ServicesPage() {
                     <Dialog>
                       <DialogTrigger asChild>
                         <Button
-                          onClick={() =>{
-                            setSelectedService(service)
-                            setIsEditModalOpen(!isEditModalOpen)
+                          onClick={() => {
+                            setSelectedService(service);
+                            setIsEditModalOpen(!isEditModalOpen);
                           }}
                           size="sm"
                           variant="default"
@@ -366,6 +372,7 @@ export default function ServicesPage() {
         isOpen={isEditModalOpen}
         onClose={() => setIsEditModalOpen(false)}
         onSave={handleUpdate}
+        onUpdateSpecialization={updateSpecialization}
       />
     </div>
   );

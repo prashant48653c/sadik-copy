@@ -27,6 +27,7 @@ export default function ServiceDetailPage() {
         
         if (serviceData) {
           setService(serviceData)
+          console.log(serviceData)
         } else {
           setError('Service not found')
         }
@@ -117,7 +118,7 @@ export default function ServiceDetailPage() {
             <Card key={idx} className="bg-white p-2 text-gray-900 rounded-md overflow-hidden shadow-md">
               <CardContent className="p-0">
                 <img 
-                  src={spec.miniImage || service.image} 
+                  src={spec.image || service.image} 
                   alt={spec.title} 
                   className="w-full h-48 object-cover" 
                 />
