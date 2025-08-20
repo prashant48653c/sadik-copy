@@ -85,7 +85,7 @@ export default function ServiceDetailPage() {
 
       {/* Intro */}
       <section className="py-4 px-6 w-11/12 mx-auto grid md:grid-cols-2 items-center">
-        <div>
+        <div className=' py-10'>
           <h2 className="text-xl md:text-2xl font-bold text-cyan-900 border-l-4 border-lime-500 pl-4 mb-4 capitalize">
             {service.heading} - {service.subheading}
           </h2>
@@ -95,7 +95,7 @@ export default function ServiceDetailPage() {
             the rigorous demands of your industry across the Asia Pacific.
           </p>
         </div>
-        <div className="flex justify-center">
+        <div className="flex  justify-center">
           <img 
             src={service.image2 || service.image} 
             alt={`${service.heading} Workers`} 
@@ -120,7 +120,7 @@ export default function ServiceDetailPage() {
                 <img 
                   src={spec.image || service.image} 
                   alt={spec.title} 
-                  className="w-full h-48 object-cover" 
+                  className="w-full h-48 object-contain" 
                 />
                 <div className="p-4  text-center">
                   <h3 className="font-bold text-lg mb-1">{spec.title}</h3>
@@ -149,9 +149,9 @@ export default function ServiceDetailPage() {
             <img 
               src={service.image3 || service.image} 
               alt={`${service.heading} team`} 
-              width={500} 
+              width={400} 
               height={300} 
-              className="rounded-md" 
+              className="rounded-md w-[500px] h-[350px]" 
             />
           </div>
         </section>

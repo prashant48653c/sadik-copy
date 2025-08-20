@@ -178,8 +178,8 @@ const Hero = () => {
         )}
       </div>
 
-      <div className="light-blue-bg w-full flex items-center justify-center pb-8 pt-32">
-        <div className="w-10/12">
+      <div className="light-blue-bg w-full flex items-center justify-center pb-8 pt-32 md:pt-48 lg:pt-32">
+        <div className="w-10/12 ">
           <div className="grid grid-cols-2 md:grid-cols-6 gap-8 text-center">
             <div className="border-r border-[#24C0DD] pr-4">
               <h3 className="text-xl sm:text-3xl font-bold text-blue-900">
