@@ -56,17 +56,43 @@ const Footer = () => {
           </div>
 
           {/* Certificates */}
-          <div className="relative">
-            <h4 className="font-medium text-xs sm:text-sm mb-3 sm:mb-4">Certificates</h4>
-            <Image
-              src="/image.png?height=150&width=180"
-              alt="Accreditations"
-              width={150}
-              height={125}
-              className="rounded w-36 sm:w-44"
-            />
-            <div className="hidden md:block absolute right-0 top-0 h-full w-px bg-gradient-to-b from-transparent via-gray-700 to-transparent"></div>
-          </div>
+       <div className=" relative ">
+  <h4 className="font-medium text-xs sm:text-sm mb-3 sm:mb-4">Certificates</h4>
+  
+  {/* Example: link to license.pdf */}
+  <a href="/license.pdf" target="_blank" rel="noopener noreferrer">
+    <Image
+      src="/image.png?height=150&width=180"
+      alt="Accreditations"
+      width={150}
+      height={125}
+      className="rounded w-36 sm:w-44 cursor-pointer"
+    />
+  </a>
+
+  {/* Link to s.pdf */}
+  <div className="mt-2 flex flex-col gap-2">
+    <a 
+      href="/license.pdf" 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      className="text-white hover:underline text-xs sm:text-sm"
+    >
+      License 
+    </a>
+    <a 
+      href="/s.pdf" 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      className="text-white hover:underline text-xs sm:text-sm"
+    >
+      Permissions
+    </a>
+  </div>
+
+  <div className="hidden md:block absolute right-0 top-0 h-full w-px bg-gradient-to-b from-transparent via-gray-700 to-transparent"></div>
+</div>
+
 
           {/* Contact Us */}
           <div>
