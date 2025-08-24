@@ -21,7 +21,7 @@ export interface Service {
   }>
   specialization: Array<{
     title: string
-    subtitle: string
+    description: string
     image: string
   }>
 }

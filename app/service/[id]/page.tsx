@@ -113,23 +113,34 @@ export default function ServiceDetailPage() {
             Our Specializations: {service.serviceType} Roles We Provide
           </h2>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-11/12 mx-auto px-6">
-          {service.specialization && service.specialization.map((spec, idx) => (
-            <Card key={idx} className="bg-white p-2 text-gray-900 rounded-md overflow-hidden shadow-md">
-              <CardContent className="p-0">
-                <img 
-                  src={spec.image || service.image} 
-                  alt={spec.title} 
-                  className="w-full h-48 object-contain" 
-                />
-                <div className="p-4  text-center">
-                  <h3 className="font-bold text-lg mb-1">{spec.title}</h3>
-                  {/* <p className="text-sm text-gray-600">{spec.subheading}</p> */}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <div className="flex justify-center">
+  <div className="flex justify-center items-center flex-wrap gap-6 w-11/12 mx-auto px-6">
+    {service.specialization &&
+      service.specialization.map((spec, idx) => (
+        <Card
+          key={idx}
+          className="bg-white relative group p-2 w-[20rem] h-[20rem] text-gray-900 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300"
+        >
+          <CardContent className="p-0">
+            <img
+              src={spec.image || service.image}
+              alt={spec.title}
+              className="w-full h-48 object-contain transition-transform duration-300 group-hover:scale-105"
+            />
+            <div className="p-4 text-center">
+              <h3 className="font-bold text-lg">{spec.title}</h3>
+            </div>
+
+            {/* Hover overlay for description */}
+            <div className="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
+              <p className="text-white text-sm">{spec?.description}</p>
+            </div>
+          </CardContent>
+        </Card>
+      ))}
+  </div>
+</div>
+
       </section>
 
       {/* Features */}
@@ -164,10 +175,10 @@ export default function ServiceDetailPage() {
             Benefits of Hiring {service.serviceType} Workers
           </h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-6xl mx-auto px-4">
+        <div className="flex flex-wrap items-center h-auto justify-center gap-5 mx-auto px-4">
           {service.benefit && service.benefit.length > 0 
             ? service.benefit.map((benefit, i) => (
-                <div key={i} className="bg-white text-gray-900 text-center max-h-40 rounded-md p-4 shadow-sm">
+                <div key={i} className="bg-white w-[22rem] text-gray-900 text-center max-h-40 rounded-md p-4 shadow-sm">
                   <h3 className="font-bold text-lg capitalize">{benefit.title}</h3>
                   <p className="text-sm mt-2">{benefit.subtitle}</p>
                 </div>
