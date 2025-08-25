@@ -6,6 +6,8 @@ export interface Specialization {
   image?: string; // Added this since it's used in the JSON
 }
 
+
+
 export interface Service {
   id: number
   serviceType: string
