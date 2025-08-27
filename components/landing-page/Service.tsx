@@ -1,10 +1,19 @@
-'use client'
+"use client"
 
-import Image from 'next/image'
-import Link from 'next/link'
+import Image from "next/image"
+import Link from "next/link"
+import { useEffect, useState } from "react"
+import { getService, Service as ServiceType } from "@/service/service"
 import { Card, CardContent } from "@/components/ui/card"
-import { useEffect, useState } from 'react'
-import { getService, Service as ServiceType } from '@/service/service'
+import { Skeleton } from "@/components/ui/skeleton"
+
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
 
 const Service = () => {
   const [services, setServices] = useState<ServiceType[]>([])
@@ -15,80 +24,76 @@ const Service = () => {
       try {
         const data = await getService()
         setServices(data)
-        
       } catch (error) {
-        console.error('Error fetching services:', error)
+        console.error("Error fetching services:", error)
       } finally {
         setLoading(false)
       }
     }
-
     fetchServices()
   }, [])
 
-  if (loading) {
-    return (
-      <section className="dark-blue-bg w-full flex flex-col items-center justify-center py-16">
-        <div className="container mx-auto w-11/12">
-          <div className="py-8 mb-10">
-            <div className="relative inline-block">
-              <h2 className="text-white text-2xl sm:text-4xl font-bold relative z-10">
-                Our Services
-              </h2>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-6">
-            {[...Array(6)].map((_, index) => (
-              <Card key={index} className="rounded-lg border-none shadow-md overflow-hidden p-0 m-0 animate-pulse">
-                <CardContent className="p-0">
-                  <div className="h-32 bg-gray-300"></div>
-                  <div className="py-4 text-center">
-                    <div className="h-4 bg-gray-300 rounded mx-auto w-3/4"></div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
-
   return (
     <section className="dark-blue-bg w-full flex flex-col items-center justify-center py-16">
-      <div className="container mx-auto w-11/12">
-        <div className="py-8 mb-10">
-          <div className="relative inline-block">
-            <h2 className="text-white text-4xl font-bold relative z-10">
-              Our Services
-            </h2>
-          </div>
-        </div>
+      <div className="container w-11/12 mx-auto">
+        <h2 className="text-2xl sm:text-4xl font-bold text-center mb-12 text-white">
+          Our Services
+        </h2>
 
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-6">
-          {services.map((service) => (
-            <Link key={service.id} href={`/service/${service.id}`}>
-              <Card className="rounded-lg h-48 border-none shadow-md overflow-hidden p-0 m-0 hover:shadow-lg transition-shadow cursor-pointer">
-                <CardContent className="p-0">
-                  <div className="h-32">
-                    <Image
-                      src={service.image || "/placeholder.svg"}
-                      alt={service.serviceType}
-                      width={200}
-                      height={200}
-                      className="w-full h-32 object-cover"
-                    />
-                  </div>
-                  <div className="py-4 text-center">
-                    <h3 className="font-semibold text-gray-800 capitalize">
-                      {service.serviceType}
-                    </h3>
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
-        </div>
+        <Carousel opts={{ align: "start" }} className="w-full">
+          <CarouselContent>
+            {loading
+              ? Array.from({ length: 6 }).map((_, index) => (
+                  <CarouselItem
+                    key={index}
+                    className="basis-1/2 md:basis-1/3 lg:basis-1/5"
+                  >
+                    <div className="p-2 h-full flex items-center justify-center">
+                      <Card className="h-48 w-full border-none shadow-md">
+                        <CardContent className="p-0 h-full">
+                          <Skeleton className="w-full h-32" />
+                          <div className="py-4 text-center">
+                            <Skeleton className="w-3/4 h-4 mx-auto rounded" />
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </CarouselItem>
+                ))
+              : services.map((service, index) => (
+                  <CarouselItem
+                    key={service.id}
+                    className="basis-1/2 md:basis-1/3 lg:basis-1/5"
+                  >
+                    <div className="p-2 h-full flex items-center justify-center">
+                      <Link href={`/service/${service.id}`} className="w-full">
+                        <Card className="h-48 p-0 rounded-2xl w-full border-none shadow-md hover:shadow-lg transition-shadow cursor-pointer flex flex-col  justify-start">
+                          <CardContent className="p-0   h-full">
+                            <div className="relative h-32 w-full">
+                              <Image
+                                src={service.image || "/placeholder.svg"}
+                                alt={service.serviceType}
+                                fill
+                                className="object-cover rounded-t-2xl"
+                              />
+                            </div>
+                            <div className="py-4 text-center">
+                              <h3 className="font-semibold text-gray-800 capitalize">
+                                {service.serviceType}
+                              </h3>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </Link>
+                    </div>
+                  </CarouselItem>
+                ))}
+          </CarouselContent>
+
+          {/* Arrows */}
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
       </div>
     </section>
   )

@@ -53,7 +53,7 @@ export default function TeamPage() {
             </Badge>
           </div>
 
-          <div className="grid gap-6 w-full md:w-10/12">
+          <div className="grid gap-6 w-full ">
             {loading
               ? Array.from({ length: 3 }).map((_, index) => (
                   <Card key={index} className="bg-white shadow-sm">
