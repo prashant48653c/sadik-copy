@@ -16,6 +16,7 @@ const fallbackBenefits = [
 
 export default function ServiceDetailPage() {
   const params = useParams()
+  
   const [service, setService] = useState<ServiceType | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -106,6 +107,28 @@ export default function ServiceDetailPage() {
         </div>
       </section>
 
+      {/* Poultry Exclusive section  */}
+      {
+        params.id === '50' &&
+     
+  (<section className="bg-cyan-700 py-12 text-white">
+        <div className="text-center mb-8">
+          <h2 className="text-2xl font-semibold capitalize">
+           Poultry Farm Workers
+          </h2>
+        </div>
+     <div className="flex justify-center px-4">
+  <Image
+    src="/poultry.jpeg"
+    alt="Poultry exclusive Image"
+    width={800} // gives intrinsic size
+    height={600} // aspect ratio
+    className="w-4/5 max-h-80 object-cover rounded-lg shadow-md transition-transform duration-300 hover:scale-105"
+  />
+</div>
+
+      </section>)
+ }
       {/* Specializations */}
       <section className="dark-blue-bg w-full py-12">
         <div className="text-center text-white mb-10">
