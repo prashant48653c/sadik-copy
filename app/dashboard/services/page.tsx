@@ -176,7 +176,7 @@ export default function ServicesPage() {
                 <div key={index} className="p-3 border rounded-lg">
                   <h5 className="font-medium text-sm">{spec.title}</h5>
                   <p className="text-xs text-muted-foreground mt-1">
-                    {spec.subtitle}
+                    {spec?.subtitle}
                   </p>
                   <img src={spec.image} className="w-20 h-20" alt="" />
                 </div>

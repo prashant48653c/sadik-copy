@@ -156,7 +156,7 @@ export default function ServiceDetailPage() {
 
             {/* Hover overlay for description */}
             <div className="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
-              <p className="text-white text-sm">{spec?.description}</p>
+              <p className="text-white text-sm">{spec?.subtitle}</p>
             </div>
           </CardContent>
         </Card>
