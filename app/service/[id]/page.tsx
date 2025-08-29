@@ -107,7 +107,7 @@ export default function ServiceDetailPage() {
         </div>
       </section>
 
-      {/* Poultry Exclusive section  */}
+      {/* Poultry Exclusive part  */}
       {
         params.id === '50' &&
      
