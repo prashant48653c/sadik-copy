@@ -161,6 +161,26 @@ export default function ServiceDetailPage() {
         </section>
       )}
 
+        {/* Cleaning Exclusive part  */}
+      {params.id === "71" && (
+        <section className="bg-cyan-700 py-12 text-white">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-semibold capitalize">
+             Office Cleaning
+            </h2>
+          </div>
+          <div className="flex justify-center px-4">
+            <Image
+              src="/clean.jpeg"
+              alt="Poultry exclusive Image"
+              width={800} // gives intrinsic size
+              height={600} // aspect ratio
+              className="w-4/5 max-h object-cover rounded-lg shadow-md transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+        </section>
+      )}
+
       {/* Specializations */}
       <section className="dark-blue-bg w-full py-12">
         <div className="text-center text-white mb-10">
