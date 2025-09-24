@@ -15,6 +15,7 @@ import {
   Menu,
   TrendingUp,
   LogOut,
+  Play,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -27,6 +28,7 @@ const navigation = [
   { name: "Banner", href: "/dashboard/banner", icon: ImageIcon },
   { name: "Stats", href: "/dashboard/stats", icon: TrendingUp },
   { name: "Services", href: "/dashboard/services", icon: Briefcase },
+  { name: "Advertisements", href: "/dashboard/advertisement", icon: Play },
   { name: "Partners", href: "/dashboard/partners", icon: Users },
   { name: "Team", href: "/dashboard/team", icon: UserCheck },
   { name: "Testimonials", href: "/dashboard/testimonials", icon: MessageSquare },

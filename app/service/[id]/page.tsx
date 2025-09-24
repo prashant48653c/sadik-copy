@@ -122,64 +122,32 @@ export default function ServiceDetailPage() {
       </section>
 
       {/* Poultry Exclusive part  */}
-      {params.id === "50" && (
-        <section className="bg-cyan-700 py-12 text-white">
+      {service.advertisements.length > 0 && (
+      <div>
+        {
+          service.advertisements.map((ad)=>(
+               <section  key={ad.id} className="bg-cyan-700 py-12 text-white">
           <div className="text-center mb-8">
             <h2 className="text-2xl font-semibold capitalize">
-              Poultry Farm Workers
+              {ad.title}
             </h2>
           </div>
           <div className="flex justify-center px-4">
             <Image
-              src="/poultry.jpeg"
-              alt="Poultry exclusive Image"
+              src={ad.image}
+              alt={`${ad.title} Image`}
               width={800} // gives intrinsic size
               height={600} // aspect ratio
               className="w-4/5 max-h-80 object-cover rounded-lg shadow-md transition-transform duration-300 hover:scale-105"
             />
           </div>
         </section>
+          ))
+        }
+      </div>
       )}
 
-      {/* Beverage Exclusive part  */}
-      {params.id === "78" && (
-        <section className="bg-cyan-700 py-12 text-white">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl font-semibold capitalize">
-             Kitchen Assistant
-            </h2>
-          </div>
-          <div className="flex justify-center px-4">
-            <Image
-              src="/bev.jpeg"
-              alt="Poultry exclusive Image"
-              width={800} // gives intrinsic size
-              height={600} // aspect ratio
-              className="w-4/5 max-h-80 object-cover rounded-lg shadow-md transition-transform duration-300 hover:scale-105"
-            />
-          </div>
-        </section>
-      )}
-
-        {/* Cleaning Exclusive part  */}
-      {params.id === "71" && (
-        <section className="bg-cyan-700 py-12 text-white">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl font-semibold capitalize">
-             Office Cleaning
-            </h2>
-          </div>
-          <div className="flex justify-center px-4">
-            <Image
-              src="/clean.jpeg"
-              alt="Poultry exclusive Image"
-              width={800} // gives intrinsic size
-              height={600} // aspect ratio
-              className="w-4/5 max-h object-cover rounded-lg shadow-md transition-transform duration-300 hover:scale-105"
-            />
-          </div>
-        </section>
-      )}
+      
 
       {/* Specializations */}
       <section className="dark-blue-bg w-full py-12">
@@ -208,7 +176,7 @@ export default function ServiceDetailPage() {
 
                     {/* Hover overlay for description */}
                     <div className="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4">
-                      <p className="text-white text-sm">{spec?.subtitle}</p>
+                      <p className="text-white text-sm">{spec.description}</p>
                     </div>
                   </CardContent>
                 </Card>
