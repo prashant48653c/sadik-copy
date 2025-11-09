@@ -310,6 +310,7 @@ export function ServiceEditModel({
       toast.error("Specialization update failed");
     } else {
       toast.success("Specialization was updated");
+      onClose()
     }
     if (!spec.title.trim() || !spec.description.trim()) {
       toast.error("Please fill in both title and description");

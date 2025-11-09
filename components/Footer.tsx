@@ -12,6 +12,8 @@ const Footer = () => {
     { href: "/contact", label: "Contact" },
   ]
 
+  
+
   return (
     <div className="bg-black text-white py-8 sm:py-12 border-t border-gray-800">
       <div className="container mx-auto w-11/12 sm:w-10/12 px-4 sm:px-0">
